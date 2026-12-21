@@ -1,4 +1,4 @@
-# 🎮 PS5 Suite v8.1.1 — Complete PS5 Management Platform
+# 🎮 PS5 Suite v8.2.0 — Complete PS5 Management Platform
 
 **By Manos**
 
@@ -47,7 +47,7 @@ All-in-one management suite for jailbroken PS5 consoles. One app — on **Window
 | `PS5Suite.apk` | **Android** — signed APK, full feature parity with desktop |
 | `ps5_suite_server.elf` | **Required** on-console server component |
 
-### ✨ New in v8.1.1
+### ✨ New in v8.2.0
 
 - **Android Remote Play over the internet** — hardware-decoded H.264 video and Opus audio stream to your phone from anywhere; immersive landscape fullscreen with on-screen controller.
 - **Suite Link remote connectivity** — 8-character per-console code connects the app from mobile data or any Wi-Fi: direct IPv6 → NAT punch → MQTT relay fallback. No VPN, no port forwarding needed (IPv6 pinhole optional for the fastest path — see guide below).
@@ -55,8 +55,12 @@ All-in-one management suite for jailbroken PS5 consoles. One app — on **Window
 - **Adaptive quality** — direct connections (LAN/Wi-Fi/IPv6) negotiate up to 720p60 / 6 Mbps; relay/tunnel paths keep a compact 540p for stability. Full 16:9 frame visible on tall phone screens.
 - **File browser Move/Copy with folder picker** — moves and copies now open a remote folder picker (browse PS5 dirs, ".." up, optional rename in the same dialog) instead of a free-text path input. Live progress strip during cross-mount copies (progress bar + `Moving X/Y MB`); same-mount moves complete instantly via `rename()`.
 - **Trophy Lock removed** — the re-lock feature has been disabled; unlock-only from this version forward.
+- **Trophy phantom unlock fix** — mask-only bits in TRPTITLE.DAT no longer produce phantom "Unlocked" entries; both parser paths now require the row's earned flag. Multi-trophy unlocks throttle events (600ms between posts + extra NP callback pumps) so the daemon doesn't get flooded.
+- **Trophy refresh improvements** — post-unlock polls stop as soon as the trophy flips to unlocked; a polling guard prevents ghost refreshes during the cycle.
+- **Trophy set limit raised** — 128 sets (was 64), supporting consoles with large libraries.
+- **kstuff-ng compatibility** — the payload no longer kills other ELF-loaded payloads (ftpsrv, nanodns, shadowmount, kstuff-ng) on startup; it only targets its own previous instance via PID file. Boot log and status file now report the detected jailbreak environment.
 - **Fixed-port networking (payload)** — every listener pinned to exactly one port: Suite TCP/UDP 9113, PKG 13801, WebUI 17382, Suite Link punch 39295, Remote Play 9295–9297.
-- **SDK v0.45** — payload rebuilt against ps5-payload-sdk v0.45 (adds kernel offsets for FW 14.00/14.10).
+- **SDK v0.50** — payload rebuilt against ps5-payload-sdk v0.50 (adds kernel offsets for FW 14.20/14.22).
 - **UDS trophy fix** — `evval`/`evcval` are now `long` (parsed with `strtoll`); values >INT_MAX (e.g. Ratchet's `TrophyCodeNameHash`) no longer truncate to 0.
 - Security: removed hardcoded Suite Link code from UI placeholders and test defaults.
 - Zero warnings, zero errors across all builds.
