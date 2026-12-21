@@ -1,5 +1,61 @@
 # Changelog - PS5 Suite
 
+## v8.2.0 (December 2026)
+
+### Fixed
+
+- **Trophy phantom unlock fix** — trophies showing as unlocked after a backup restore without a valid timestamp are no longer counted. The web UI JS parser and the C# client parser now cross-check the row flag against timestamp validity and the group bitmask. The `fullRows`/non-`fullRows` parser paths now use the same authoritative logic: a mask bit alone no longer marks a trophy as unlocked when a state row exists and says otherwise.
+- **Trophy UDS daemon throttling** — multi-trophy unlocks now pause 600ms between events with extra NP callback pumps, preventing the daemon from being flooded (observed on Ghost of Yōtei DLC: rapid-fire posts caused phantom unlocks with no timestamp).
+- **Trophy refresh flicker** — the post-unlock poll loop now stops as soon as the target trophy flips to unlocked instead of always running all 4 polls. A polling guard suppresses the tab-switch auto-refresh during the poll cycle, eliminating ghost refreshes.
+- **Trophy set limit raised** — the payload now reads up to 128 trophy sets (was 64) with a 48MB response buffer (was 16MB), accommodating consoles with large libraries.
+- **kstuff-ng compatibility** — `kill_stale_instances()` now reads `/data/ps5_suite.pid` and only kills the previous PS5 Suite process, instead of matching all `payload*` processes. This prevents killing kstuff-ng, ftpsrv, nanodns, shadowmount and other ELF-loaded payloads.
+- **kstuff-ng detection** — new `kstuff_ng_present()` function scans the process list for kstuff-ng; the boot log and status file now report the detected jailbreak environment (etaHEN or kstuff-ng).
+- **Missing games in trophy list** — trophy discovery now merges NPWR IDs from both the conf directory and npbind.dat files, so games without conf entries (newer firmware, lazy registration) appear correctly.
+- **Cannot delete PS5 Suite tile (issue #21)** — added "Remove Tile" and "Re-add Tile" buttons in the web UI Tools page. Remove Tile unregisters PSUI00001 via ShellCore IPC + direct DB cleanup and sets a suppress flag so the tile does not auto-reinstall on next payload start. Re-add Tile clears the flag and re-creates the shortcut.
+- **SDK v0.50** — payload rebuilt against ps5-payload-sdk v0.50 (adds kernel offsets for FW 14.20/14.22).
+
+---
+
+## v8.1.1 (November 2026)
+
+### New — Android Remote Play over the internet
+
+- **Video + audio on the phone** — hardware-decoded H.264 video and Opus audio playback inside the controller view, immersive landscape fullscreen.
+- **Suite Link remote connectivity** — connect from mobile data using an 8-character per-console code: direct IPv6, NAT punch, MQTT relay fallback.
+- **Credential clone pairing** — the app reuses the regist key/AES/MAC already stored on the console instead of re-running the Sony pairing handshake, which only accepts true remote peers.
+
+- **Transport picker** — the Suite Link panel can force the connection path (Auto / Direct IPv6 / Direct IPv4 / NAT punch / MQTT relay) instead of always racing every transport.
+- **Suite Link transport racing** — all transports probe in parallel and the winner is picked on path quality, not arrival order; the status line shows the transport that actually carried the session (`direct ipv6`, `direct ipv4`, `punch`, `relay`), and a last-good endpoint cache short-circuits the race next time.
+- **IPv6-first preference** — direct IPv6 is attempted first when the console advertises a global address, with direct IPv4 still racing in parallel so nothing breaks on v4-only networks.
+- **Fixed-port networking** — one port per service with takeover + escape binds, so restarts stop colliding with stale listeners.
+- **User-settable Suite Link code** — the 8-character code can be changed from the client (CMD 0x88 + Set/Read buttons); not hardcoded.
+- **File browser Move/Copy progress** — a live progress strip under the PS5 file list during cross-directory operations.
+
+### Changed — trophies
+
+- **Per-trophy lock (surgical)** — `lock:<npwr>:<id>` now edits the trophy's bits in `TRPTITLE.DAT` in place across all users (`trp_lock_file`: group masks, row flags and timestamps cleared, stats adjusted) instead of deleting the whole set. A snapshot is saved first and ↩ Restore rolls it back.
+
+### Security
+
+- Removed a hardcoded per-console Suite Link code from UI placeholders and test defaults.
+
+### Fixed
+
+- **Android startup crash** — `net.dot.jni` marshal-methods codegen omitted Application JCW registrations (`ApplicationRegistration.registerApplications()` emitted empty while `AndroidEnableMarshalMethods` expected natives in the marshal table), leaving `n_onCreate` unbound → `UnsatisfiedLinkError` on launch. Marshal methods are now disabled for the Android build so JCWs register through the classic `Runtime.register` path.
+- **Remote Play pairing hardening** — fixed double-dispatch, PIN origin and unpair/regist edge cases.
+- **Session retry** — a failed Remote Play session retries on the same host before falling back to relay.
+- Reentry guard on remote connect — repeated taps no longer cancel the in-flight pairing PIN.
+- Zero warnings / zero errors across managed and payload builds.
+
+## v7.9.13 (July 2026)
+
+### New — Android Remote Play now shows the PS5 picture
+
+- **Video on the phone** — the Android controller view opens a full AV session (no longer controller-only) and displays the live PS5 stream behind the on-screen pad. Landscape + immersive fullscreen stays on while the view is open.
+- **Hardware decode, no ffmpeg** — the `PC_NO_DECODE` engine variant forwards raw annex-b H.264 samples to managed code (`pc_set_video_cb`); a new `AndroidH264Decoder` feeds them to the phone's `MediaCodec` (hardware decoder) and converts YUV420→BGRA into the same `WriteableBitmap` pump used on desktop.
+- **Lean session profile for remote links** — Android video sessions negotiate 960×540 @ 30fps / 3 Mbps and request audio-disabled at takion level, so the MQTT-relay/punch path keeps bandwidth for the picture.
+- Semi-transparent pad overlay so the stream stays visible under the controls.
+
 ## v8.0.0 (November 2026)
 
 ### Changed — Remote Play is now truly in-process (Windows x64)
