@@ -26,6 +26,14 @@
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/_LDjiNxtEhw"><img src="screenshots/video.jpg" alt="Watch the PS5 Suite video on YouTube" width="80%"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://youtu.be/_LDjiNxtEhw">▶ Watch the video: everything PS5 Suite does, in 6 minutes</a></b>
+</p>
+
+<p align="center">
   <a href="#what-you-get">What you get</a> ·
   <a href="#how-it-works-in-plain-words">How it works</a> ·
   <a href="#start-in-three-steps">Get started</a> ·
