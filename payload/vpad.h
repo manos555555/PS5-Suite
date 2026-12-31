@@ -1,5 +1,8 @@
 // ============================================================================
 // VIRTUAL CONTROLLERS — extra players from the network.
+// How a virtual controller is created comes from YetAnotherControllerEnabler
+// by megacadedev (GPL-3.0):
+// https://github.com/megacadedev/yetanothercontrollerenabler
 // The pad service can create a controller that exists only in software; games
 // read it like a DualSense, and the console asks who is using it, exactly as for
 // a real one. Commands (CMD_VPAD):

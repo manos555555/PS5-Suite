@@ -714,6 +714,12 @@ PS5 Suite stands on other people's work. Thank you all.
 | [Concentus](https://github.com/lostromb/concentus) | Logan Stromberg [@lostromb](https://github.com/lostromb) | Opus audio |
 | [SQLite](https://sqlite.org/) | SQLite authors | reading the console's app database |
 | [FFmpeg](https://ffmpeg.org/), [OpenSSL](https://openssl.org/), [Opus](https://opus-codec.org/), [libevent](https://libevent.org/), [json-c](https://github.com/json-c/json-c), [miniupnpc](https://miniupnp.tuxfamily.org/) | their authors | shipped with Remote Play on Windows |
+| [curl](https://curl.se/) | Daniel Stenberg and the curl authors | inside the Remote Play engine |
+| [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) | the Mbed TLS authors | encryption in the Android engine and `rphost.elf` |
+| [jerasure and GF-Complete](https://web.eecs.utk.edu/~jplank/plank/www/software.html) | James S. Plank and co-authors | error correction of the Remote Play stream |
+| [nanopb](https://github.com/nanopb/nanopb) | Petteri Aimonen | Remote Play messages |
+
+Their copyright and licence texts are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 **Code and methods adapted in the payload**
 
@@ -729,7 +735,7 @@ PS5 Suite stands on other people's work. Thank you all.
 
 **3D console:** ["PlayStation 5 - PS5"](https://sketchfab.com/3d-models/playstation-5-ps5-862e45a52a414a9586d1849c58c6e8eb) by [alzarac](https://sketchfab.com/alzarac), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modified (proportions, lighter mesh, logo removed).
 
-**Everyone who reported problems and asked for features:** [@Marice](https://github.com/Marice), [@ketibitv](https://github.com/ketibitv), [@VenezuelanBiggie24](https://github.com/VenezuelanBiggie24), [@Franco-Sparrow](https://github.com/Franco-Sparrow), [@JeymyAV](https://github.com/JeymyAV), [@opoffis-max](https://github.com/opoffis-max), [@IRONB0SS](https://github.com/IRONB0SS), [@Constantine-HD](https://github.com/Constantine-HD), [@muharib94230-prog](https://github.com/muharib94230-prog), [@pepeo8](https://github.com/pepeo8), [@7easymoneysniper](https://github.com/7easymoneysniper), [@kylix31](https://github.com/kylix31), [@peteelite97-dotcom](https://github.com/peteelite97-dotcom). And from Discord: **HS2005** (trophy unlock bug) and **elsi** (kstuff-ng connection).
+**Everyone who reported problems and asked for features:** [@Marice](https://github.com/Marice), [@ketibitv](https://github.com/ketibitv), [@VenezuelanBiggie24](https://github.com/VenezuelanBiggie24), [@Franco-Sparrow](https://github.com/Franco-Sparrow), [@JeymyAV](https://github.com/JeymyAV), [@opoffis-max](https://github.com/opoffis-max), [@IRONB0SS](https://github.com/IRONB0SS), [@Constantine-HD](https://github.com/Constantine-HD), [@muharib94230-prog](https://github.com/muharib94230-prog), [@pepeo8](https://github.com/pepeo8), [@7easymoneysniper](https://github.com/7easymoneysniper), [@kylix31](https://github.com/kylix31), [@peteelite97-dotcom](https://github.com/peteelite97-dotcom). And from Discord: **HS2005** (trophy unlock bug) and **elsi** (kstuff-ng connection). From Ko-fi: **GowHawx** (PS4 trophies and the 256-trophy limit, with a prototype patch).
 
 ## License
 
