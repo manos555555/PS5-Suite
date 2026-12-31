@@ -1,0 +1,94 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <LangVersion>14</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationId>com.manos.ps5suite</ApplicationId>
+    <ApplicationVersion>46</ApplicationVersion>
+    <ApplicationDisplayVersion>8.3.4</ApplicationDisplayVersion>
+    <ApplicationTitle>PS5 Suite</ApplicationTitle>
+    <AssemblyName>PS5Suite</AssemblyName>
+    <RootNamespace>PS5Suite</RootNamespace>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- arm64 + armv7 (32-bit phones) + x86_64 (emulators/Chromebooks).
+         libps5chiaki ships arm64-only; on other ABIs EngineAvailable
+         degrades to false and Remote Play is simply disabled. -->
+    <RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <!-- Marshal methods (the Release-default native registration path)
+         omits Application/Instrumentation JCWs from the marshal_methods.ll
+         table — n_onCreate on AvaloniaAndroidApplication_1 is never bound
+         and the app crashes with UnsatisfiedLinkError at startup. Disabling
+         marshal methods restores the classic Java-side Runtime.register
+         path, which handles Application subclasses correctly. -->
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+    <!-- The UI relies on runtime reflection bindings ({Binding ...} without x:DataType);
+         trimming would strip bound properties and blank out the lists. -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <!-- The manifest merger/dex steps need JDK 17+, but PATH resolves to
+         Java 11 / jre8 on this machine. Pin Android Studio's bundled JBR
+         (JDK 21); the Condition keeps the build portable if it's absent. -->
+    <JavaSdkDirectory Condition="Exists('C:\Program Files\Android\Android Studio\jbr')">C:\Program Files\Android\Android Studio\jbr</JavaSdkDirectory>
+    <Authors>Manos</Authors>
+    <Description>PS5 Suite - Complete PS5 Management Platform</Description>
+  </PropertyGroup>
+
+  <!-- Reuse the full desktop UI/codebase so the Android app has feature parity -->
+  <ItemGroup>
+    <Compile Include="..\client-avalonia\**\*.cs" Exclude="..\client-avalonia\Program.cs;..\client-avalonia\rptest\**;..\client-avalonia\sesstest\**;..\client-avalonia\**\bin\**;..\client-avalonia\**\obj\**" />
+    <AvaloniaXaml Include="..\client-avalonia\**\*.axaml" Exclude="..\client-avalonia\bin\**;..\client-avalonia\obj\**" />
+    <AvaloniaResource Include="..\client-avalonia\ps5_logo.png" Link="ps5_logo.png" />
+    <AvaloniaResource Include="..\client-avalonia\ps5_logo.ico" Link="ps5_logo.ico" />
+    <AvaloniaResource Include="..\client-avalonia\Assets\ps5.mesh" Link="Assets\ps5.mesh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Android" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Concentus" Version="2.2.2" />
+    <PackageReference Include="SMBLibrary" Version="1.5.8.1" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.12" />
+    <Reference Include="LibProsperoPkg">
+      <HintPath>..\client-avalonia\libs\LibProsperoPkg.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AndroidResource Include="Resources\**\*.xml" />
+    <AndroidResource Include="Resources\**\*.png" />
+  </ItemGroup>
+
+  <!-- Native Remote Play engine (controller-only variant, PC_NO_DECODE).
+       Built by native/ps5chiaki/build-ps5chiaki-android.ps1. -->
+  <ItemGroup>
+    <AndroidNativeLibrary Include="..\native\ps5chiaki\bin-android\arm64-v8a\libps5chiaki.so" Abi="arm64-v8a" Condition="Exists('..\native\ps5chiaki\bin-android\arm64-v8a\libps5chiaki.so')" />
+  </ItemGroup>
+
+  <!-- The signed APK file name derives from ApplicationId (com.manos.ps5suite)
+       but the release asset is PS5Suite.apk — stage a renamed copy in OutDir
+       right before _CalculateAndroidFilesToPublish globs $(OutputPath)*.apk,
+       so it flows into publish\ automatically. -->
+  <Target Name="EmitNamedApk" BeforeTargets="_CalculateAndroidFilesToPublish">
+    <ItemGroup>
+      <_ApkToRename Include="$(OutputPath)*-Signed.apk" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ApkToRename)" DestinationFiles="$(OutputPath)PS5Suite-v$(ApplicationDisplayVersion).apk" />
+  </Target>
+
+  <!-- Translations (Loc.cs) -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\client-avalonia\Assets\i18n\*.json" LogicalName="i18n.%(Filename).json" />
+    <EmbeddedResource Include="..\rphost\build\rphost.elf" LogicalName="rphost.elf" Condition="Exists('..\rphost\build\rphost.elf')" />
+  </ItemGroup>
+
+</Project>
+

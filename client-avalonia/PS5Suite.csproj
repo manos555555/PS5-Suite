@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>14</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <AssemblyName>PS5Suite</AssemblyName>
+    <RootNamespace>PS5Suite</RootNamespace>
+    <ApplicationIcon>ps5_logo.ico</ApplicationIcon>
+    <Version>8.3.4</Version>
+    <Authors>Manos</Authors>
+    <Description>PS5 Suite - Complete PS5 Management Platform</Description>
+    <Copyright>Copyright © 2026 Manos</Copyright>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="rptest/**" />
+    <Compile Remove="sesstest/**" />
+  </ItemGroup>
+
+  <!-- Bundle the native Remote Play engine (ps5chiaki = libchiaki shim) and
+       its dependency DLLs next to the app — Windows x64 build only.
+       Built by build-ps5chiaki.ps1 into native/ps5chiaki/bin/. -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == '' or '$(RuntimeIdentifier)' == 'win-x64'">
+    <None Include="..\native\ps5chiaki\bin\**" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="ps5_logo.ico" />
+    <AvaloniaResource Include="ps5_logo.png" />
+    <AvaloniaResource Include="Assets\ps5.mesh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Concentus" Version="2.2.2" />
+    <PackageReference Include="SMBLibrary" Version="1.5.8.1" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.12" />
+    <Reference Include="LibProsperoPkg">
+      <HintPath>libs\LibProsperoPkg.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <!-- Translations (Loc.cs) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\i18n\*.json" LogicalName="i18n.%(Filename).json" />
+    <!-- the PS5 program that hosts "Play together", when it has been built (rphost/build.sh) -->
+    <EmbeddedResource Include="..\rphost\build\rphost.elf" LogicalName="rphost.elf" Condition="Exists('..\rphost\build\rphost.elf')" />
+  </ItemGroup>
+
+</Project>

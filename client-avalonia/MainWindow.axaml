@@ -1,0 +1,2054 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:PS5Suite"
+             x:Class="PS5Suite.MainWindow"
+             Background="{DynamicResource BgRoot}">
+
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{DynamicResource Bg007ACC}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Bg1C97EA}"/>
+        </Style>
+        <Style Selector="Button:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Bg3E3E42}"/>
+        </Style>
+        <Style Selector="Button:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource Fg666666}"/>
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="{DynamicResource Bg2D2D30}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Bd3E3E42}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style Selector="ListBox">
+            <Setter Property="Background" Value="{DynamicResource Bg2D2D30}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Bd3E3E42}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Sidebar Navigation Button Style -->
+        <Style Selector="RadioButton.NavButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource FgA0A0A0}"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            CornerRadius="4">
+                        <ContentPresenter Content="{TemplateBinding Content}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.NavButton:pointerover">
+            <Setter Property="Background" Value="{DynamicResource Bg3E3E42}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="RadioButton.NavButton:checked">
+            <Setter Property="Background" Value="{DynamicResource Bg007ACC}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- The part buttons under the console on narrow screens -->
+        <Style Selector="Button.part">
+            <Setter Property="Background" Value="{DynamicResource Bg2D2D30}"/>
+        </Style>
+
+        <!-- Extra shaping for the 3D look only -->
+        <Style Selector=":is(UserControl).xray Button">
+            <Setter Property="CornerRadius" Value="10"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray TextBox">
+            <Setter Property="CornerRadius" Value="10"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray ListBox">
+            <Setter Property="CornerRadius" Value="12"/>
+        </Style>
+        <!-- Phones: smaller tab headers leave room for the lists under the console -->
+        <Style Selector=":is(UserControl).xray.compact TabItem">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="7,0"/>
+        </Style>
+
+        <!-- The drawer lies over other things: its expander must not be see-through -->
+        <Style Selector=":is(UserControl).xray Border#SidebarPane Expander /template/ Border#ExpanderContent">
+            <Setter Property="Background" Value="{DynamicResource BgCard}"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray Border#SidebarPane Expander /template/ ToggleButton#ExpanderHeader /template/ Border#ToggleButtonBackground">
+            <Setter Property="Background" Value="{DynamicResource BgCard}"/>
+        </Style>
+
+        <!-- Depth: keys that stand out and go down when pressed, raised cards, sunken fields -->
+        <Style Selector=":is(UserControl).xray Button /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="BoxShadow" Value="inset 0 1 0 0 #66FFFFFF, inset 0 -3 0 0 #59000000, 0 4 9 0 #90000000"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray Button:pressed">
+            <Setter Property="RenderTransform" Value="translateY(2px)"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray Border.card">
+            <Setter Property="BoxShadow" Value="0 14 30 0 #A0000000, inset 0 1 0 0 #5078B4FF"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray TextBox /template/ Border#PART_BorderElement">
+            <Setter Property="BoxShadow" Value="inset 0 3 7 0 #90000000"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray Border.cover">
+            <Setter Property="BoxShadow" Value="3 3 0 0 #3A4A7E, 6 6 0 0 #222E56, 9 11 14 0 #B0000000"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray TextBlock.heading">
+            <Setter Property="Padding" Value="14,9"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray TextBlock.slim">
+            <Setter Property="Padding" Value="10,3"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray TabItem">
+            <Setter Property="Background" Value="#E60B1428"/>
+        </Style>
+        <Style Selector=":is(UserControl).xray ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="BoxShadow" Value="inset 0 1 0 0 #2878B4FF, 0 3 7 0 #70000000"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid x:Name="RootLayoutGrid">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Sidebar -->
+        <Border Grid.Column="0" x:Name="SidebarPane" Background="{DynamicResource BgDrawer}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo & Title -->
+                <StackPanel Grid.Row="0" x:Name="SideLogo" Margin="15,20,15,10" HorizontalAlignment="Center">
+                    <Image Source="/ps5_logo.png" Width="60" Height="60" Margin="0,0,0,10"/>
+                    <TextBlock Text="PS5 Suite" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Fg007ACC}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="By Manos" FontSize="11" Foreground="{DynamicResource Fg666666}" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <!-- Connection Status -->
+                <Border Grid.Row="1" x:Name="SideConnect" Background="{DynamicResource Bg2D2D30}" CornerRadius="4" Margin="10,5,10,15" Padding="10">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <Ellipse x:Name="ConnectionIndicator" Width="10" Height="10" Fill="#DC3545" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="ConnectionStatusText" Text="{local:T 'Disconnected'}" FontSize="12" Foreground="{DynamicResource FgA0A0A0}"/>
+                        </StackPanel>
+                        <TextBox x:Name="IpAddressTextBox" Text="192.168.0.160" FontSize="12" Padding="6" Margin="0,0,0,8" PlaceholderText="{local:T 'PS5 IP — empty = auto-discover'}"/>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+                            <Button x:Name="ConnectButton" Grid.Column="0" Content="{local:T '🔌 Connect'}" Click="ConnectButton_Click" HorizontalAlignment="Stretch" Padding="8,6" FontSize="12"/>
+                            <Button x:Name="AutoDetectButton" Grid.Column="1" Content="🔍" Click="AutoDetectButton_Click" Padding="10,6" Margin="6,0,0,0" ToolTip.Tip="{local:T 'Auto-discover PS5 on the network'}"/>
+                        </Grid>
+                        <Button x:Name="RemoteConnectButton" Content="{local:T '🌐 Connect from outside'}" Click="RemoteConnect_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,6" FontSize="12"
+                                ToolTip.Tip="{local:T 'Connects to your console over the internet with the saved Suite Link code'}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Navigation -->
+                <StackPanel Grid.Row="2" Margin="10,0">
+                    <TextBlock Text="{local:T 'NAVIGATION'}" FontSize="10" Foreground="{DynamicResource Fg666666}" Margin="5,0,0,8" FontWeight="Bold"/>
+                    
+                    <RadioButton x:Name="NavFiles" Classes="NavButton" GroupName="Nav" IsChecked="True" Click="NavButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📁" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="{local:T 'File Transfer'}" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+                    </RadioButton>
+                    
+                    <RadioButton x:Name="NavGames" Classes="NavButton" GroupName="Nav" Click="NavButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🎮" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="{local:T 'Games'}" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+                    </RadioButton>
+                    
+                    <RadioButton x:Name="NavMedia" Classes="NavButton" GroupName="Nav" Click="NavButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📷" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="{local:T 'Saves &amp; Media'}" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+                    </RadioButton>
+                    
+                    <RadioButton x:Name="NavSystem" Classes="NavButton" GroupName="Nav" Click="NavButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🖥️" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="{local:T 'System Info'}" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+                    </RadioButton>
+                    
+                    <RadioButton x:Name="NavTools" Classes="NavButton" GroupName="Nav" Click="NavButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔧" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="{local:T 'Tools'}" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+                    </RadioButton>
+                    
+                    <RadioButton x:Name="NavDebug" Classes="NavButton" GroupName="Nav" Click="NavButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📋" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="{local:T 'Debug Log'}" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+
+                <Button Grid.Row="2" x:Name="Use3DButton" Content="{local:T '🧊 3D console look'}" Click="Use3DButton_Click" IsVisible="False"
+                        VerticalAlignment="Bottom" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="10,0" Padding="8,6" FontSize="12"/>
+
+                <!-- Bottom Actions -->
+                <StackPanel Grid.Row="3" Margin="10,10,10,15">
+                    <local:LanguageButton x:Name="LanguageButtonSide" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,0,8" Padding="8,6" FontSize="12"/>
+                    <Button x:Name="BuyMeCoffeeButton" Background="#FF5E5B" Foreground="#FFFFFF" 
+                            Click="BuyMeCoffeeButton_Click" HorizontalAlignment="Stretch" Padding="8,6" FontSize="12">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="☕" FontSize="14" Margin="0,0,6,0"/>
+                            <TextBlock Text="{local:T 'Support me on Ko-fi'}" FontSize="12" Foreground="#FFFFFF"/>
+                        </StackPanel>
+                    </Button>
+                    
+                    <!-- Payload Settings Expander -->
+                    <Expander x:Name="SidePayload" FontSize="12" IsExpanded="False" Background="{DynamicResource BgCard}" Foreground="White" Margin="0,10,0,0">
+                        <Expander.Header>
+                            <TextBlock Text="{local:T '⚙️ Payload Settings'}" TextWrapping="Wrap"/>
+                        </Expander.Header>
+                        <StackPanel Margin="5">
+                            <CheckBox x:Name="AutoSendPayloadCheckBox" Content="{local:T 'Auto-send on startup'}" Foreground="White" FontSize="11" Margin="0,0,0,8" IsCheckedChanged="AutoSendPayloadCheckBox_Changed"/>
+                            <TextBox x:Name="PayloadPathTextBox" Text="" FontSize="10" Padding="4" IsReadOnly="True" Margin="0,0,0,5"/>
+                            <Button Content="{local:T '📂 Browse'}" Click="BrowsePayloadButton_Click" FontSize="11" Padding="6,4" Margin="0,0,0,5"/>
+                            <Grid Margin="0,0,0,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{local:T 'Port:'}" FontSize="11" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBox Grid.Column="1" x:Name="PayloadPortTextBox" Text="9021" FontSize="11" Padding="4"/>
+                            </Grid>
+                            <Button x:Name="SendPayloadButton" Content="{local:T '📤 Send Payload'}" Click="SendPayloadButton_Click" FontSize="11" Padding="6,4" Background="#28A745"/>
+                            <Button x:Name="UpdatePayloadButton" Content="{local:T '🔄 Self-Update Payload'}" Click="UpdatePayloadButton_Click" FontSize="11" Padding="6,4" Margin="0,5,0,0" Background="#0078D4"/>
+                            <Button x:Name="CheckUpdateButton" Content="{local:T '⬆️ Update from GitHub'}" Click="CheckUpdateButton_Click" FontSize="11" Padding="6,4" Margin="0,5,0,0" Background="#6F42C1"/>
+                            <TextBlock Text="{local:T 'Self-Update stages the local ELF on the PS5 and asks the running server to swap itself in. GitHub Update downloads the latest release first. Requires an active connection.'}" FontSize="9" Foreground="{DynamicResource Fg888888}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Mobile top bar (hamburger) — only in narrow layout -->
+            <Border Grid.Row="0" x:Name="MobileTopBar" IsVisible="False" Background="{DynamicResource Bg252526}" Padding="10,6">
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="☰" Click="MobileMenuButton_Click" Padding="12,4" Margin="0,12,0,0" FontSize="16"/>
+                    <TextBlock Text="PS5 Suite" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource Fg007ACC}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Header of the 3D look: where you are, shortcuts and search -->
+            <Border Grid.Row="0" x:Name="XrayHeader" IsVisible="False" Background="{DynamicResource BgDrawer}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="0,0,0,1" Padding="10,6">
+                <Grid RowDefinitions="Auto,Auto">
+                    <WrapPanel>
+                        <Button Content="{local:T '⬢ Console'}" Click="XrayHomeButton_Click" Margin="0,2,10,2" Padding="12,6"/>
+                        <TextBlock x:Name="XrayTitle" Text="PS5 Suite" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <Button x:Name="XrayWideButton" Content="⤢" Click="XrayWideButton_Click" IsVisible="False" ToolTip.Tip="{local:T 'Full width / show the console'}" Margin="0,2,8,2" Padding="10,6" FontSize="13"/>
+                        <TextBox x:Name="XraySearchBox" Width="230" Padding="8,5" FontSize="13" PlaceholderText="{local:T 'Find any feature…'}" TextChanged="XraySearchBox_TextChanged" KeyDown="XraySearchBox_KeyDown" Margin="0,2,6,2"/>
+                        <Button Content="{local:T 'Index'}" Click="XrayIndexButton_Click" Margin="0,2,6,2" Padding="10,6" FontSize="12"/>
+                        <Button Click="XrayConnectionButton_Click" Margin="0,2,6,2" Padding="10,6" Background="{DynamicResource Bg3E3E42}">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <Ellipse Width="9" Height="9" Fill="{Binding #ConnectionIndicator.Fill}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding #ConnectionStatusText.Text}" FontSize="12"/>
+                                <TextBlock Text="⚙" FontSize="12"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Content="{local:T 'Classic look'}" Click="ClassicLookButton_Click" Margin="0,2" Padding="10,6" FontSize="12" Background="{DynamicResource Bg3E3E42}"/>
+                        <local:LanguageButton x:Name="LanguageButtonHeader" Margin="6,2,0,2" Padding="10,6" FontSize="12" Background="{DynamicResource Bg3E3E42}"/>
+                    </WrapPanel>
+                    <WrapPanel Grid.Row="1" x:Name="XrayChips"/>
+                </Grid>
+            </Border>
+
+            <!-- Content Pages -->
+            <Grid Grid.Row="1" x:Name="ContentArea" Margin="15">
+
+                <!-- The 3D look: the console stays behind everything -->
+                <local:XrayView x:Name="XrayConsole" ClipToBounds="True" IsVisible="False"/>
+                <Grid x:Name="XrayHome" IsVisible="False" RowDefinitions="*,Auto">
+                    <WrapPanel Grid.Row="1" x:Name="XrayPartButtons" HorizontalAlignment="Center" Margin="4" IsVisible="False"/>
+                </Grid>
+
+                <Border x:Name="XraySearchPanel" IsVisible="False" ZIndex="50" HorizontalAlignment="Center" VerticalAlignment="Top" MaxWidth="620" MaxHeight="460" Margin="8"
+                        Background="{DynamicResource BgDrawer}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="14" Padding="6">
+                    <ListBox x:Name="XrayResults" BorderThickness="0" Tapped="XrayResults_Tapped"/>
+                </Border>
+                
+                <Border x:Name="PageHost">
+                <Panel>
+
+                <!-- The 3D look's connection page: filled with the sidebar's own controls -->
+                <ScrollViewer x:Name="PageConnection" IsVisible="False" HorizontalScrollBarVisibility="Disabled">
+                    <local:Stage3D x:Name="ConnectionStage"/>
+                </ScrollViewer>
+
+                <!-- PAGE 1: File Transfer -->
+                <Grid x:Name="PageFiles" IsVisible="True">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- The 3D look: thickness and tilt for the panels of this page -->
+                    <local:Relief3D x:Name="FilesRelief" Grid.RowSpan="4"/>
+
+                    <!-- Storage Info Bar -->
+                    <Border Grid.Row="0" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="4" Padding="15" Margin="0,0,0,15" x:Name="StorageInfoPanel" IsVisible="False">
+                        <StackPanel>
+                        <Grid x:Name="StorageInfoGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock Text="{local:T 'Total:'}" Width="100" Foreground="{DynamicResource Fg999999}"/>
+                                    <TextBlock x:Name="TotalCapacityText" Text="---" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{local:T 'Free:'}" Width="100" Foreground="{DynamicResource Fg999999}"/>
+                                    <TextBlock x:Name="RealFreeSpaceText" Text="---" FontWeight="Bold" Foreground="#28A745"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock Text="{local:T 'Games &amp; Apps:'}" Width="110" Foreground="{DynamicResource Fg999999}"/>
+                                    <TextBlock x:Name="MountedGamesText" Text="---" FontWeight="Bold" Foreground="{DynamicResource Fg007ACC}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{local:T 'User Data:'}" Width="110" Foreground="{DynamicResource Fg999999}"/>
+                                    <TextBlock x:Name="UserDataText" Text="---" FontWeight="Bold"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock Text="{local:T 'Reserved:'}" Width="80" Foreground="{DynamicResource Fg999999}"/>
+                                    <TextBlock x:Name="ReservedSpaceText" Text="---" FontWeight="Bold" Foreground="#FFC107"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{local:T 'Used:'}" Width="80" Foreground="{DynamicResource Fg999999}"/>
+                                    <TextBlock x:Name="TotalUsedText" Text="---" FontWeight="Bold" Foreground="#DC3545"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                        <local:StorageBar3D x:Name="StorageBar" IsVisible="False" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Profile Selection -->
+                    <Border Grid.Row="1" x:Name="ProfilePane" Background="{DynamicResource Bg252526}" CornerRadius="4" Padding="10" Margin="0,0,0,15">
+                        <WrapPanel>
+                            <TextBlock Text="{local:T 'Profile:'}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <ComboBox x:Name="PS5ProfileComboBox" MinWidth="150" SelectionChanged="PS5ProfileComboBox_SelectionChanged" Background="{DynamicResource Bg2D2D30}" Foreground="White" BorderBrush="{DynamicResource Bd3E3E42}" Margin="0,0,8,0"/>
+                            <Button Content="{local:T '💾 Save'}" Click="SaveProfileButton_Click" Padding="8,4" Background="#28A745" Margin="0,0,5,0"/>
+                            <Button Content="{local:T '🗑️ Delete'}" Click="DeleteProfileButton_Click" Padding="8,4" Background="#DC3545" Margin="0,0,15,0"/>
+                            <Button Content="{local:T '🔄 Refresh Storage'}" Click="RefreshStorageButton_Click" Padding="8,4" Background="{DynamicResource Bg007ACC}"/>
+                        </WrapPanel>
+                    </Border>
+
+                    <!-- File Browser -->
+                    <Grid Grid.Row="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Local/PS5 tab switcher — narrow layout only -->
+                        <WrapPanel x:Name="MobileFilesTabBar" Grid.Row="0" IsVisible="False" HorizontalAlignment="Center" Margin="0,0,0,8">
+                            <Button x:Name="MobileLocalTab" Content="{local:T '📁 Local Files'}" Click="MobileLocalTab_Click" Padding="12,6" Margin="0,0,8,0" Background="{DynamicResource Bg007ACC}"/>
+                            <Button x:Name="MobilePs5Tab" Content="{local:T '🎮 PS5 Files'}" Click="MobilePs5Tab_Click" Padding="12,6"/>
+                        </WrapPanel>
+
+                        <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Local Files -->
+                        <Border x:Name="LocalFilesPane" Grid.Column="0" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="4">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{DynamicResource Bg2D2D30}" Padding="10" CornerRadius="4,4,0,0">
+                                    <TextBlock x:Name="LocalFilesHeader" Text="{local:T '📁 Local Files'}" FontSize="14" FontWeight="SemiBold"/>
+                                </Border>
+                                <ListBox Grid.Row="1" x:Name="LocalFilesListBox" BorderThickness="0" DragDrop.AllowDrop="True" DoubleTapped="LocalFilesListBox_DoubleTapped">
+                                    <ListBox.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="{local:T '📦 Install on PS5 (.pkg)'}" Click="InstallLocalPkgMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '🔌 Disconnect NAS session'}" Click="DisconnectNasMenuItem_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T '🗑️ Remove from list'}" Click="RemoveLocalFileMenuItem_Click"/>
+                                        </ContextMenu>
+                                    </ListBox.ContextMenu>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="5">
+                                                <TextBlock Text="{Binding Icon}" FontSize="16" Margin="0,0,10,0"/>
+                                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <WrapPanel Grid.Row="2" Margin="10" HorizontalAlignment="Center">
+                                    <Button x:Name="LocalBrowseBackBtn" Content="{local:T '⬆ Back'}" Click="LocalBrowseBack_Click" Padding="10,5" Margin="0,0,5,0" Background="#6C757D" IsVisible="False" ToolTip.Tip="{local:T 'Leave browse mode / go up one level'}"/>
+                                    <Button Content="{local:T '📄 Files'}" Click="BrowseFilesButton_Click" Padding="10,5" Margin="0,0,5,0"/>
+                                    <Button Content="{local:T '📁 Folder'}" Click="BrowseFolderButton_Click" Padding="10,5" Margin="0,0,5,0"/>
+                                    <Button Content="{local:T '🌐 NAS'}" Click="AddNasPath_Click" Padding="10,5" Background="#17A2B8" Margin="0,0,5,0" ToolTip.Tip="{local:T 'Add network/NAS path (\\\\server\\share)'}"/>
+                                    <Button Content="{local:T '🗑️ Clear'}" Click="ClearLocalFiles_Click" Padding="10,5" Background="#DC3545"/>
+                                </WrapPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- PS5 Files -->
+                        <Border x:Name="Ps5FilesPane" Grid.Column="2" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="4">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{DynamicResource Bg2D2D30}" Padding="10" CornerRadius="4,4,0,0">
+                                    <TextBlock Text="{local:T '🎮 PS5 Files'}" FontSize="14" FontWeight="SemiBold"/>
+                                </Border>
+                                <StackPanel Grid.Row="1" Margin="10" Background="{DynamicResource Bg2D2D30}">
+                                    <WrapPanel Margin="0,0,0,5">
+                                        <TextBlock Text="{local:T 'Path:'}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBox x:Name="CurrentPathTextBox" Text="/data" MinWidth="150" Margin="0,0,8,0"/>
+                                        <Button Content="{local:T 'Go'}" Click="GoButton_Click" Padding="10,5" Margin="0,0,8,0"/>
+                                        <ComboBox x:Name="FavoritesComboBox" MinWidth="100" SelectionChanged="FavoritesComboBox_SelectionChanged" Background="{DynamicResource Bg2D2D30}" Foreground="White" BorderBrush="{DynamicResource Bd3E3E42}" Margin="0,0,5,0"/>
+                                        <Button Content="⭐" Click="AddFavoriteButton_Click" Padding="6,5" Background="#28A745" Margin="0,0,3,0"/>
+                                        <Button Content="✖" Click="RemoveFavoriteButton_Click" Padding="6,5" Background="#DC3545"/>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <TextBlock Text="🔍" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                        <TextBox x:Name="SearchTextBox" MinWidth="150" Background="{DynamicResource Bg1E1E1E}" Margin="0,0,5,0"/>
+                                        <Button Content="{local:T 'Clear'}" Click="ClearSearchButton_Click" Padding="8,5" Background="{DynamicResource Bg3E3E42}"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                                <ListBox Grid.Row="2" x:Name="PS5FilesListBox" BorderThickness="0" SelectionMode="Multiple" DoubleTapped="PS5FilesListBox_DoubleTapped">
+                                    <ListBox.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="{local:T '⬇️ Download'}" Click="DownloadMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '⬇️ Download Selected'}" Click="DownloadSelectedMenuItem_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T '📁 Create Folder'}" Click="CreateFolderMenuItem_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T '📝 Rename'}" Click="RenameMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '📋 Copy'}" Click="CopyMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '✂️ Move'}" Click="MoveMenuItem_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T '🔐 Change Permissions'}" Click="ChmodMenuItem_Click"/>
+                                            <MenuItem Header="{local:T 'ℹ️ Properties'}" Click="PropertiesMenuItem_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T '📋 Copy Path'}" Click="CopyPathMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '💻 Open Terminal Here'}" Click="OpenTerminalHereMenuItem_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T '🗑️ Delete'}" Click="DeleteMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '🗑️ Delete Selected'}" Click="DeleteSelectedMenuItem_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T '🔄 Refresh'}" Click="RefreshMenuItem_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T 'Sort By'}">
+                                                <MenuItem Header="{local:T '📝 Name'}" Click="SortByNameMenuItem_Click"/>
+                                                <MenuItem Header="{local:T '📏 Size'}" Click="SortBySizeMenuItem_Click"/>
+                                                <MenuItem Header="{local:T '📅 Date'}" Click="SortByDateMenuItem_Click"/>
+                                            </MenuItem>
+                                        </ContextMenu>
+                                    </ListBox.ContextMenu>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="5">
+                                                <TextBlock Text="{Binding Icon}" FontSize="16" Margin="0,0,10,0"/>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding SizeFormatted}" FontSize="11" Foreground="{DynamicResource Fg999999}"/>
+                                                        <TextBlock Text="{Binding PermissionsText}" FontSize="11" Foreground="#6A9955" Margin="8,0,0,0"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <StackPanel Grid.Row="3" x:Name="FileOpStatusPanel" Orientation="Horizontal" Margin="10,6" IsVisible="False">
+                                    <ProgressBar x:Name="FileOpProgressBar" Width="140" Height="6" Minimum="0" Maximum="100" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock x:Name="FileOpStatusText" Text="" Foreground="#4EC9B0" FontSize="11" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Action Buttons (anchored bottom-right of the file page) -->
+                    <WrapPanel Grid.Row="3" x:Name="FileActions" HorizontalAlignment="Right" Margin="0,12,0,0">
+                        <Button x:Name="UploadButton" Content="{local:T '📤 Upload'}" Click="UploadButton_Click" Height="45" MinWidth="140" Padding="14,0" FontSize="14" FontWeight="SemiBold" Background="{DynamicResource Bg007ACC}" IsEnabled="False" Margin="0,0,10,0"/>
+                        <Button x:Name="MountGamesButton" Content="{local:T '🎮 Mount Games'}" Click="MountGamesButton_Click" Height="45" MinWidth="160" Padding="14,0" FontSize="14" FontWeight="SemiBold" Background="#28A745" IsEnabled="False"/>
+                    </WrapPanel>
+                </Grid>
+
+                <!-- PAGE 2: Games -->
+                <Grid x:Name="PageGames" IsVisible="False">
+                    <TabControl x:Name="GamesTabControl" Background="{DynamicResource Bg1E1E1E}" SelectionChanged="GamesTabControl_SelectionChanged">
+                        <TabItem x:Name="TabGames" Header="{local:T '🎮 Games'}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="{DynamicResource Bg252526}" CornerRadius="4" Padding="12" Margin="0,0,0,15">
+                        <WrapPanel>
+                            <TextBlock Text="{local:T '🎮 Games'}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource Fg007ACC}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <TextBlock x:Name="GameCountText" Text="{local:T '(0 games)'}" FontSize="12" Foreground="{DynamicResource Fg999999}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <Button x:Name="RefreshGameListButton" Content="{local:T '🔄 Refresh'}" Click="RefreshGameListButton_Click" Padding="10,5" Margin="0,0,8,0"/>
+                            <Button x:Name="MountGamesFromListButton" Content="{local:T '📥 Mount All'}" Click="MountGamesButton_Click" Padding="10,5" Background="#28A745"/>
+                            <Button x:Name="UnmountAllGamesButton" Content="{local:T '🗑️ Unmount All'}" Click="UnmountAllGamesButton_Click" Padding="10,5" Margin="8,0,0,0" Background="#8B0000"/>
+                        </WrapPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Background="{DynamicResource Bg252526}" CornerRadius="4" Padding="8" Margin="0,0,0,10">
+                        <Grid x:Name="GameToolbarGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="GameSearchBox" PlaceholderText="{local:T '🔍 Search games...'}" TextChanged="GameSearchBox_TextChanged" Background="{DynamicResource Bg1E1E1E}" BorderBrush="{DynamicResource Bd3E3E42}" VerticalContentAlignment="Center"/>
+                            <ComboBox Grid.Column="1" x:Name="GameSortComboBox" Width="150" Margin="8,0,0,0" SelectedIndex="0" SelectionChanged="GameSortComboBox_SelectionChanged" VerticalContentAlignment="Center">
+                                <ComboBoxItem Content="{local:T 'Name A→Z'}"/>
+                                <ComboBoxItem Content="{local:T 'Name Z→A'}"/>
+                                <ComboBoxItem Content="{local:T 'Size ↑'}"/>
+                                <ComboBoxItem Content="{local:T 'Size ↓'}"/>
+                                <ComboBoxItem Content="{local:T 'Title ID'}"/>
+                                <ComboBoxItem Content="{local:T 'Mounted first'}"/>
+                            </ComboBox>
+                        </Grid>
+                    </Border>
+
+                    <ListBox Grid.Row="2" x:Name="MountedGamesListBox" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0" DoubleTapped="MountedGamesListBox_DoubleTapped">
+                        <ListBox.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="{local:T '▶ Launch Game'}" Click="LaunchGameMenuItem_Click"/>
+                                <MenuItem Header="{local:T 'ℹ️ View Details'}" Click="ViewGameDetailsMenuItem_Click"/>
+                                <MenuItem Header="{local:T '📥 Mount Game'}" Click="MountGameMenuItem_Click"/>
+                                <MenuItem Header="{local:T '🗑️ Unmount Game'}" Click="UnmountGameMenuItem_Click"/>
+                                <MenuItem Header="{local:T '📂 Open Path'}" Click="OpenGamePathMenuItem_Click"/>
+                            </ContextMenu>
+                        </ListBox.ContextMenu>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource Bg2D2D30}" CornerRadius="6" Padding="12" Margin="3">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0" Width="80" Height="80" Margin="0,0,15,0">
+                                            <Border Classes="cover" Background="{DynamicResource Bg3E3E42}" CornerRadius="8">
+                                                <TextBlock Text="🎮" FontSize="36" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <Border CornerRadius="8" ClipToBounds="True">
+                                                <Image Source="{Binding Icon}" Stretch="UniformToFill"/>
+                                            </Border>
+                                        </Grid>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                <TextBlock Text="{Binding TitleId}" FontSize="13" Foreground="{DynamicResource Fg007ACC}" FontWeight="SemiBold"/>
+                                                <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}"/>
+                                                <TextBlock Text="{Binding Region}" FontSize="13" Foreground="#FFC107"/>
+                                                <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}"/>
+                                                <TextBlock Text="{Binding SizeDisplay}" FontSize="13" Foreground="#9CDCFE"/>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Path}" FontSize="11" Foreground="{DynamicResource Fg666666}" Margin="0,5,0,0"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="2" Background="{Binding StatusBrush}" CornerRadius="12" Padding="12,6" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding StatusDisplay}" FontSize="12" Foreground="White" FontWeight="SemiBold"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Remote Play tab -->
+                        <TabItem x:Name="TabRemotePlay" Header="{local:T '📺 Remote Play'}">
+                            <ScrollViewer Background="{DynamicResource Bg1E1E1E}">
+                                <StackPanel Margin="15">
+                                    <WrapPanel Margin="0,0,0,15">
+                                        <TextBlock Classes="heading slim" Text="{local:T '📺 Remote Play'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                                    </WrapPanel>
+
+                                    <!-- Status -->
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock x:Name="RpStateText" Text="—" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource FgCCCCCC}" Margin="0,0,0,6"/>
+                                                <TextBlock x:Name="RpAccountText" Text="{local:T 'Account: —'}" FontSize="12" Foreground="#9CDCFE" FontFamily="Consolas" Margin="0,0,0,3"/>
+                                                <TextBlock x:Name="RpServiceText" Text="{local:T 'Service: —'}" FontSize="12" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,3"/>
+                                                <TextBlock x:Name="RpErrorText" Text="" FontSize="12" Foreground="#F48771" TextWrapping="Wrap" Margin="0,4,0,0" IsVisible="False"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" x:Name="RpDevicesText" Text="" FontSize="12" Foreground="#28A745" VerticalAlignment="Top"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Pairing / Connect -->
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <TextBlock Text="{local:T '🔐 Pairing &amp; Connect'}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource FgCCCCCC}" Margin="0,0,0,10"/>
+                                            <StackPanel x:Name="RpPinPanel" IsVisible="False" Margin="0,0,0,10">
+                                                <WrapPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{local:T 'PIN: '}" Foreground="{DynamicResource Fg808080}" FontSize="14" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="RpPinText" Text="—" FontSize="28" FontWeight="Bold" Foreground="#FFC107" FontFamily="Consolas" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="RpPinCountdown" Text="" Foreground="{DynamicResource Fg808080}" FontSize="13" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                                </WrapPanel>
+                                                <TextBlock Text="{local:T 'Pairing runs automatically — no need to type this anywhere.'}" Foreground="{DynamicResource Fg707070}" FontSize="11" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                            <WrapPanel>
+                                                <Button Content="{local:T '📺 Remote Play'}" x:Name="RpPlayButton" Click="RpPlay_Click" Padding="22,9" Background="#28A745" FontWeight="SemiBold" Margin="0,0,10,0"
+                                                        ToolTip.Tip="{local:T 'Opens the picture. It pairs this device first if needed, and away from home it connects through Suite Link by itself.'}"/>
+                                                <Button Content="{local:T '⏹ Cancel pairing'}" x:Name="RpCancelButton" Click="RpCancel_Click" Padding="10,8" Background="#DC3545" IsVisible="False"
+                                                        ToolTip.Tip="{local:T 'Closes the console\'s pairing window'}"/>
+                                            </WrapPanel>
+                                            <!-- picture options: also used by Suite Link's Remote Play -->
+                                            <WrapPanel Margin="0,12,0,0">
+                                                <TextBlock Text="{local:T 'Picture quality: '}" Foreground="{DynamicResource Fg808080}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                <ComboBox x:Name="RpQualityBox" MinWidth="170" VerticalAlignment="Center" Margin="0,0,18,6"
+                                                          ToolTip.Tip="{local:T 'Auto picks by device and connection: 1080p on a PC, 720p on a phone, 540p through a tunnel. Changes apply the next time the stream starts.'}">
+                                                    <ComboBoxItem Content="{local:T 'Auto (recommended)'}" Tag="auto"/>
+                                                    <ComboBoxItem Content="{local:T 'High'}" Tag="high"/>
+                                                    <ComboBoxItem Content="{local:T 'Balanced'}" Tag="medium"/>
+                                                    <ComboBoxItem Content="{local:T 'Low (slow network)'}" Tag="low"/>
+                                                </ComboBox>
+                                                <TextBlock Text="{local:T 'Video format: '}" Foreground="{DynamicResource Fg808080}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                <ComboBox x:Name="RpCodecBox" MinWidth="220" VerticalAlignment="Center" Margin="0,0,18,6">
+                                                    <ComboBoxItem Content="{local:T 'H.265 (better picture)'}"/>
+                                                    <ComboBoxItem Content="{local:T 'H.264 (if H.265 gives trouble)'}"/>
+                                                </ComboBox>
+                                                <CheckBox x:Name="RpVibrationBox" Content="{local:T 'Vibration'}" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                                            </WrapPanel>
+                                            <ProgressBar x:Name="RpProgress" IsVisible="False" IsIndeterminate="True" Height="3" Margin="0,12,0,0"/>
+                                            <TextBlock x:Name="RpPairStatus" Text="" FontSize="12" Foreground="#9CDCFE" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Suite Link — remote access -->
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <TextBlock Text="{local:T '🌐 Suite Link (remote)'}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource FgCCCCCC}" Margin="0,0,0,10"/>
+                                            <!-- The code is chosen by hand; the key is made by the console and only copied. -->
+                                            <StackPanel Margin="0,0,0,4">
+                                                <WrapPanel>
+                                                    <TextBlock MinWidth="120" Text="{local:T 'Link code: '}" Foreground="{DynamicResource Fg808080}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                    <TextBox x:Name="RpLinkCodeBox" Width="140" FontFamily="Consolas" FontSize="14" PlaceholderText="CODE" VerticalAlignment="Center" TextChanged="RpLinkCode_TextChanged" Margin="0,0,8,6"/>
+                                                    <Button Content="{local:T '📤 Set code'}" x:Name="RpLinkSetButton" Click="RpLinkSet_Click" Padding="10,6" Background="#0E7A3D" Margin="0,0,8,6"
+                                                            ToolTip.Tip="{local:T 'Changes the 8-char code on the console. The key stays the same. A-Z (no I/O) and 2-9. Needs an active connection.'}"/>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <TextBlock MinWidth="120" Text="{local:T 'Link key: '}" Foreground="{DynamicResource Fg808080}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                    <TextBox x:Name="RpLinkKeyBox" Width="200" FontFamily="Consolas" FontSize="14" IsReadOnly="True" PlaceholderText="XXXX-XXXX-XXXX-XXXX" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                    <Button Content="{local:T '🔑 New key'}" x:Name="RpLinkRekeyButton" Click="RpLinkRekey_Click" Padding="10,6" Background="#A1260D" Margin="0,0,8,6"
+                                                            ToolTip.Tip="{local:T 'Gives the console a brand new key; the code stays the same. Every other device stops working until you give it the new line. Needs an active connection.'}"/>
+                                                    <Button Content="{local:T '📋 Copy'}" x:Name="RpLinkCopyButton" Click="RpLinkCopy_Click" Padding="10,6" Margin="0,0,8,6"
+                                                            ToolTip.Tip="{local:T 'Copies CODE-KEY, the whole line to give to someone.'}"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                            <TextBlock Text="{local:T 'Got a whole line from someone? Paste it into the code box, the key fills in by itself.'}" Foreground="{DynamicResource Fg808080}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                            <WrapPanel VerticalAlignment="Center" Margin="0,0,0,8">
+                                                <TextBlock MinWidth="120" Text="{local:T 'Connection path: '}" Foreground="{DynamicResource Fg808080}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <ComboBox x:Name="RpTransportBox" Width="140" SelectedIndex="0" VerticalAlignment="Center"
+                                                        ToolTip.Tip="{local:T 'Force the transport. Auto races every path and prefers direct IPv6 > IPv4 > punch > relay; the rest try only what they say.'}">
+                                                    <ComboBoxItem Content="{local:T '🔀 Auto'}" Tag="auto"/>
+                                                    <ComboBoxItem Content="{local:T 'Direct IPv6'}" Tag="ipv6"/>
+                                                    <ComboBoxItem Content="{local:T 'Direct IPv4'}" Tag="ipv4"/>
+                                                    <ComboBoxItem Content="{local:T 'UDP punch'}" Tag="punch"/>
+                                                    <ComboBoxItem Content="{local:T 'MQTT relay'}" Tag="relay"/>
+                                                </ComboBox>
+                                            </WrapPanel>
+                                            <TextBlock x:Name="RpLinkStatus" Text="{local:T 'Remote: connect once on the home network — the app reads the console\'s code and link key. Then, from anywhere: “Connect from outside” on the left for the app, Remote Play for the picture.'}" FontSize="12" Foreground="#9CDCFE" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Play together — friends as extra controllers -->
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <TextBlock Text="{local:T '🎮 Play together'}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource FgCCCCCC}" Margin="0,0,0,6"/>
+                                            <StackPanel x:Name="PlayPs5Panel" IsVisible="False" Margin="0,0,0,10">
+                                                <TextBlock Text="{local:T 'The PS5 hosts by itself (no computer needed while playing)'}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource FgCCCCCC}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                                <TextBlock Text="{local:T 'The PS5 sends the picture to everyone. Start it while at home; after that this device can be switched off.'}" Foreground="{DynamicResource Fg808080}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                                <WrapPanel>
+                                                    <Button Content="{local:T '▶ Start on the PS5'}" x:Name="PlayPs5StartButton" Click="PlayPs5Start_Click" Padding="14,6" Background="#28A745" FontWeight="SemiBold" Margin="0,0,8,6"/>
+                                                    <Button Content="{local:T '⏹ Stop on the PS5'}" Click="PlayPs5Stop_Click" Padding="10,6" Margin="0,0,8,6"/>
+                                                </WrapPanel>
+                                                <StackPanel x:Name="PlayPs5Codes" IsVisible="False">
+                                                    <WrapPanel>
+                                                        <TextBlock MinWidth="120" Text="{local:T 'Your code: '}" Foreground="{DynamicResource Fg808080}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                        <TextBox x:Name="PlayPs5OwnBox" Width="170" FontFamily="Consolas" FontSize="14" IsReadOnly="True" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                        <Button Content="{local:T '🎮 Join'}" Click="PlayPs5Join_Click" Padding="14,6" Background="#6C2BD9" FontWeight="SemiBold" Margin="0,0,8,6"/>
+                                                    </WrapPanel>
+                                                    <WrapPanel>
+                                                        <TextBlock MinWidth="120" Text="{local:T 'Friend code: '}" Foreground="{DynamicResource Fg808080}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                        <TextBox x:Name="PlayPs5FriendBox" Width="170" FontFamily="Consolas" FontSize="14" IsReadOnly="True" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                        <Button Content="{local:T '📋 Copy'}" Click="PlayPs5Copy_Click" Padding="10,6" Margin="0,0,8,6"/>
+                                                    </WrapPanel>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel x:Name="PlayHostPanel">
+                                                <TextBlock Text="{local:T 'With this computer as the host'}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource FgCCCCCC}" Margin="0,0,0,4"/>
+                                                <TextBlock Text="{local:T 'Friends anywhere join with a play code and each gets a controller of their own on your console. They need no PS5 and never see your account or your link code. The picture they get comes from this computer, so it stays on.'}" Foreground="{DynamicResource Fg808080}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                                <WrapPanel>
+                                                    <TextBlock MinWidth="120" Text="{local:T 'Play code: '}" Foreground="{DynamicResource Fg808080}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                    <TextBox x:Name="PlayCodeBox" Width="170" FontFamily="Consolas" FontSize="14" IsReadOnly="True" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                    <Button Content="{local:T '📋 Copy'}" Click="PlayCopy_Click" Padding="10,6" Margin="0,0,8,6"/>
+                                                    <Button Content="{local:T '🔑 New code'}" x:Name="PlayNewCodeButton" Click="PlayNewCode_Click" Padding="10,6" Margin="0,0,8,6"
+                                                            ToolTip.Tip="{local:T 'Whoever has the old code can no longer join.'}"/>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Button Content="{local:T '▶ Start'}" x:Name="PlayStartButton" Click="PlayStart_Click" Padding="14,6" Background="#28A745" FontWeight="SemiBold" Margin="0,0,8,6"/>
+                                                    <ComboBox x:Name="PlayQualityBox" SelectedIndex="1" VerticalAlignment="Center" Margin="0,0,8,6"
+                                                              ToolTip.Tip="{local:T 'Each friend uses this much of your upload speed.'}">
+                                                        <ComboBoxItem Content="540p · 30 fps · 1.5 Mbps"/>
+                                                        <ComboBoxItem Content="720p · 30 fps · 4 Mbps"/>
+                                                        <ComboBoxItem Content="720p · 60 fps · 6 Mbps"/>
+                                                    </ComboBox>
+                                                    <CheckBox x:Name="PlayPsBox" Content="{local:T 'Friends may use the PS button'}" IsCheckedChanged="PlayPs_Changed" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                    <Button x:Name="PlayMicButton" IsVisible="False" Content="{local:T '🎤 Mic off'}" Click="PlayMic_Click" Padding="10,6" Margin="0,0,0,6"
+                                                            ToolTip.Tip="{local:T 'Use headphones, or the others hear the game through your microphone.'}"/>
+                                                </WrapPanel>
+                                                <StackPanel x:Name="PlayFriendsPanel" Spacing="4"/>
+                                            </StackPanel>
+                                            <TextBlock Text="{local:T 'Join a friend: type the play code they gave you.'}" Foreground="{DynamicResource Fg808080}" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,6"/>
+                                            <WrapPanel>
+                                                <TextBox x:Name="PlayNameBox" Width="130" MaxLength="24" PlaceholderText="{local:T 'Your name'}" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                <TextBox x:Name="PlayJoinBox" Width="170" FontFamily="Consolas" FontSize="14" PlaceholderText="XXXX-XXXX-XXXX" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                                <Button Content="{local:T '🎮 Join'}" Click="PlayJoin_Click" Padding="14,6" Background="#6C2BD9" FontWeight="SemiBold" Margin="0,0,8,6"/>
+                                            </WrapPanel>
+                                            <TextBlock x:Name="PlayStatusText" Text="" FontSize="12" Foreground="#9CDCFE" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Paired devices -->
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <TextBlock Text="{local:T '📱 Paired devices'}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource FgCCCCCC}" Margin="0,0,0,8"/>
+                                            <TextBlock x:Name="RpDevicesList" Text="—" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource FgAAAAAA}" TextWrapping="Wrap"/>
+                                            <TextBlock x:Name="RpOurRegText" Text="" FontSize="11" Foreground="#28A745" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                            <WrapPanel Margin="0,10,0,0">
+                                                <Button Content="{local:T '🗑 Unpair'}" x:Name="RpUnpairButton" Click="RpUnpair_Click" Padding="12,6" Background="#6E2626" FontWeight="SemiBold"
+                                                        ToolTip.Tip="{local:T 'Forgets every paired device for the signed-in user — the console\'s table and this PC\'s saved keys. Remote Play then needs a fresh Pair.'}"/>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <!-- Prospero Store Site (homebrew.page native PS5 catalog) -->
+                        <TabItem x:Name="TabProspero" Header="{local:T '🌐 Prospero Store Site'}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{DynamicResource Bg252526}" CornerRadius="4" Padding="12" Margin="0,0,0,15">
+                                    <WrapPanel>
+                                        <TextBlock Text="{local:T '🌐 Prospero Store Site'}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource Fg007ACC}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                                        <Button Content="{local:T '🔄 Refresh Catalog'}" Click="ProsperoRefresh_Click" Padding="10,5" Margin="0,0,8,0"/>
+                                        <TextBlock x:Name="ProsperoStatusText" Text="" Foreground="{DynamicResource Fg999999}" VerticalAlignment="Center"/>
+                                    </WrapPanel>
+                                </Border>
+                                <Border Grid.Row="1" Background="{DynamicResource Bg252526}" CornerRadius="4" Padding="8" Margin="0,0,0,10">
+                                    <Grid x:Name="ProsperoToolbarGrid">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="ProsperoSearchBox" PlaceholderText="{local:T '🔍 Search apps...'}" TextChanged="ProsperoSearch_TextChanged" Background="{DynamicResource Bg1E1E1E}" BorderBrush="{DynamicResource Bd3E3E42}" VerticalContentAlignment="Center"/>
+                                        <ComboBox Grid.Column="1" x:Name="ProsperoCategoryComboBox" Width="140" Margin="8,0,0,0" SelectedIndex="0" SelectionChanged="ProsperoCategory_SelectionChanged" VerticalContentAlignment="Center">
+                                            <ComboBoxItem Content="{local:T 'All'}"/>
+                                            <ComboBoxItem Content="{local:T 'Apps'}"/>
+                                            <ComboBoxItem Content="{local:T 'Games'}"/>
+                                            <ComboBoxItem Content="{local:T 'Tools'}"/>
+                                            <ComboBoxItem Content="{local:T 'Coming soon'}"/>
+                                        </ComboBox>
+                                        <ComboBox Grid.Column="2" x:Name="ProsperoSortComboBox" Width="150" Margin="8,0,0,0" SelectedIndex="0" SelectionChanged="ProsperoSort_SelectionChanged" VerticalContentAlignment="Center">
+                                            <ComboBoxItem Content="{local:T 'Name A→Z'}"/>
+                                            <ComboBoxItem Content="{local:T 'Name Z→A'}"/>
+                                            <ComboBoxItem Content="{local:T 'Size ↑'}"/>
+                                            <ComboBoxItem Content="{local:T 'Size ↓'}"/>
+                                            <ComboBoxItem Content="{local:T 'Newest first'}"/>
+                                            <ComboBoxItem Content="{local:T 'Author'}"/>
+                                        </ComboBox>
+                                    </Grid>
+                                </Border>
+                                <ListBox Grid.Row="2" x:Name="ProsperoListBox" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource Bg2D2D30}" CornerRadius="6" Padding="12" Margin="3">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid Grid.Column="0" Width="64" Height="64" Margin="0,0,15,0">
+                                                        <Border Classes="cover" Background="{DynamicResource Bg3E3E42}" CornerRadius="8">
+                                                            <TextBlock Text="🧩" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <Border CornerRadius="8" ClipToBounds="True">
+                                                            <Image Source="{Binding Icon}" Stretch="UniformToFill"/>
+                                                        </Border>
+                                                    </Grid>
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                            <TextBlock Text="{Binding TitleId}" FontSize="12" Foreground="{DynamicResource Fg007ACC}" FontWeight="SemiBold"/>
+                                                            <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}"/>
+                                                            <TextBlock Text="{Binding Version}" FontSize="12" Foreground="#FFC107"/>
+                                                            <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}"/>
+                                                            <TextBlock Text="{Binding Author}" FontSize="12" Foreground="#9CDCFE"/>
+                                                            <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}"/>
+                                                            <TextBlock Text="{Binding KindDisplay}" FontSize="12" Foreground="#CE9178"/>
+                                                            <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}"/>
+                                                            <TextBlock Text="{Binding SizeDisplay}" FontSize="12" Foreground="{DynamicResource Fg888888}"/>
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding StatusDisplay}" FontSize="11" Foreground="{Binding StatusColor}" Margin="0,3,0,0"/>
+                                                    </StackPanel>
+                                                    <Button Grid.Column="2" Content="{Binding InstallLabel}" Click="ProsperoInstall_Click" Tag="{Binding TitleId}" Padding="12,6" Background="#28A745" VerticalAlignment="Center" IsEnabled="{Binding CanInstall}"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Trophies (NpTrophy V2 viewer) -->
+                        <TabItem x:Name="TabTrophies" Header="{local:T '🏆 Trophies'}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{DynamicResource Bg252526}" CornerRadius="4" Padding="12" Margin="0,0,0,15">
+                                    <WrapPanel>
+                                        <TextBlock Text="{local:T '🏆 Trophies'}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource Fg007ACC}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                                        <RadioButton x:Name="TrophyShowAll" GroupName="TrophyPlatform" Content="{local:T 'All games'}" IsChecked="True" IsCheckedChanged="TrophyPlatform_Changed" Margin="0,0,10,0" MinHeight="0"/>
+                                        <RadioButton x:Name="TrophyShowPs5" GroupName="TrophyPlatform" Content="{local:T 'PS5 games'}" IsCheckedChanged="TrophyPlatform_Changed" Margin="0,0,10,0" MinHeight="0"/>
+                                        <RadioButton x:Name="TrophyShowPs4" GroupName="TrophyPlatform" Content="{local:T 'PS4 games'}" IsCheckedChanged="TrophyPlatform_Changed" Margin="0,0,15,0" MinHeight="0"/>
+                                        <TextBlock x:Name="TrophyStatusText" Text="" Foreground="{DynamicResource Fg999999}" VerticalAlignment="Center"/>
+                                    </WrapPanel>
+                                </Border>
+                                <Border Grid.Row="1" Background="{DynamicResource Bg252526}" CornerRadius="4" Padding="8" Margin="0,0,0,10">
+                                    <Grid x:Name="TrophyToolbarGrid">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TrophySetSearchBox" PlaceholderText="{local:T '🔍 Search games...'}" TextChanged="TrophySetSearchBox_TextChanged" Background="{DynamicResource Bg1E1E1E}" BorderBrush="{DynamicResource Bd3E3E42}" VerticalContentAlignment="Center"/>
+                                        <ComboBox Grid.Column="1" x:Name="TrophyUserComboBox" MinWidth="160" Margin="8,0,0,0" SelectedIndex="0" SelectionChanged="TrophyUserComboBox_SelectionChanged" VerticalContentAlignment="Center"/>
+                                        <ComboBox Grid.Column="2" x:Name="TrophySetSortComboBox" Width="150" Margin="8,0,0,0" SelectedIndex="0" SelectionChanged="TrophySetSortComboBox_SelectionChanged" VerticalContentAlignment="Center">
+                                            <ComboBoxItem Content="{local:T 'Name A→Z'}"/>
+                                            <ComboBoxItem Content="{local:T 'Name Z→A'}"/>
+                                            <ComboBoxItem Content="{local:T 'Progress ↑'}"/>
+                                            <ComboBoxItem Content="{local:T 'Progress ↓'}"/>
+                                            <ComboBoxItem Content="{local:T 'Trophy count'}"/>
+                                        </ComboBox>
+                                        <Button Grid.Column="3" Content="{local:T '💾 Backup'}" Margin="8,0,0,0" Padding="10,4" FontSize="11"
+                                                Click="TrophyBackup_Click" ToolTip.Tip="{local:T 'Snapshot this set\'s full trophy state on the console (keeps last 10)'}"/>
+                                        <Button Grid.Column="4" Content="{local:T '↩ Restore'}" Margin="8,0,0,0" Padding="10,4" FontSize="11"
+                                                Click="TrophyRestore_Click" ToolTip.Tip="{local:T 'Restore the newest snapshot for this set — rolls back a bad unlock/reset'}"/>
+                                        <Button Grid.Column="5" Content="{local:T '📅 Dates'}" Margin="8,0,0,0" Padding="10,4" FontSize="11"
+                                                Click="TrophyDateAll_Click" ToolTip.Tip="{local:T 'Set new unlock dates for all unlocked trophies of this game'}"/>
+                                        <Button Grid.Column="6" x:Name="TrophyUnlockAllButton" Content="{local:T '🔓 Unlock All'}" Margin="8,0,0,0" Padding="10,4" FontSize="11"
+                                                Click="TrophyUnlockAll_Click" ToolTip.Tip="{local:T 'Unlock every locked trophy of the selected game — the game must be RUNNING'}"/>
+                                        <Button Grid.Column="7" Content="🔄" Margin="8,0,0,0" Padding="10,4" FontSize="11"
+                                                Click="TrophyRefresh_Click" ToolTip.Tip="{local:T 'Refresh trophy sets from the console'}"/>
+                                    </Grid>
+                                </Border>
+                                <Grid x:Name="TrophyMainGrid" Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="320"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ListBox Grid.Column="0" x:Name="TrophySetsListBox" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0" SelectionChanged="TrophySetsListBox_SelectionChanged" Margin="0,0,8,0">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{DynamicResource Bg2D2D30}" CornerRadius="6" Padding="10" Margin="3"
+                                                        BorderBrush="{Binding SetBorderBrush}" BorderThickness="{Binding SetBorderThickness}">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid Grid.Column="0" Width="48" Height="48" Margin="0,0,10,0">
+                                                            <Border Classes="cover" Background="{DynamicResource Bg3E3E42}" CornerRadius="6" ClipToBounds="True">
+                                                                <Image Source="{Binding Icon}" Stretch="UniformToFill"/>
+                                                            </Border>
+                                                            <Border IsVisible="{Binding CompleteMarkVisible}"
+                                                                    Width="18" Height="18" CornerRadius="9"
+                                                                    Background="#3FB950" HorizontalAlignment="Right"
+                                                                    VerticalAlignment="Top" Margin="-4,-4,0,0"
+                                                                    ToolTip.Tip="{local:T '100% complete'}">
+                                                                <TextBlock Text="✔" FontSize="10" FontWeight="Bold"
+                                                                           Foreground="#1E1E1E" HorizontalAlignment="Center"
+                                                                           VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </Grid>
+                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding GameName}" FontSize="13" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                                                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                                <TextBlock Text="{Binding NpCommunicationId}" FontSize="11" Foreground="{DynamicResource Fg007ACC}"/>
+                                                                <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}"/>
+                                                                <TextBlock Text="{Binding ProgressDisplay}" FontSize="11" Foreground="#9CDCFE"/>
+                                                            </StackPanel>
+                                                            <TextBlock Text="{Binding UserIdDisplay}" FontSize="10" Foreground="{DynamicResource Fg888888}" Margin="0,2,0,0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <ListBox Grid.Column="1" x:Name="TrophyItemsListBox" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{DynamicResource Bg2D2D30}" CornerRadius="6" Padding="10" Margin="3"
+                                                        BorderBrush="{Binding StateBorderBrush}" BorderThickness="{Binding StateBorderThickness}">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid Grid.Column="0" Width="48" Height="48" Margin="0,0,10,0">
+                                                            <Border Classes="cover" Background="{DynamicResource Bg3E3E42}" CornerRadius="6" ClipToBounds="True">
+                                                                <Image Source="{Binding Icon}" Stretch="UniformToFill"/>
+                                                            </Border>
+                                                            <Border IsVisible="{Binding UnlockedMarkVisible}"
+                                                                    Width="18" Height="18" CornerRadius="9"
+                                                                    Background="#3FB950" HorizontalAlignment="Right"
+                                                                    VerticalAlignment="Top" Margin="-4,-4,0,0"
+                                                                    ToolTip.Tip="{local:T 'Earned'}">
+                                                                <TextBlock Text="✔" FontSize="10" FontWeight="Bold"
+                                                                           Foreground="#1E1E1E" HorizontalAlignment="Center"
+                                                                           VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </Grid>
+                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Bold"/>
+                                                                <TextBlock Text="{Binding HiddenDisplay}" Margin="6,0,0,0"/>
+                                                            </StackPanel>
+                                                            <TextBlock Text="{Binding Detail}" FontSize="11" Foreground="{DynamicResource FgAAAAAA}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                                <TextBlock Text="{Binding GroupDisplay}" FontSize="10" Foreground="{DynamicResource Fg888888}"/>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                            <Border Background="{Binding GradeBrush}" CornerRadius="10" Padding="10,4" HorizontalAlignment="Right">
+                                                                <TextBlock Text="{Binding GradeDisplay}" FontSize="11" Foreground="#202020" FontWeight="Bold"/>
+                                                            </Border>
+                                                            <TextBlock Text="{Binding StateDisplay}" FontSize="10" Foreground="{Binding StateBrush}" Margin="0,5,0,0" HorizontalAlignment="Right"/>
+                                                            <Button Content="{local:T '🔓 Unlock'}" FontSize="10" Padding="10,2" Margin="0,5,0,0" HorizontalAlignment="Right"
+                                                                    IsVisible="{Binding CanUnlock}" Click="TrophyUnlock_Click"
+                                                                    ToolTip.Tip="{local:T 'Debug-unlock this trophy — requires the game to be RUNNING on the PS5'}"/>
+                                                            <Button Content="{local:T '📅 Date'}" FontSize="10" Padding="10,2" Margin="0,5,0,0" HorizontalAlignment="Right"
+                                                                    IsVisible="{Binding CanSetDate}" Click="TrophyDate_Click"
+                                                                    ToolTip.Tip="{local:T 'Change the unlock date of this trophy — the game must be CLOSED'}"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Grid>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+
+                <!-- PAGE 3: Saves & Media -->
+                <Grid x:Name="PageMedia" IsVisible="False">
+                    <TabControl x:Name="MediaTabControl" Background="{DynamicResource Bg1E1E1E}">
+                        <!-- Saves Tab -->
+                        <TabItem x:Name="TabSaves" Header="{local:T '💾 Saves'}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{DynamicResource Bg252526}" CornerRadius="4" Padding="12" Margin="10,10,10,10">
+                                    <StackPanel>
+                                        <WrapPanel>
+                                            <TextBlock Text="{local:T '💾 PS5 Save Games'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Fg007ACC}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="SaveCountText" Text="{local:T '(0 saves)'}" FontSize="12" Foreground="{DynamicResource Fg999999}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                                            <Button x:Name="RefreshSavesButton" Content="{local:T '🔄 Refresh'}" Click="RefreshSavesButton_Click" Padding="8,4" Margin="0,0,5,0"/>
+                                            <Button x:Name="MountSaveButton" Content="{local:T '🔓 Mount'}" Click="MountSaveButton_Click" Padding="8,4" Background="#4EC9B0" Foreground="#1E1E1E" Margin="0,0,5,0"/>
+                                            <Button x:Name="BrowseSaveButton" Content="{local:T '📂 Browse'}" Click="BrowseSaveButton_Click" Padding="8,4" Margin="0,0,5,0"/>
+                                            <Button x:Name="UnmountSaveButton" Content="{local:T '🔒 Unmount'}" Click="UnmountSaveButton_Click" Padding="8,4" Background="#C586C0" Foreground="#1E1E1E" Margin="0,0,5,0"/>
+                                            <Button Content="{local:T '📥 Backup'}" Click="BackupSaveButton_Click" Padding="8,4" Background="#28A745" Margin="0,0,5,0"/>
+                                            <Button Content="{local:T '📤 Restore'}" Click="RestoreSaveButton_Click" Padding="8,4" Background="#FFC107" Foreground="#1E1E1E" Margin="0,0,5,0"/>
+                                            <Button Content="{local:T '🗑️ Delete'}" Click="DeleteSaveButton_Click" Padding="8,4" Background="#DC3545"/>
+                                        </WrapPanel>
+                                        <TextBlock x:Name="SaveMountStatusText" Text="" FontSize="11" Foreground="#4EC9B0" Margin="0,8,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <ListBox Grid.Row="1" x:Name="SavesListBox" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0" Margin="10,0,10,10">
+                                    <ListBox.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="{local:T '🔓 Mount (decrypt)'}" Click="MountSaveMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '📂 Browse mounted'}" Click="BrowseSaveButton_Click"/>
+                                            <MenuItem Header="{local:T '🔒 Unmount &amp; save'}" Click="UnmountSaveButton_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T '📥 Backup (decrypted)'}" Click="BackupSaveMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '📥 Backup (raw image)'}" Click="BackupSaveRawMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '📤 Restore (decrypted)'}" Click="RestoreSaveMenuItem_Click"/>
+                                            <Separator/>
+                                            <MenuItem Header="{local:T '🗑️ Delete save'}" Click="DeleteSaveMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '📂 Copy path'}" Click="CopySavePathMenuItem_Click"/>
+                                        </ContextMenu>
+                                    </ListBox.ContextMenu>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource Bg2D2D30}" CornerRadius="4" Padding="10" Margin="2">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid Grid.Column="0" Width="48" Height="48" Margin="0,0,12,0">
+                                                        <Border Classes="cover" Background="{DynamicResource Bg3E3E42}" CornerRadius="6">
+                                                            <TextBlock Text="💾" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <Border CornerRadius="6" ClipToBounds="True">
+                                                            <Image Source="{Binding Icon}" Stretch="UniformToFill"/>
+                                                        </Border>
+                                                    </Grid>
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding GameName}" FontSize="13" FontWeight="Bold"/>
+                                                            <TextBlock Text="  •  " Foreground="{DynamicResource Fg666666}" FontSize="13"/>
+                                                            <TextBlock Text="{Binding SaveName}" FontSize="13" Foreground="#DCDCAA"/>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                            <TextBlock Text="{Binding TitleId}" FontSize="11" Foreground="{DynamicResource Fg007ACC}" FontWeight="SemiBold"/>
+                                                            <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}" FontSize="11"/>
+                                                            <TextBlock Text="{Binding SizeDisplay}" FontSize="11" Foreground="#9CDCFE"/>
+                                                            <TextBlock Text="{local:T ' • user '}" Foreground="{DynamicResource Fg666666}" FontSize="11"/>
+                                                            <TextBlock Text="{Binding ShortUserId}" FontSize="11" Foreground="{DynamicResource Fg888888}"/>
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding Path}" FontSize="10" Foreground="{DynamicResource Fg666666}" Margin="0,3,0,0"/>
+                                                    </StackPanel>
+                                                    <Border Grid.Column="2" Background="{Binding TypeBadgeColor}" CornerRadius="10" Padding="8,4" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding TypeBadge}" FontSize="10" FontWeight="Bold"/>
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Screenshots Tab -->
+                        <TabItem x:Name="TabScreenshots" Header="{local:T '📷 Screenshots'}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <WrapPanel Grid.Row="0" Margin="10,10,10,10">
+                                    <TextBlock Classes="heading slim" Text="{local:T '📷 PS5 Screenshots'}" FontWeight="Bold" Foreground="{DynamicResource Fg0E9CFF}" FontSize="14" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                                    <TextBlock x:Name="ScreenshotsCountText" Text="{local:T '(0 items)'}" Foreground="{DynamicResource FgA0A0A0}" FontSize="12" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                                    <Button Content="{local:T '🔄 Refresh'}" Padding="8,4" Background="{DynamicResource Bg0E639C}" Margin="0,0,5,0" Click="RefreshScreenshotsButton_Click"/>
+                                    <Button Content="{local:T '⬇ Download'}" Padding="8,4" Background="#28A745" Margin="0,0,5,0" Click="DownloadScreenshotButton_Click"/>
+                                    <Button Content="{local:T '🗑️ Delete'}" Padding="8,4" Background="#DC3545" Click="DeleteScreenshotButton_Click"/>
+                                </WrapPanel>
+                                <ListBox Grid.Row="1" x:Name="ScreenshotsListBox" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0" Margin="10,0,10,10" SelectionMode="Multiple" DoubleTapped="ScreenshotsListBox_DoubleTapped">
+                                    <ListBox.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="{local:T '⬇ Download'}" Click="DownloadScreenshotButton_Click"/>
+                                            <MenuItem Header="{local:T '📋 Copy Path'}" Click="CopyScreenshotPathMenuItem_Click"/>
+                                            <MenuItem Header="{local:T '🗑️ Delete'}" Click="DeleteScreenshotButton_Click"/>
+                                        </ContextMenu>
+                                    </ListBox.ContextMenu>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource Bg2D2D30}" CornerRadius="4" Padding="10" Margin="2">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid Grid.Column="0" Width="72" Height="48" Margin="0,0,12,0">
+                                                        <Border Classes="cover" Background="{DynamicResource Bg3E3E42}" CornerRadius="6">
+                                                            <TextBlock Text="🖼️" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <Border CornerRadius="6" ClipToBounds="True">
+                                                            <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"/>
+                                                        </Border>
+                                                    </Grid>
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding FileName}" FontWeight="Bold" FontSize="13"/>
+                                                        <TextBlock Text="{Binding FullPath}" FontSize="10" Foreground="{DynamicResource Fg808080}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                        <TextBlock Text="{Binding SizeDisplay}" FontSize="11" Foreground="{DynamicResource Fg0E9CFF}" HorizontalAlignment="Right"/>
+                                                        <TextBlock Text="{Binding DateDisplay}" FontSize="10" Foreground="{DynamicResource FgA0A0A0}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+
+                <!-- PAGE 4: System Info -->
+                <ScrollViewer x:Name="PageSystem" IsVisible="False">
+                    <StackPanel Margin="0,0,0,15">
+                        <!-- Header -->
+                        <WrapPanel Margin="0,0,0,15">
+                            <TextBlock Classes="heading" Text="{local:T '🖥️ PS5 System Monitor'}" FontWeight="Bold" Foreground="{DynamicResource Fg0E9CFF}" FontSize="18" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <TextBlock x:Name="HwLiveText" Classes="heading" Text="{local:T '● LIVE'}" Foreground="#28A745" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </WrapPanel>
+
+                        <!-- Row 1: System Info + Extended Info -->
+                        <Grid x:Name="SysInfoRowGrid" Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- System Info Card -->
+                            <Border Grid.Column="0" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15">
+                                <StackPanel>
+                                    <TextBlock Text="{local:T '📋 System Information'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,12"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{local:T 'Model:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="HwModelText" Text="—" FontWeight="SemiBold" Margin="0,3"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{local:T 'Serial:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="HwSerialText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{local:T 'Architecture:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="HwMachineText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{local:T 'OS:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="HwOsText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{local:T 'CPU Cores:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="HwCpuCoresText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="0" Text="{local:T 'Physical RAM:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="1" x:Name="HwPhysMemText" Text="—" Margin="0,3"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Extended Info Card -->
+                            <Border Grid.Column="2" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15">
+                                <StackPanel>
+                                    <TextBlock Text="{local:T '🔧 Extended Info'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,12"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" MinWidth="130"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{local:T 'Firmware:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="HwFirmwareText" Text="—" FontWeight="SemiBold" Foreground="#28A745" Margin="0,3"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{local:T 'Product Code:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="HwProductCodeText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{local:T 'Uptime (this boot):'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="HwTotalUptimeText" Text="—" Foreground="#FFC107" Margin="0,3"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{local:T 'Power Cycles:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="HwBootCountText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{local:T 'BD Drive:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="HwBdDriveText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="0" Text="{local:T 'Thermal Alert:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="1" x:Name="HwThermalAlertText" Text="—" Margin="0,3"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Row 2: Live Sensors -->
+                        <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                            <StackPanel>
+                                <TextBlock Text="{local:T '🌡️ Live Sensors'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,12"/>
+                                <Grid x:Name="SysSensorsGrid">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                            <TextBlock Text="{local:T '🔥 CPU Temp'}" Foreground="{DynamicResource Fg808080}" FontSize="12"/>
+                                            <TextBlock x:Name="HwCpuTempText" Text="—°C" Foreground="#FFA500" FontWeight="Bold" FontSize="14" Margin="8,0,0,0"/>
+                                        </StackPanel>
+                                        <ProgressBar x:Name="HwCpuTempBar" Height="16" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="#FF6B35"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="10,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                            <TextBlock Text="{local:T '🌡️ SoC Temp'}" Foreground="{DynamicResource Fg808080}" FontSize="12"/>
+                                            <TextBlock x:Name="HwSocTempText" Text="—°C" Foreground="#FFA500" FontWeight="Bold" FontSize="14" Margin="8,0,0,0"/>
+                                        </StackPanel>
+                                        <ProgressBar x:Name="HwSocTempBar" Height="16" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="#FF6B35"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="10,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                            <TextBlock Text="{local:T '⚡ CPU Freq'}" Foreground="{DynamicResource Fg808080}" FontSize="12"/>
+                                            <TextBlock x:Name="HwCpuFreqText" Text="{local:T '— MHz'}" Foreground="{DynamicResource Fg0E9CFF}" FontWeight="Bold" FontSize="14" Margin="8,0,0,0"/>
+                                        </StackPanel>
+                                        <ProgressBar x:Name="HwCpuFreqBar" Height="16" Minimum="0" Maximum="3500" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg0E9CFF}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3" Margin="10,0,0,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                            <TextBlock Text="{local:T '🔋 Power'}" Foreground="{DynamicResource Fg808080}" FontSize="12"/>
+                                            <TextBlock x:Name="HwSocPowerText" Text="— W" Foreground="#2D7D2D" FontWeight="Bold" FontSize="14" Margin="8,0,0,0"/>
+                                        </StackPanel>
+                                        <ProgressBar x:Name="HwSocPowerBar" Height="16" Minimum="0" Maximum="250" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="#2D7D2D"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Row 3: CPU Usage + Memory -->
+                        <Grid x:Name="SysCpuMemRowGrid" Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- CPU Usage Card -->
+                            <Border Grid.Column="0" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15">
+                                <StackPanel>
+                                    <TextBlock Text="{local:T '📊 CPU Usage (per core)'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,12"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{local:T 'Core 0:'}" Foreground="{DynamicResource Fg808080}" Width="66" FontSize="11"/>
+                                                <TextBlock x:Name="HwCpu0Text" Text="—%" Foreground="#9CDCFE" FontSize="11" Width="35"/>
+                                                <ProgressBar x:Name="HwCpu0Bar" Height="12" Width="80" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{local:T 'Core 1:'}" Foreground="{DynamicResource Fg808080}" Width="66" FontSize="11"/>
+                                                <TextBlock x:Name="HwCpu1Text" Text="—%" Foreground="#9CDCFE" FontSize="11" Width="35"/>
+                                                <ProgressBar x:Name="HwCpu1Bar" Height="12" Width="80" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{local:T 'Core 2:'}" Foreground="{DynamicResource Fg808080}" Width="66" FontSize="11"/>
+                                                <TextBlock x:Name="HwCpu2Text" Text="—%" Foreground="#9CDCFE" FontSize="11" Width="35"/>
+                                                <ProgressBar x:Name="HwCpu2Bar" Height="12" Width="80" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{local:T 'Core 3:'}" Foreground="{DynamicResource Fg808080}" Width="66" FontSize="11"/>
+                                                <TextBlock x:Name="HwCpu3Text" Text="—%" Foreground="#9CDCFE" FontSize="11" Width="35"/>
+                                                <ProgressBar x:Name="HwCpu3Bar" Height="12" Width="80" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{local:T 'Core 4:'}" Foreground="{DynamicResource Fg808080}" Width="66" FontSize="11"/>
+                                                <TextBlock x:Name="HwCpu4Text" Text="—%" Foreground="#9CDCFE" FontSize="11" Width="35"/>
+                                                <ProgressBar x:Name="HwCpu4Bar" Height="12" Width="80" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{local:T 'Core 5:'}" Foreground="{DynamicResource Fg808080}" Width="66" FontSize="11"/>
+                                                <TextBlock x:Name="HwCpu5Text" Text="—%" Foreground="#9CDCFE" FontSize="11" Width="35"/>
+                                                <ProgressBar x:Name="HwCpu5Bar" Height="12" Width="80" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{local:T 'Core 6:'}" Foreground="{DynamicResource Fg808080}" Width="66" FontSize="11"/>
+                                                <TextBlock x:Name="HwCpu6Text" Text="—%" Foreground="#9CDCFE" FontSize="11" Width="35"/>
+                                                <ProgressBar x:Name="HwCpu6Bar" Height="12" Width="80" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{local:T 'Core 7:'}" Foreground="{DynamicResource Fg808080}" Width="66" FontSize="11"/>
+                                                <TextBlock x:Name="HwCpu7Text" Text="—%" Foreground="#9CDCFE" FontSize="11" Width="35"/>
+                                                <ProgressBar x:Name="HwCpu7Bar" Height="12" Width="80" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Border Background="{DynamicResource Bg1E1E1E}" CornerRadius="4" Padding="8" Margin="0,10,0,0">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <TextBlock Text="{local:T 'Average:'}" Foreground="{DynamicResource Fg808080}" FontSize="12"/>
+                                            <TextBlock x:Name="HwCpuAvgText" Text="—%" Foreground="#28A745" FontWeight="Bold" FontSize="14" Margin="8,0,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Memory Card -->
+                            <Border Grid.Column="2" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15">
+                                <StackPanel>
+                                    <TextBlock Text="{local:T '💾 Memory Usage'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,12"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" MinWidth="130"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{local:T 'Total RAM:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="HwMemDirectTotalText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{local:T 'RAM Used:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="HwMemDirectAvailText" Text="—" Foreground="#28A745" Margin="0,3"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{local:T 'RAM Free:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="HwMemDirectUsedText" Text="—" Foreground="#FFC107" Margin="0,3"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{local:T 'Flexible Avail:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="HwMemFlexibleText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{local:T 'GPU Pool Free:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="HwMemFreeText" Text="—" Foreground="#28A745" Margin="0,3"/>
+                                    </Grid>
+                                    <StackPanel Margin="0,12,0,0">
+                                        <TextBlock Text="{local:T 'RAM Usage'}" Foreground="{DynamicResource Fg808080}" FontSize="11" Margin="0,0,0,4"/>
+                                        <Grid>
+                                            <ProgressBar x:Name="HwMemUsageBar" Height="20" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}"/>
+                                            <TextBlock x:Name="HwMemUsageText" Text="—%" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" FontWeight="Bold"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Row 3b: Network -->
+                        <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                            <Grid x:Name="SysNetGrid">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{local:T '🌐 Network'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,12"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{local:T 'Status:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="NetStateText" Text="—" Margin="0,3" FontWeight="SemiBold"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{local:T 'SSID:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="NetSsidText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{local:T 'Signal (RSSI):'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="NetRssiText" Text="—" Margin="0,3"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{local:T 'IP Address:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="NetIpText" Text="—" Margin="0,3" FontFamily="Consolas"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{local:T 'Gateway:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="NetGwText" Text="—" Margin="0,3" FontFamily="Consolas"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="0" Text="{local:T 'DNS:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="1" x:Name="NetDnsText" Text="—" Margin="0,3" FontFamily="Consolas"/>
+                                        <TextBlock Grid.Row="6" Grid.Column="0" Text="{local:T 'MAC:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="6" Grid.Column="1" x:Name="NetMacText" Text="—" Margin="0,3" FontFamily="Consolas"/>
+                                        <TextBlock Grid.Row="7" Grid.Column="0" Text="{local:T 'MTU / Link:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="7" Grid.Column="1" x:Name="NetMtuText" Text="—" Margin="0,3"/>
+                                    </Grid>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{local:T '📊 Live Traffic'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,12"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{local:T 'NAT Type:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="NetNatText" Text="—" Margin="0,3" FontWeight="SemiBold"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{local:T 'Public IP:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="NetNatIpText" Text="—" Margin="0,3" FontFamily="Consolas"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{local:T '⬇ Download:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="NetRxRateText" Text="—" Margin="0,3" Foreground="#28A745" FontWeight="Bold" FontFamily="Consolas"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{local:T '⬆ Upload:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="NetTxRateText" Text="—" Margin="0,3" Foreground="{DynamicResource Fg0E9CFF}" FontWeight="Bold" FontFamily="Consolas"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{local:T 'Interface:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="NetIfText" Text="—" Margin="0,3" FontFamily="Consolas" FontSize="11"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="0" Text="{local:T 'Totals:'}" Foreground="{DynamicResource Fg808080}" Margin="0,3"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="1" x:Name="NetTotalsText" Text="—" Margin="0,3" FontFamily="Consolas" FontSize="11"/>
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                        <Button x:Name="NetSpeedTestButton" Content="{local:T '⚡ Speed Test'}" Background="#0E9CFF" Foreground="White" Padding="14,7" CornerRadius="4" Click="NetSpeedTestButton_Click"/>
+                                        <TextBlock x:Name="NetSpeedText" Text="" VerticalAlignment="Center" Margin="12,0,0,0" Foreground="#FFAA00" FontWeight="Bold" FontFamily="Consolas"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Row 4: Loaded Modules -->
+                        <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                    <TextBlock Text="{local:T '📦 Loaded Modules'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource Fg0E9CFF}"/>
+                                    <TextBlock x:Name="HwModuleCountText" Text=" (0)" Foreground="{DynamicResource Fg808080}" FontSize="14"/>
+                                    <Button Content="{local:T '🔄 Load'}" Padding="6,2" Background="{DynamicResource Bg3E3E42}" FontSize="11" Margin="15,0,0,0" Click="LoadModulesButton_Click"/>
+                                </StackPanel>
+                                <ListBox x:Name="ModulesListBox" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0" MaxHeight="150" FontFamily="Consolas" FontSize="11">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}" Foreground="#9CDCFE"/>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock x:Name="HwStatusText" Classes="heading" Foreground="{DynamicResource Fg707070}" FontSize="11" HorizontalAlignment="Right" Text="{local:T 'Not loaded yet — click Refresh'}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- PAGE 5: Tools -->
+                <Grid x:Name="PageTools" IsVisible="False">
+                    <TabControl x:Name="ToolsTabControl" Background="{DynamicResource Bg1E1E1E}">
+                        <!-- Shell Tab -->
+                        <TabItem x:Name="TabShell" Header="{local:T '💻 Shell'}">
+                            <Grid Background="{DynamicResource Bg0D0D0D}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Text="{local:T 'PS5 Shell Terminal - Ready&#x0a;Type \'help\' for available commands'}" FontFamily="Consolas" FontSize="11" Foreground="#28A745" Background="{DynamicResource Bg0D0D0D}" Padding="10"/>
+                                <ListBox Grid.Row="1" x:Name="ShellOutputListBox" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource FgCCCCCC}" Background="{DynamicResource Bg0D0D0D}" BorderThickness="0" Padding="10"/>
+                                <TextBox Grid.Row="2" x:Name="ShellCommandInput" FontFamily="Consolas" FontSize="11" Foreground="White" Background="{DynamicResource Bg2D2D30}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="0,1,0,0" Padding="10" KeyDown="ShellCommandInput_KeyDown"/>
+                                <WrapPanel Grid.Row="3" Margin="10" HorizontalAlignment="Center">
+                                    <Button Content="{local:T '🗑️ Clear'}" Click="ClearShellButton_Click" Padding="8,5" Margin="0,0,5,0" Background="{DynamicResource Bg007ACC}"/>
+                                    <Button Content="{local:T '💾 Save Log'}" Click="SaveShellLogButton_Click" Padding="8,5" Background="#28A745"/>
+                                </WrapPanel>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Search Tab -->
+                        <TabItem x:Name="TabSearch" Header="{local:T '🔍 Search'}">
+                            <Grid Background="{DynamicResource Bg1E1E1E}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{DynamicResource Bg2D2D30}" Padding="10" Margin="10,10,10,5">
+                                    <StackPanel>
+                                        <TextBlock x:Name="IndexStatusText" Text="{local:T 'Index Status: Not started'}" Margin="0,0,0,10"/>
+                                        <WrapPanel>
+                                            <Button x:Name="StartIndexButton" Content="{local:T '🔄 Start Index'}" Click="StartIndexButton_Click" Padding="8,5" Margin="0,0,5,0" Background="{DynamicResource Bg007ACC}"/>
+                                            <Button x:Name="RefreshIndexButton" Content="{local:T '🔃 Refresh'}" Click="RefreshIndexButton_Click" Padding="8,5" Background="{DynamicResource Bg3E3E42}"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Grid Grid.Row="1" Margin="10,5,10,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Grid.Column="0" x:Name="SearchInputBox" Background="{DynamicResource Bg2D2D30}" BorderBrush="{DynamicResource Bd3E3E42}" Padding="10" KeyDown="SearchInputBox_KeyDown"/>
+                                    <Button Grid.Column="1" Content="{local:T '🗑️ Clear'}" Click="ClearIndexSearchButton_Click" Margin="10,0,0,0" Background="{DynamicResource Bg3E3E42}"/>
+                                </Grid>
+                                <DataGrid Grid.Row="2" x:Name="SearchResultsGrid" Background="{DynamicResource Bg1E1E1E}" Foreground="White" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" Margin="10,0,10,10" AutoGenerateColumns="False" HeadersVisibility="Column" GridLinesVisibility="None" IsReadOnly="True" DoubleTapped="SearchResultsGrid_DoubleTapped">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="{local:T 'Name'}" Width="*" Binding="{Binding Name}"/>
+                                        <DataGridTextColumn Header="{local:T 'Path'}" Width="2*" Binding="{Binding Path}"/>
+                                        <DataGridTextColumn Header="{local:T 'Size'}" Width="100" Binding="{Binding SizeText}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Fan Control Tab -->
+                        <TabItem x:Name="TabFan" Header="{local:T '🌀 Fan Control'}">
+                            <Grid Background="{DynamicResource Bg1E1E1E}" Margin="15">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                
+                                <TextBlock Grid.Row="0" Classes="heading" Text="{local:T '🌀 PS5 Fan Temperature Threshold'}" TextWrapping="Wrap" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,15"/>
+                                
+                                <Border Grid.Row="1" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                    <StackPanel>
+                                        <TextBlock Text="{local:T 'Current Threshold:'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,5"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="FanCurrentThresholdText" Text="—" FontSize="32" FontWeight="Bold" Foreground="#FFA500"/>
+                                            <TextBlock Text="°C" FontSize="24" Foreground="{DynamicResource Fg808080}" VerticalAlignment="Bottom" Margin="5,0,0,5"/>
+                                        </StackPanel>
+                                        <Button Content="{local:T '🔄 Refresh'}" Click="RefreshFanThreshold_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,10,0,0" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                </Border>
+                                
+                                <Border Grid.Row="2" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15">
+                                    <StackPanel>
+                                        <TextBlock Text="{local:T 'Set New Threshold (30-90°C):'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,10"/>
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Slider x:Name="FanThresholdSlider" ValueChanged="FanThresholdSlider_ValueChanged" Minimum="30" Maximum="90" Value="60" VerticalAlignment="Center" MaxWidth="400"/>
+                                            <TextBlock Grid.Column="1" x:Name="FanSliderValueText" Text="60°C" FontSize="18" FontWeight="Bold" Foreground="#28A745" Margin="15,0,0,0" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <WrapPanel>
+                                            <Button Content="{local:T '🌡️ Set Threshold'}" Click="SetFanThreshold_Click" Padding="15,8" Background="{DynamicResource Bg007ACC}" FontWeight="SemiBold"/>
+                                            <Button Content="{local:T '❄️ Cool (50°C)'}" Click="FanCool_Click" Padding="10,8" Background="#17A2B8" Margin="10,0,0,0"/>
+                                            <Button Content="{local:T '⚖️ Balanced (factory)'}" Click="FanBalanced_Click" Padding="10,8" Background="#28A745" Margin="10,0,0,0"/>
+                                            <Button Content="{local:T '🔇 Quiet (70°C)'}" Click="FanQuiet_Click" Padding="10,8" Background="#FFC107" Foreground="#1E1E1E" Margin="10,0,0,0"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="{local:T '⚠️ Lower = cooler but louder fan. Higher = quieter but warmer.'}" Foreground="{DynamicResource Fg707070}" FontSize="11" Margin="0,15,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Power & Devices Tab -->
+                        <TabItem x:Name="TabPower" Header="{local:T '⚡ Power &amp; Devices'}">
+                            <ScrollViewer Background="{DynamicResource Bg1E1E1E}">
+                                <StackPanel Margin="15">
+                                    <TextBlock Text="{local:T '⚡ Console Power'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,15"/>
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <WrapPanel>
+                                                <Button Content="{local:T '🔄 Reboot'}" Click="PowerReboot_Click" Padding="15,8" Background="{DynamicResource Bg007ACC}" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                                                <Button Content="{local:T '⏻ Shutdown'}" Click="PowerShutdown_Click" Padding="15,8" Background="#DC3545" FontWeight="SemiBold"/>
+                                            </WrapPanel>
+                                            <TextBlock Text="{local:T '⚠️ The console acts immediately after confirmation — the connection drops.'}" Foreground="{DynamicResource Fg707070}" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Text="{local:T '🔌 USB Drives'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,15"/>
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <WrapPanel Margin="0,0,0,10">
+                                                <Button Content="{local:T '🔄 Refresh'}" Click="RefreshUsbDrives_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,10,0"/>
+                                                <Button Content="{local:T '📂 Browse Selected'}" Click="BrowseUsbDrive_Click" Padding="10,5" Background="{DynamicResource Bg007ACC}"/>
+                                            </WrapPanel>
+                                            <ListBox x:Name="UsbDrivesList" Height="110" FontFamily="Consolas" FontSize="12" Background="{DynamicResource Bg1A1A1B}"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Text="{local:T '🎮 Controllers'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,15"/>
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <WrapPanel Margin="0,0,0,10">
+                                                <Button Content="{local:T '🔄 Refresh'}" Click="RefreshPadInfo_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}"/>
+                                            </WrapPanel>
+                                            <TextBlock x:Name="PadInfoText" Text="—" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource FgCCCCCC}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Text="{local:T '🎨 Light Bar'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,15"/>
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <WrapPanel>
+                                                <Button Content="{local:T '🔵 Blue'}" Click="LightBar_Click" Tag="0,0,255" Padding="10,5" Background="{DynamicResource Bg1E3A5F}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T '🔴 Red'}" Click="LightBar_Click" Tag="255,0,0" Padding="10,5" Background="#5F1E1E" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T '🟢 Green'}" Click="LightBar_Click" Tag="0,255,0" Padding="10,5" Background="#1E5F1E" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T '🟣 Purple'}" Click="LightBar_Click" Tag="160,32,240" Padding="10,5" Background="#3E1E5F" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T '⚪ White'}" Click="LightBar_Click" Tag="255,255,255" Padding="10,5" Background="{DynamicResource Bg4E4E4E}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T '⚫ Off'}" Click="LightBar_Click" Tag="0,0,0" Padding="10,5" Background="{DynamicResource Bg3E3E42}"/>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Text="{local:T '🔔 Notification'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,15"/>
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBox x:Name="NotifyTextBox" PlaceholderText="{local:T 'Notification text...'}" Padding="8,6" Margin="0,0,10,0"/>
+                                                <Button Grid.Column="1" Content="{local:T '🔔 Send'}" Click="SendNotify_Click" Padding="12,6" Background="#28A745"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Text="{local:T '💡 Console LED &amp; 🔊 Beeper'}" TextWrapping="Wrap" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,15"/>
+                                    <Border Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <WrapPanel Margin="0,0,0,8">
+                                                <TextBlock Text="{local:T 'LED:'}" Foreground="{DynamicResource FgCCCCCC}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <Button Content="{local:T 'Bright'}" Click="LedDim_Click" Tag="0" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Medium'}" Click="LedDim_Click" Tag="1" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Dim'}" Click="LedDim_Click" Tag="2" Padding="10,5" Background="{DynamicResource Bg3E3E42}"/>
+                                            </WrapPanel>
+                                            <WrapPanel Margin="0,0,0,8">
+                                                <TextBlock Text="{local:T 'Color:'}" Foreground="{DynamicResource FgCCCCCC}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <Button Content="{local:T 'White'}" Click="LedColor_Click" Tag="0,255,0" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Blue'}" Click="LedColor_Click" Tag="255,0,0" Padding="10,5" Background="{DynamicResource Bg1E3A5F}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Orange'}" Click="LedColor_Click" Tag="0,0,255" Padding="10,5" Background="#5F3A1E" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Purple'}" Click="LedColor_Click" Tag="64,0,255" Padding="10,5" Background="#3E1E5F" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Pink'}" Click="LedColor_Click" Tag="32,48,255" Padding="10,5" Background="#5F1E3E" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Off'}" Click="LedColor_Click" Tag="0,0,0" Padding="10,5" Background="{DynamicResource Bg3E3E42}"/>
+                                            </WrapPanel>
+                                            <WrapPanel Margin="0,0,0,8">
+                                                <TextBlock Text="{local:T 'Effect:'}" Foreground="{DynamicResource FgCCCCCC}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <ComboBox x:Name="LedEffectCombo" Width="180" SelectedIndex="1" Margin="0,0,8,0">
+                                                    <ComboBoxItem Content="{local:T 'off'}" Tag="off"/>
+                                                    <ComboBoxItem Content="{local:T 'white'}" Tag="white"/>
+                                                    <ComboBoxItem Content="{local:T 'white-dim'}" Tag="white-dim"/>
+                                                    <ComboBoxItem Content="{local:T 'blue'}" Tag="blue"/>
+                                                    <ComboBoxItem Content="{local:T 'orange'}" Tag="orange"/>
+                                                    <ComboBoxItem Content="{local:T 'purple'}" Tag="purple"/>
+                                                    <ComboBoxItem Content="{local:T 'pink'}" Tag="pink"/>
+                                                    <ComboBoxItem Content="{local:T 'sunrise (white breathe + orange)'}" Tag="sunrise (white breathe + orange)"/>
+                                                    <ComboBoxItem Content="{local:T 'blue-breathe'}" Tag="blue-breathe"/>
+                                                    <ComboBoxItem Content="{local:T 'white-breathe'}" Tag="white-breathe"/>
+                                                    <ComboBoxItem Content="{local:T 'orange-breathe'}" Tag="orange-breathe"/>
+                                                    <ComboBoxItem Content="{local:T 'pink-breathe'}" Tag="pink-breathe"/>
+                                                    <ComboBoxItem Content="{local:T 'pink-breathe-fast'}" Tag="pink-breathe-fast"/>
+                                                    <ComboBoxItem Content="{local:T 'blue-to-richblue'}" Tag="blue-to-richblue"/>
+                                                    <ComboBoxItem Content="{local:T 'blue-white-anim'}" Tag="blue-white-anim"/>
+                                                </ComboBox>
+                                                <Button Content="{local:T '✨ Apply'}" Click="LedEffect_Click" Padding="10,5" Background="{DynamicResource Bg007ACC}"/>
+                                            </WrapPanel>
+                                            <WrapPanel>
+                                                <TextBlock Text="{local:T 'Beeper:'}" Foreground="{DynamicResource FgCCCCCC}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <Button Content="{local:T 'Beep'}" Click="Buzzer_Click" Tag="1" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Error'}" Click="Buzzer_Click" Tag="2" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Long'}" Click="Buzzer_Click" Tag="3" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Vol High'}" Click="BuzzerVol_Click" Tag="0" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Vol Med'}" Click="BuzzerVol_Click" Tag="1" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Vol Low'}" Click="BuzzerVol_Click" Tag="2" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Mute'}" Click="BuzzerMute_Click" Tag="1" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,6,0"/>
+                                                <Button Content="{local:T 'Unmute'}" Click="BuzzerMute_Click" Tag="0" Padding="10,5" Background="{DynamicResource Bg3E3E42}"/>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <!-- Memory Editor Tab -->
+                        <TabItem x:Name="TabMemory" Header="{local:T '🧠 Memory'}">
+                            <Grid x:Name="MemEditorRootGrid" Background="{DynamicResource Bg1E1E1E}" Margin="15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="300"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Left: process + regions -->
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Classes="heading slim" Text="{local:T '🧠 Memory Editor'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,10"/>
+                                    <StackPanel Grid.Row="1" Margin="0,0,0,5">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                            <TextBox x:Name="MemProcessFilter" PlaceholderText="{local:T 'Filter processes...'}" Background="{DynamicResource Bg2D2D30}" Padding="6" Width="200" KeyUp="MemProcessFilter_KeyUp"/>
+                                            <Button Content="↻" Click="MemRefreshProcesses_Click" Padding="8,5" Margin="8,0,0,0" Background="{DynamicResource Bg3E3E42}" ToolTip.Tip="{local:T 'Refresh process list'}"/>
+                                        </StackPanel>
+                                        <ListBox x:Name="MemProcessList" Height="150" FontFamily="Consolas" FontSize="11" Background="{DynamicResource Bg252526}" SelectionChanged="MemProcessList_SelectionChanged"/>
+                                    </StackPanel>
+                                    <ListBox Grid.Row="2" x:Name="MemRegionsList" FontFamily="Consolas" FontSize="10" Background="{DynamicResource Bg252526}" SelectionChanged="MemRegionsList_SelectionChanged"/>
+                                </Grid>
+
+                                <!-- Right: search + results + view/edit -->
+                                <Grid Grid.Column="2">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Search row -->
+                                    <Border Grid.Row="0" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                                        <WrapPanel>
+                                            <ComboBox x:Name="MemValueType" Width="90" Margin="0,0,8,0">
+                                                <ComboBoxItem IsSelected="True">u32</ComboBoxItem>
+                                                <ComboBoxItem>u8</ComboBoxItem>
+                                                <ComboBoxItem>u16</ComboBoxItem>
+                                                <ComboBoxItem>u64</ComboBoxItem>
+                                                <ComboBoxItem>float</ComboBoxItem>
+                                                <ComboBoxItem>bytes</ComboBoxItem>
+                                            </ComboBox>
+                                            <TextBox x:Name="MemValueInput" PlaceholderText="{local:T 'Value (dec / 0xhex / hexbytes)'}" Width="180" Background="{DynamicResource Bg2D2D30}" Padding="6" Margin="0,0,8,0"/>
+                                            <TextBox x:Name="MemScanStart" PlaceholderText="{local:T 'start (auto from region)'}" Width="150" Background="{DynamicResource Bg2D2D30}" Padding="6" Margin="0,0,8,0" FontFamily="Consolas"/>
+                                            <TextBox x:Name="MemScanEnd" PlaceholderText="{local:T 'end'}" Width="150" Background="{DynamicResource Bg2D2D30}" Padding="6" Margin="0,0,8,0" FontFamily="Consolas"/>
+                                            <Button x:Name="MemFirstScanButton" Content="{local:T '🔍 First Scan'}" Click="MemFirstScan_Click" Padding="10,5" Background="{DynamicResource Bg007ACC}" Margin="0,0,8,0"/>
+                                            <Button x:Name="MemNextScanButton" Content="{local:T '🔎 Next Scan'}" Click="MemNextScan_Click" Padding="10,5" Background="#6F42C1" IsEnabled="False"/>
+                                        </WrapPanel>
+                                    </Border>
+
+                                    <!-- Results -->
+                                    <TextBlock Grid.Row="1" Classes="heading slim" x:Name="MemStatus" Text="{local:T 'Select a process on the left'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,6"/>
+                                    <ListBox Grid.Row="2" x:Name="MemResultsList" FontFamily="Consolas" FontSize="11" Background="{DynamicResource Bg252526}" SelectionChanged="MemResultsList_SelectionChanged"/>
+
+                                    <!-- View / edit -->
+                                    <Border Grid.Row="3" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,10,0,0">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                                                <TextBox x:Name="MemAddrInput" PlaceholderText="{local:T 'address (0x…)'}" Width="170" Background="{DynamicResource Bg2D2D30}" Padding="6" FontFamily="Consolas" Margin="0,0,8,0"/>
+                                                <Button Content="{local:T '📖 Read 256B'}" Click="MemRead_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,8,0"/>
+                                                <TextBox x:Name="MemWriteHex" PlaceholderText="{local:T 'hex bytes to write (e.g. E8030000)'}" Width="260" Background="{DynamicResource Bg2D2D30}" Padding="6" FontFamily="Consolas" Margin="0,0,8,0"/>
+                                                <Button Content="{local:T '✏️ Write'}" Click="MemWrite_Click" Padding="10,5" Background="#28A745"/>
+                                            </WrapPanel>
+                                            <TextBox Grid.Row="1" x:Name="MemDumpText" FontFamily="Consolas" FontSize="10" Background="{DynamicResource Bg1B1B1C}" Foreground="{DynamicResource FgCCCCCC}" IsReadOnly="True" Height="150" TextWrapping="NoWrap" AcceptsReturn="True"/>
+                                            <TextBlock Grid.Row="2" Text="{local:T '⚠️ Writing to a live process can crash it. Attach pauses the target briefly — games may stutter during scans.'}" Foreground="#8A6D00" FontSize="11" Margin="0,8,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- App Manager v2 Tab -->
+                        <TabItem x:Name="TabApps" Header="{local:T '🎯 Apps'}">
+                            <Grid Background="{DynamicResource Bg1E1E1E}" Margin="15">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Classes="heading" Text="{local:T '🎯 App Manager'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,10"/>
+                                <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+                                    <Button Content="{local:T '🔄 Refresh'}" Click="AppMgrRefresh_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,8,0"/>
+                                    <CheckBox x:Name="AppMgrAutoRefresh" Content="{local:T 'Auto (3s)'}" Foreground="{DynamicResource FgCCCCCC}" Margin="0,0,10,0" VerticalAlignment="Center" IsCheckedChanged="AppMgrAutoRefresh_Changed"/>
+                                    <Button x:Name="AppMgrSuspendBtn" Content="{local:T '⏸ Freeze'}" Click="AppMgrSuspend_Click" Padding="10,5" Background="#8A6D00" Margin="0,0,8,0" ToolTip.Tip="{local:T 'Freeze all app threads (SIGSTOP) — game pauses completely'}"/>
+                                    <Button x:Name="AppMgrResumeBtn" Content="{local:T '▶ Resume'}" Click="AppMgrResume_Click" Padding="10,5" Background="#28A745" Margin="0,0,8,0" ToolTip.Tip="{local:T 'Resume a frozen app (SIGCONT)'}"/>
+                                    <Button x:Name="AppMgrKillBtn" Content="{local:T '❌ Kill'}" Click="AppMgrKill_Click" Padding="10,5" Background="#B03030" Margin="0,0,8,0" ToolTip.Tip="{local:T 'Force-kill (LncUtil, SIGKILL fallback)'}"/>
+                                    <Button x:Name="AppMgrCoredumpBtn" Content="{local:T '💥 Coredump'}" Click="AppMgrCoredump_Click" Padding="10,5" Background="#6F42C1" Margin="0,0,8,0" ToolTip.Tip="{local:T 'Ask ShellCore to dump the app\'s memory (for debugging)'}"/>
+                                    <TextBlock x:Name="AppMgrStatus" Foreground="{DynamicResource Fg808080}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                </WrapPanel>
+                                <ListBox Grid.Row="2" x:Name="AppMgrList" FontFamily="Consolas" FontSize="12" Background="{DynamicResource Bg252526}" SelectionChanged="AppMgrList_SelectionChanged">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}"/>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <TextBlock Grid.Row="3" Classes="heading" Text="{local:T 'Real app info via sceKernelGetAppInfo — suspend/resume/kill via LncUtil. CPU% from kernel scheduler stats.'}" Foreground="{DynamicResource Fg606060}" FontSize="11" Margin="0,6,0,0"/>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Kernel Log Tab -->
+                        <TabItem x:Name="TabKernelLog" Header="{local:T '🧾 Kernel Log'}">
+                            <Grid Background="{DynamicResource Bg1E1E1E}" Margin="15">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Classes="heading slim" Text="{local:T '🧾 Kernel Message Buffer (dmesg)'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,10"/>
+                                <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+                                    <Button Content="{local:T '🔄 Refresh'}" Click="KlogRefresh_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,8,0"/>
+                                    <CheckBox x:Name="KlogAutoRefresh" Content="{local:T 'Auto (3s)'}" Foreground="{DynamicResource FgCCCCCC}" Margin="0,0,10,0" VerticalAlignment="Center" IsCheckedChanged="KlogAutoRefresh_Changed"/>
+                                    <CheckBox x:Name="KlogAutoScroll" Content="{local:T 'Auto-scroll'}" Foreground="{DynamicResource FgCCCCCC}" IsChecked="True" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <ComboBox x:Name="KlogTailSelect" Width="120" SelectedIndex="0" Margin="0,0,8,0">
+                                        <ComboBoxItem Content="{local:T 'Last 32 KB'}"/>
+                                        <ComboBoxItem Content="{local:T 'Last 128 KB'}"/>
+                                        <ComboBoxItem Content="{local:T 'Full buffer'}"/>
+                                    </ComboBox>
+                                    <Button Content="{local:T '📋 Copy'}" Click="KlogCopy_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,8,0"/>
+                                    <Button Content="{local:T '💾 Save…'}" Click="KlogSave_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="0,0,8,0"/>
+                                    <TextBlock x:Name="KlogStatus" Foreground="{DynamicResource Fg808080}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                </WrapPanel>
+                                <TextBox Grid.Row="2" x:Name="KlogText" FontFamily="Consolas" FontSize="11" Background="{DynamicResource Bg141414}" Foreground="{DynamicResource FgCCCCCC}" IsReadOnly="True" TextWrapping="NoWrap" AcceptsReturn="True" PlaceholderText="{local:T 'press Refresh — reads kern.msgbuf'}"/>
+                                <TextBlock Grid.Row="3" Classes="heading slim" Text="{local:T 'Kernel ring buffer via sysctl kern.msgbuf — kernel printf / dmesg output.'}" Foreground="{DynamicResource Fg606060}" FontSize="11" Margin="0,6,0,0"/>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- PKG Install & Convert Tab -->
+                        <TabItem x:Name="TabPkg" Header="{local:T '📦 PKG'}">
+                            <ScrollViewer x:Name="PkgScroll" Background="{DynamicResource Bg1E1E1E}">
+                            <Grid x:Name="PkgRootGrid" Margin="15">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                
+                                <TextBlock Grid.Row="0" Classes="heading" Text="{local:T '📦 Install PKG Package'}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,15"/>
+                                
+                                <Border Grid.Row="1" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+                                    <StackPanel>
+                                        <TextBlock Text="{local:T 'PKG path(s) — PS5 path, HTTP URL, or local PC file (\';\' separates multiple):'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="PkgPathTextBox" Background="{DynamicResource Bg2D2D30}" BorderBrush="{DynamicResource Bd3E3E42}" Padding="10" Margin="0,0,0,10" Text="/user/data/pkg/"/>
+                                        <WrapPanel>
+                                            <Button Content="{local:T '📦 Install PKG'}" Click="InstallPkg_Click" Padding="15,8" Background="{DynamicResource Bg007ACC}" FontWeight="SemiBold"/>
+                                            <Button Content="{local:T '📋 Browse PS5'}" Click="BrowsePkgPath_Click" Padding="10,8" Background="{DynamicResource Bg3E3E42}" Margin="10,0,0,0"/>
+                                            <Button Content="{local:T '💻 Browse PC'}" Click="BrowsePcPkg_Click" Padding="10,8" Background="{DynamicResource Bg3E3E42}" Margin="10,0,0,0"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                                
+                                <Border Grid.Row="2" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15">
+                                    <StackPanel>
+                                        <TextBlock Text="{local:T 'Install Status:'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,10"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                            <TextBlock x:Name="PkgInstallStatusText" Text="{local:T 'Idle'}" FontSize="16" FontWeight="SemiBold" Foreground="#28A745"/>
+                                        </StackPanel>
+                                        <ProgressBar x:Name="PkgInstallProgressBar" Height="20" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="{DynamicResource Fg007ACC}" Margin="0,0,0,10"/>
+                                        <Button Content="{local:T '🔄 Check Status'}" Click="CheckPkgStatus_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Convert to FPKG Section -->
+                                <Border Grid.Row="3" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,15,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{local:T '🔄 Convert to FPKG'}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource Fg0E9CFF}" Margin="0,0,0,15"/>
+                                        
+                                        <TextBlock Text="{local:T 'Source folder (decrypted game):'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,5"/>
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="FpkgSourcePathTextBox" Background="{DynamicResource Bg2D2D30}" BorderBrush="{DynamicResource Bd3E3E42}" Padding="10" MinWidth="180" IsReadOnly="True"/>
+                                            <Button Grid.Column="1" Content="{local:T '📁 Browse'}" Click="BrowseFpkgSource_Click" Padding="10,5" Background="{DynamicResource Bg3E3E42}" Margin="10,0,0,0"/>
+                                        </Grid>
+                                        
+                                        <Grid x:Name="FpkgIdGrid" Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                                <TextBlock Text="{local:T 'Content ID:'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,5"/>
+                                                <TextBox x:Name="FpkgContentIdTextBox" Background="{DynamicResource Bg2D2D30}" BorderBrush="{DynamicResource Bd3E3E42}" Padding="8" Text="{local:T 'UP9000-PPSA00000_00-HOMEBREW00000000'}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="{local:T 'Title ID:'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,5"/>
+                                                <TextBox x:Name="FpkgTitleIdTextBox" Background="{DynamicResource Bg2D2D30}" BorderBrush="{DynamicResource Bd3E3E42}" Padding="8" Text="{local:T 'PPSA00000'}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        
+                                        <Grid x:Name="FpkgTitleGrid" Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                                <TextBlock Text="{local:T 'Title:'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,5"/>
+                                                <TextBox x:Name="FpkgTitleTextBox" Background="{DynamicResource Bg2D2D30}" BorderBrush="{DynamicResource Bd3E3E42}" Padding="8" Text="{local:T 'Homebrew App'}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="{local:T 'Version:'}" Foreground="{DynamicResource Fg808080}" Margin="0,0,0,5"/>
+                                                <TextBox x:Name="FpkgVersionTextBox" Background="{DynamicResource Bg2D2D30}" BorderBrush="{DynamicResource Bd3E3E42}" Padding="8" Text="01.00"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        
+                                        <CheckBox x:Name="FpkgFakeSignCheckBox" Content="{local:T 'Fake-sign ELF modules (eboot.bin, *.elf, *.prx, *.sprx)'}" Foreground="{DynamicResource FgCCCCCC}" IsChecked="True" Margin="0,0,0,10"/>
+                                        
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="ConvertFpkgButton" Content="{local:T '🔄 Convert to FPKG'}" Click="ConvertFpkg_Click" Padding="15,8" Background="#28A745" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                        
+                                        <TextBlock x:Name="FpkgStatusText" Text="" Foreground="{DynamicResource Fg808080}" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                                        <ProgressBar x:Name="FpkgProgressBar" Height="16" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource Bg1E1E1E}" Foreground="#17A2B8" Margin="0,5,0,0" IsVisible="False"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                            </ScrollViewer>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+
+                <!-- PAGE 6: Debug Log -->
+                <Grid x:Name="PageDebug" IsVisible="False">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Transfer History -->
+                    <Expander Grid.Row="0" Header="{local:T '📊 Transfer History'}" IsExpanded="False" Background="{DynamicResource Bg252526}" Foreground="White" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Expander Grid.Row="0" Header="{local:T '✅ Completed'}" IsExpanded="True" Background="{DynamicResource Bg2D2D30}" Foreground="White" Margin="10,10,10,5">
+                                <ListBox x:Name="CompletedTransfersListBox" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0" MaxHeight="150" Margin="5"/>
+                            </Expander>
+                            <Expander Grid.Row="1" Header="{local:T '❌ Failed'}" IsExpanded="True" Background="{DynamicResource Bg2D2D30}" Foreground="White" Margin="10,5,10,10">
+                                <ListBox x:Name="FailedTransfersListBox" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0" MaxHeight="150" Margin="5">
+                                    <ListBox.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="{local:T '🔄 Retry'}" Click="RetryFailedUpload_Click"/>
+                                            <MenuItem Header="{local:T '🗑️ Remove'}" Click="RemoveFailedTransfer_Click"/>
+                                        </ContextMenu>
+                                    </ListBox.ContextMenu>
+                                </ListBox>
+                            </Expander>
+                            <Button Grid.Row="2" Content="{local:T '🗑️ Clear All'}" Click="ClearTransferHistory_Click" Padding="8,5" Background="#DC3545" HorizontalAlignment="Center" Margin="10"/>
+                        </Grid>
+                    </Expander>
+
+                    <!-- Debug Log -->
+                    <TextBox Grid.Row="1" x:Name="LogTextBox" Text="" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource FgCCCCCC}" Background="{DynamicResource Bg1E1E1E}" BorderThickness="0" Padding="10" TextWrapping="Wrap" IsReadOnly="True" AcceptsReturn="True"/>
+
+                    <WrapPanel Grid.Row="2" Margin="10" HorizontalAlignment="Center">
+                        <CheckBox x:Name="LogAutoScroll" Content="{local:T 'Auto-scroll'}" Foreground="{DynamicResource FgCCCCCC}" IsChecked="True" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <Button Content="{local:T '📋 Copy Log'}" Click="CopyLogButton_Click" Padding="8,5" Margin="0,0,5,0" Background="#28A745"/>
+                        <Button Content="{local:T '🗑️ Clear Log'}" Click="ClearLogButton_Click" Padding="8,5" Background="{DynamicResource Bg3E3E42}"/>
+                    </WrapPanel>
+                </Grid>
+                </Panel>
+                </Border>
+            </Grid>
+
+            <!-- Bottom Progress Bar (visible during uploads) -->
+            <Border Grid.Row="2" Background="{DynamicResource Bg252526}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1" CornerRadius="4" Padding="15" Margin="15,0,15,15" x:Name="ProgressPanel" IsVisible="False">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.ColumnSpan="2" x:Name="FilesRemainingText" Text="{local:T 'Files: 0 / 0'}" FontSize="13" FontWeight="SemiBold" Foreground="#FFC107" Margin="0,0,0,8"/>
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" x:Name="TotalProgressText" Text="{local:T 'Total: 0 / 0 files'}" FontSize="14" FontWeight="SemiBold" Foreground="#28A745" Margin="0,0,0,5"/>
+                    <ProgressBar Grid.Row="2" Grid.Column="0" x:Name="TotalProgressBar" Height="20" Minimum="0" Maximum="100" Value="0" Foreground="#17A2B8" Background="{DynamicResource Bg2D2D30}" Margin="0,0,10,10"/>
+                    <Button Grid.Row="2" Grid.Column="1" x:Name="CancelButton" Content="{local:T '⏹ STOP'}" Click="CancelButton_Click" IsEnabled="False" Padding="22,8" MinWidth="110" FontSize="14" FontWeight="Bold" Foreground="White" Background="#DC3545" BorderBrush="#FF6B6B" BorderThickness="1"/>
+                    <TextBlock Grid.Row="3" Grid.ColumnSpan="2" x:Name="UploadFileNameText" Text="{local:T 'Uploading...'}" FontSize="13" Margin="0,0,0,5"/>
+                    <ProgressBar Grid.Row="4" Grid.ColumnSpan="2" x:Name="UploadProgressBar" Height="20" Minimum="0" Maximum="100" Value="0" Foreground="#28A745" Background="{DynamicResource Bg2D2D30}"/>
+                    <Grid Grid.Row="5" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" x:Name="UploadSpeedText" Text="{local:T 'Speed: 0 MB/s'}" FontSize="12" Foreground="{DynamicResource Fg999999}"/>
+                        <TextBlock Grid.Column="1" x:Name="UploadProgressText" Text="{local:T '0 / 0 MB (0%)'}" FontSize="12" Foreground="{DynamicResource Fg999999}"/>
+                    </Grid>
+                    <TextBlock Grid.Row="6" Grid.ColumnSpan="2" x:Name="UploadETAText" Text="{local:T 'ETA: Calculating...'}" FontSize="12" Foreground="{DynamicResource Fg999999}" Margin="0,5,0,0"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Tap-to-close dimmer behind the mobile nav drawer -->
+        <Panel x:Name="MobileNavDimmer" Grid.ColumnSpan="2" Background="#80000000" IsVisible="False" ZIndex="800" Tapped="MobileNavDimmer_Tapped"/>
+
+        <!-- Cross-platform modal overlay (dialogs render as cards here; the
+             single-view Android host has no real windows to ShowDialog on) -->
+        <Grid x:Name="DialogOverlay" Grid.ColumnSpan="2" IsVisible="False" ZIndex="1000">
+            <Panel Background="#80000000"/>
+            <Panel x:Name="DialogLayerHost"/>
+        </Grid>
+
+    </Grid>
+</UserControl>

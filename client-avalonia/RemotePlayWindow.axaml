@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:local="using:PS5Suite"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PS5Suite.RemotePlayWindow"
+        Title="{local:T 'Remote Play'}"
+        Width="1280" Height="760" MinWidth="640" MinHeight="420"
+        Background="#000000">
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{DynamicResource Bg3E3E42}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,3"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- slim title/action bar -->
+        <Border Grid.Row="0" Background="{DynamicResource Bg1E1E1E}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="0,0,0,1" Height="36">
+            <DockPanel Margin="10,0">
+                <TextBlock x:Name="TitleText" Text="{local:T '📺 Remote Play'}" Foreground="{DynamicResource Fg0E9CFF}"
+                           FontWeight="SemiBold" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                <TextBlock x:Name="BarStatusText" Text="" Foreground="{DynamicResource Fg808080}" FontSize="12"
+                           VerticalAlignment="Center" Margin="14,0,0,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right">
+                    <TextBlock x:Name="PadText" Foreground="{DynamicResource Fg808080}" FontSize="12"
+                               VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <TextBlock Text="⌨" FontSize="16" Foreground="{DynamicResource FgCCCCCC}" Background="Transparent"
+                               VerticalAlignment="Center" Margin="0,0,12,0"
+                               ToolTip.Tip="{local:T 'Arrows = D-pad · W A S D = left stick · I J K L = right stick · Enter = ✕ · Esc = ○ · F = □ · T = △ · Page Up / Down = L1 / R1 · Q / E = L2 / R2 · F1 / F2 = L3 / R3 · O = Options · N = Create · Tab = touchpad · G / H = touchpad left / right · P = PS. A controller plugged into the PC works too.'}"/>
+                    <!-- never focused: Enter and Space belong to the game -->
+                    <Button x:Name="MicBtn" IsVisible="False" Content="{local:T '🎤 Mic off'}" Click="OnMic" Margin="0,0,6,0" Focusable="False"
+                            ToolTip.Tip="{local:T 'Use headphones, or the others hear the game through your microphone.'}"/>
+                    <Button x:Name="AskBtn" IsVisible="False" Content="{local:T '👤 Choose user again'}" Click="OnAskAgain" Margin="0,0,6,0" Focusable="False"
+                            ToolTip.Tip="{local:T 'The console asks who is using your controller. If that question did not show up or was closed, this asks again.'}"/>
+                    <Button x:Name="FullscreenBtn" Content="{local:T '⛶ Fullscreen'}" Click="OnFullscreen" Margin="0,0,6,0" Focusable="False"/>
+                    <Button x:Name="DisconnectBtn" Content="{local:T '⏹ Disconnect'}" Click="OnDisconnect" Background="#7A2020" Focusable="False"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- video host — decoded frames render directly into VideoImage -->
+        <Grid Grid.Row="1" x:Name="HostGrid" Background="Black">
+            <Image x:Name="VideoImage" Stretch="Uniform" IsHitTestVisible="False"/>
+            <StackPanel x:Name="Overlay" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock x:Name="OverlayText" Text="{local:T 'Connecting to PS5…'}" Foreground="{DynamicResource FgCCCCCC}"
+                           FontSize="15" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+                <ProgressBar x:Name="OverlayProgress" Width="260" Height="4" IsIndeterminate="True"/>
+            </StackPanel>
+
+            <!-- shown while the PS5 has its on-screen keyboard open -->
+            <Border x:Name="KeyboardPanel" IsVisible="False" VerticalAlignment="Top" HorizontalAlignment="Center"
+                    Margin="12" Padding="12" CornerRadius="8" Background="{DynamicResource Bg1E1E1E}"
+                    BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{local:T '⌨ The PS5 is asking for text'}" Foreground="{DynamicResource FgCCCCCC}" FontSize="13"/>
+                    <TextBox x:Name="KeyboardBox" Width="420"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                        <Button Content="{local:T 'Cancel'}" Click="OnKeyboardCancel"/>
+                        <Button Content="{local:T 'Send'}" Click="OnKeyboardSend" Background="#28A745"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

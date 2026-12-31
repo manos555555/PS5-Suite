@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0f1c">
+<title>PS5 Suite</title>
+<style>
+:root{--bg:#070b14;--bg2:#0b1120;--card:#111a2e;--card2:#0d1527;--hover:#17233f;--bd:#1f2c4d;--acc:#3c9dff;--acc-d:#1b2c55;--ok:#5fd68a;--warn:#f0c040;--bad:#ff6b6b;--txt:#e3e9f7;--dim:#8fa3cc;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font:14px/1.45 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{display:flex;height:100vh}
+nav{width:224px;background:var(--bg2);border-right:1px solid var(--bd);display:flex;flex-direction:column;padding:18px 12px;flex:none;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 8px 18px;font-size:18px;font-weight:700}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#2f7bff,#7b5cff);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.logo small{margin-left:auto;font-size:11px;font-weight:400;color:var(--dim)}
+.tab{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-radius:10px;padding:11px 12px;margin-bottom:2px;color:var(--dim);cursor:pointer;text-align:left;white-space:nowrap}
+.tab:hover{background:var(--hover);color:var(--txt)}
+.tab.on{background:var(--acc-d);color:#fff;box-shadow:inset 3px 0 0 var(--acc)}
+.navfoot{margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--bd);font-size:12px;color:var(--dim)}
+main{flex:1;min-width:0;overflow-y:auto}
+.page{max-width:1320px;margin:0 auto;padding:0 28px 60px}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:20px 0 16px;margin-bottom:20px;border-bottom:1px solid var(--bd)}
+header h1{font-size:22px;font-weight:650;flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:6px 13px;font-size:12px;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);flex:none}
+.off .dot{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.banner{background:#3a1b22;border:1px solid #7a2f3c;color:#ffc2c2;border-radius:var(--r);padding:12px 16px;margin-bottom:16px}
+.dim{color:var(--dim)}
+.small{font-size:12px}
+.mono{font-family:'Cascadia Code',Consolas,Menlo,monospace;font-size:12px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.grow{flex:1;min-width:0}
+.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.break{word-break:break-all}
+h2{font-size:15px;font-weight:650;margin:26px 0 12px;display:flex;align-items:center;gap:9px}
+h2 svg{color:var(--acc)}
+h2 .extra{margin-left:auto;font-size:12px;font-weight:400;color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
+.card.flush{padding:0;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat .k{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--dim);margin-bottom:8px}
+.stat .v{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.stat .s{font-size:12px;color:var(--dim);margin-top:2px}
+.bar{height:7px;background:#0a1020;border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .4s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--acc-d);border:1px solid transparent;border-radius:9px;padding:8px 13px;font-size:13px;cursor:pointer;white-space:nowrap;min-height:36px}
+.btn:hover{filter:brightness(1.3)}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.dgr{background:#4a1c24;color:#ffb3b3;border-color:#6e2833}
+.btn.sm{padding:5px 10px;font-size:12px;min-height:30px}
+.btn.ic{padding:5px 8px}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn.on{background:var(--acc);color:#fff}
+input[type=text],input[type=number],input[type=search]{background:var(--card2);border:1px solid var(--bd);border-radius:9px;padding:8px 12px;min-height:36px;min-width:0}
+input:focus{outline:none;border-color:var(--acc)}
+select.pill{cursor:pointer;color:var(--txt)}
+.badge{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;background:var(--acc-d);color:#a9c9ff;white-space:nowrap}
+.badge.ok{background:#143626;color:var(--ok)}
+.badge.bad{background:#3a1b22;color:#ffb3b3}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.games.mini{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.game{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.game:hover{border-color:var(--acc)}
+.art{position:relative;width:100%;padding-top:100%;background:linear-gradient(135deg,#16213c,#0d1527)}
+.art img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.art .ph{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-weight:700;letter-spacing:1px;font-size:12px}
+.art .badge{position:absolute;top:8px;right:8px}
+.game .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.game .nm{font-weight:600;font-size:13px}
+.game .row .btn:first-child{flex:1}
+.list>.item{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--bd)}
+.list>.item:last-child{border-bottom:0}
+.list>.item:hover{background:var(--hover)}
+.list>.item.link{cursor:pointer}
+.thumb{width:42px;height:42px;border-radius:9px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;position:relative;color:var(--dim)}
+.thumb img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+details{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+summary{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--hover)}
+summary .chev{transition:transform .2s;color:var(--acc)}
+details[open]>summary .chev{transform:rotate(90deg)}
+details>.in{border-top:1px solid var(--bd)}
+.g-P{color:#b9c9ee}.g-G{color:#f0c040}.g-S{color:#c7cfdd}.g-B{color:#d68a58}
+.trophy.locked .thumb img{filter:grayscale(1);opacity:.45}
+.kv{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:1px;background:var(--bd)}
+.kv>div{background:var(--card);padding:9px 14px;min-width:0;word-break:break-word}
+.kv>div:nth-child(odd){color:var(--dim);text-transform:capitalize}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.term{background:#050914;border:1px solid var(--bd);border-radius:var(--r);padding:14px;white-space:pre-wrap;word-break:break-word;font-family:'Cascadia Code',Consolas,Menlo,monospace;font-size:12px;color:#a8f0bc;overflow-y:auto}
+canvas{width:100%;height:170px;display:block}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.shot .pic{height:150px;background:#050914;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.shot .pic img{max-width:100%;max-height:100%;object-fit:contain}
+.empty{padding:28px;text-align:center;color:var(--dim)}
+.scrim{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(3,6,14,.75);display:flex;align-items:center;justify-content:center;z-index:30;padding:18px}
+.modal{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px;width:100%;max-width:460px;max-height:90vh;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal.wide{max-width:780px}
+.modal h3{font-size:17px}
+.modal .msg{white-space:pre-wrap;word-break:break-word;overflow-y:auto}
+.modal input{width:100%}
+.lightbox img{max-width:100%;max-height:90vh;border-radius:10px}
+#toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:40;max-width:min(420px,calc(100vw - 36px))}
+.toast{background:#16223f;border:1px solid var(--bd);border-left:4px solid var(--acc);border-radius:10px;padding:11px 15px;box-shadow:0 8px 28px rgba(0,0,0,.5);word-break:break-word}
+.toast.ok{border-left-color:var(--ok)}
+.toast.bad{border-left-color:var(--bad)}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:820px){
+.wrap{flex-direction:column-reverse}
+nav{width:100%;flex-direction:row;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--bd);overflow-x:auto;overflow-y:hidden}
+.logo,.navfoot{display:none}
+.tab{flex-direction:column;gap:3px;width:auto;min-width:72px;padding:7px 8px;font-size:10px;margin:0}
+.tab.on{box-shadow:inset 0 2px 0 var(--acc)}
+main{min-height:0}
+.page{padding:0 14px 30px}
+header{padding:14px 0 12px;margin-bottom:14px}
+.games{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.games.mini{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
+.stat .v{font-size:21px}
+.list>.item{flex-wrap:wrap;padding:10px 12px}
+.list>.item>.grow{flex:1 1 170px}
+.kv{grid-template-columns:120px 1fr}
+.hide-sm{display:none}
+#toasts{left:12px;right:12px;bottom:74px;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<main id="main"><div class="page">
+<header>
+<h1 id="title">Dashboard</h1>
+<span class="pill mono hide-sm" id="host"></span>
+<select class="pill" id="lang" aria-label="Language"></select>
+<span class="pill" id="status"><span class="dot"></span><span id="status-t">connecting…</span></span>
+</header>
+<div class="banner" id="offline" hidden>Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.</div>
+<div id="view"></div>
+</div></main>
+</div>
+<div id="toasts"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* ---------- languages: the browser's, or the one picked at the top ---------- */
+const I18N = {"el":{"No connection to the console":"Δεν υπάρχει σύνδεση με την κονσόλα","Cancel":"Άκυρο","Close":"Κλείσιμο","Continue":"Συνέχεια","Result":"Αποτέλεσμα","Failed":"Αποτυχημένες","Done":"Έγινε","Dashboard":"Επισκόπηση","System":"Σύστημα","Games":"Παιχνίδια","Install":"Εγκατάσταση","Trophies":"Τρόπαια","Screenshots":"Στιγμιότυπα οθόνης","Files":"Αρχεία","Kernel Log":"Log του kernel","Tools":"Εργαλεία","Launch":"Εκκίνηση","Launching {0}…":"Ξεκινάει το {0}…","Region":"Περιοχή","Location":"Θέση","Unmounting…":"Γίνεται unmount…","Mounting…":"Γίνεται mount…","Repair registration":"Επιδιόρθωση καταχώρισης","Repairing…":"Γίνεται επιδιόρθωση…","Browse files":"Περιήγηση αρχείων","suspended":"σε αναστολή","Resume":"Συνέχεια","Suspend":"Αναστολή","Suspend a system process?":"Αναστολή διεργασίας συστήματος;","{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.":"Το {0} ανήκει στο λογισμικό συστήματος της κονσόλας. Η αναστολή του μπορεί να παγώσει το PS5 μέχρι να το σβήσετε και να το ανοίξετε.","Suspend anyway":"Αναστολή παρ’ όλα αυτά","Kill":"Τερματισμός","Kill a system process?":"Τερματισμός διεργασίας συστήματος;","{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.":"Το {0} ανήκει στο λογισμικό συστήματος της κονσόλας. Ο τερματισμός του μπορεί να κρασάρει ή να επανεκκινήσει το PS5 και να χαθούν μη αποθηκευμένα δεδομένα.","Kill anyway":"Τερματισμός παρ’ όλα αυτά","Close {0}?":"Κλείσιμο του {0};","Unsaved progress in this app will be lost.":"Η πρόοδος που δεν έχει αποθηκευτεί θα χαθεί.","Close app":"Κλείσιμο εφαρμογής","Loading…":"Φόρτωση…","Free storage":"Ελεύθερος χώρος","CPU temperature":"Θερμοκρασία CPU","SoC temperature":"Θερμοκρασία SoC","Console uptime":"Χρόνος λειτουργίας κονσόλας","Running now":"Τρέχουν τώρα","Refresh":"Ανανέωση","Your games":"Τα παιχνίδια σας","No game or app is running.":"Δεν τρέχει κανένα παιχνίδι ή εφαρμογή.","of {0}":"από {0}","{0} mounted titles":"{0} mounted τίτλοι","No games found.":"Δεν βρέθηκαν παιχνίδια.","SoC power":"Κατανάλωση SoC","CPU clock":"Συχνότητα CPU","Temperatures":"Θερμοκρασίες","live":"ζωντανά","Power draw":"Κατανάλωση ρεύματος","SoC consumption (W)":"Κατανάλωση SoC (W)","CPU load":"Φόρτος CPU","Memory":"Μνήμη","Console":"Κονσόλα","peak {0}":"μέγιστο {0}","Core {0}":"Πυρήνας {0}","Not available":"Μη διαθέσιμο","System RAM (CPU pool)":"RAM συστήματος (CPU)","GPU pool":"Μνήμη GPU","Direct memory":"Άμεση μνήμη","Flexible available: {0} · Free: {1}":"Διαθέσιμη flexible: {0} · Ελεύθερη: {1}","Model":"Μοντέλο","Serial":"Σειριακός αριθμός","CPU cores":"Πυρήνες CPU","Machine":"Τύπος μηχανής","Console on time":"Συνολικός χρόνος λειτουργίας","Storage used":"Χρησιμοποιημένος χώρος","{0} of {1}":"{0} από {1}","Search games":"Αναζήτηση παιχνιδιών","Mount all":"Mount όλων","Mounting all games…":"Γίνεται mount όλων των παιχνιδιών…","Unmount all":"Unmount όλων","Unmount all games?":"Unmount σε όλα τα παιχνίδια;","Every mounted title will be unmounted. Close running games first.":"Θα γίνει unmount σε κάθε τίτλο. Κλείστε πρώτα τα παιχνίδια που τρέχουν.","Repair all":"Επιδιόρθωση όλων","Repairing registrations…":"Γίνεται επιδιόρθωση καταχωρίσεων…","Repair all registrations?":"Επιδιόρθωση όλων των καταχωρίσεων;","Re-registers every title mounted by PS5 Suite.":"Καταχωρίζει ξανά κάθε τίτλο που έγινε mount από το PS5 Suite.","{0} games · {1} mounted":"{0} παιχνίδια · {1} mounted","Nothing matches your search.":"Δεν βρέθηκε κάτι με αυτή την αναζήτηση.","Cannot read {0}":"Δεν διαβάζεται το {0}","Up one folder":"Ένα φάκελο πάνω","No folders or PKG files here":"Δεν υπάρχουν εδώ φάκελοι ή αρχεία PKG","Install package":"Εγκατάσταση πακέτου","Starting install…":"Ξεκινάει η εγκατάσταση…","Install started":"Η εγκατάσταση ξεκίνησε","Install failed":"Η εγκατάσταση απέτυχε","Trophy {0}":"Τρόπαιο {0}","Could not read trophy data":"Δεν διαβάστηκαν τα δεδομένα των τροπαίων","Reading trophy data… this can take a few seconds.":"Διαβάζονται τα τρόπαια… μπορεί να πάρει μερικά δευτερόλεπτα.","All":"Όλα","Unlock by trophy ID":"Ξεκλείδωμα με ID τροπαίου","Unlocks that ID in whichever game is running right now. This cannot be undone.":"Ξεκλειδώνει αυτό το ID στο παιχνίδι που τρέχει τώρα. Δεν αναιρείται.","Trophy ID (0-1023)":"ID τροπαίου (0-1023)","Unlock":"Ξεκλείδωμα","Enter a number from 0 to 1023":"Γράψτε αριθμό από 0 έως 1023","Unlocking trophy {0}…":"Ξεκλειδώνει το τρόπαιο {0}…","Unlock by ID":"Ξεκλείδωμα με ID","Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.":"Το ξεκλείδωμα γίνεται μέσα από το παιχνίδι που τρέχει, οπότε ανοίξτε το πρώτα. Ξεκλειδωμένα τρόπαια δεν ξανακλειδώνουν.","Launch the game first":"Ανοίξτε πρώτα το παιχνίδι","{0} is not running. Trophies can only be unlocked while their own game is running.":"Το {0} δεν τρέχει. Τα τρόπαια ξεκλειδώνουν μόνο όσο τρέχει το δικό τους παιχνίδι.","Running now: {0}":"Τρέχουν τώρα: {0}","Unlock \"{0}\"?":"Ξεκλείδωμα του «{0}»;","This set has no title ID, so make sure the matching game is the one running.":"Αυτό το σετ δεν έχει title ID, οπότε βεβαιωθείτε ότι τρέχει το σωστό παιχνίδι.","The trophy is added to your profile and cannot be locked again.":"Το τρόπαιο προστίθεται στο προφίλ σας και δεν ξανακλειδώνει.","Unlocking \"{0}\"…":"Ξεκλειδώνει το «{0}»…","Unlock failed":"Το ξεκλείδωμα απέτυχε","No answer from the console":"Η κονσόλα δεν απάντησε","Sent — waiting for the console to record it…":"Στάλθηκε — αναμονή να το καταγράψει η κονσόλα…","Unlocked: {0}":"Ξεκλειδώθηκε: {0}","The console has not confirmed \"{0}\" yet. Press Refresh in a moment.":"Η κονσόλα δεν έχει επιβεβαιώσει ακόμα το «{0}». Πατήστε Ανανέωση σε λίγο.","hidden":"κρυφό","Earned {0}":"Αποκτήθηκε {0}","No trophies to show in this set":"Δεν υπάρχουν τρόπαια να εμφανιστούν σε αυτό το σετ","No trophy sets found.":"Δεν βρέθηκαν σετ τροπαίων.","Scanning saves…":"Σάρωση αποθηκεύσεων…","Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.":"Το mount ανοίγει την αποθήκευση αποκρυπτογραφημένη στο /data/save_mnt. Μόνο μία κάθε φορά.","Browse":"Αναζήτηση","Mount failed":"Το mount απέτυχε","Save mounted at /data/save_mnt":"Η αποθήκευση έγινε mount στο /data/save_mnt","Could not scan saves":"Δεν έγινε η σάρωση των αποθηκεύσεων","No saves found.":"Δεν βρέθηκαν αποθηκεύσεις.","Saves: {0}":"Αποθηκεύσεις: {0}","user {0}":"χρήστης {0}","Download":"Λήψη","Delete this save?":"Διαγραφή αυτής της αποθήκευσης;","The save is removed from the console. This cannot be undone.":"Η αποθήκευση αφαιρείται από την κονσόλα. Δεν αναιρείται.","Delete save":"Διαγραφή save","No screenshots found.":"Δεν βρέθηκαν στιγμιότυπα.","thumbnail only":"μόνο μικρογραφία","Delete this screenshot?":"Διαγραφή αυτού του στιγμιότυπου;","Delete":"Διαγραφή","This folder is empty":"Ο φάκελος είναι άδειος","Rename":"Μετονομασία","A name cannot contain / or |":"Ένα όνομα δεν μπορεί να περιέχει / ή |","Deleting…":"Γίνεται διαγραφή…","Delete this folder and everything in it?":"Διαγραφή του φακέλου και όλων των περιεχομένων του;","Delete this file?":"Διαγραφή αυτού του αρχείου;","This cannot be undone.":"Δεν αναιρείται.","New folder":"Νέος φάκελος","Inside {0}":"Μέσα στο {0}","Folder name":"Όνομα φακέλου","Create":"Δημιουργία","A name cannot contain /":"Ένα όνομα δεν μπορεί να περιέχει /","Filter lines":"Φίλτρο γραμμών","(no matching lines)":"(καμία γραμμή δεν ταιριάζει)","(empty)":"(κενό)","auto-refresh":"αυτόματη ανανέωση","(no output)":"(καμία έξοδος)","Message to show on the TV":"Μήνυμα που θα φανεί στην τηλεόραση","Notification sent":"Η ειδοποίηση στάλθηκε","Reading current setting…":"Διαβάζεται η τρέχουσα ρύθμιση…","Fan threshold set to {0}":"Το όριο του ανεμιστήρα ορίστηκε στους {0}","Could not set the fan":"Δεν ρυθμίστηκε ο ανεμιστήρας","Current threshold: {0}":"Τρέχον όριο: {0}","Fan is back to factory settings":"Ο ανεμιστήρας επανήλθε στις εργοστασιακές ρυθμίσεις","Could not restore the fan":"Δεν έγινε επαναφορά του ανεμιστήρα","Factory settings":"Εργοστασιακές ρυθμίσεις","White":"Λευκό","Blue":"Μπλε","Orange":"Πορτοκαλί","Purple":"Μωβ","Pink":"Ροζ","Sunrise":"Ανατολή","Blue breathe":"Μπλε που αναπνέει","White breathe":"Λευκό που αναπνέει","Pink breathe":"Ροζ που αναπνέει","Off":"Σβηστό","Auto":"Αυτόματο","Red":"Κόκκινο","Green":"Πράσινο","Allow this user":"Να επιτραπεί αυτός ο χρήστης","Remote Play service":"Υπηρεσία Remote Play","enabled":"ενεργή","disabled":"ανενεργή","available":"διαθέσιμη","missing on this firmware":"λείπει σε αυτό το firmware","Account":"Λογαριασμός","no activated PSN account":"δεν υπάρχει ενεργοποιημένος λογαριασμός PSN","User allowed":"Άδεια χρήστη","yes":"ναι","no — sessions refused":"όχι — οι συνδέσεις απορρίπτονται","Paired devices":"Συζευγμένες συσκευές","PAIRING PIN — enter it in Chiaki / pxplay on this network":"PIN ΣΥΖΕΥΞΗΣ — γράψτε το στο Chiaki / pxplay σε αυτό το δίκτυο","expires in {0}s":"λήγει σε {0}s","Device paired — Remote Play ready":"Η συσκευή συζεύχθηκε — το Remote Play είναι έτοιμο","Shell":"Τερματικό","Run":"Εκτέλεση","Notification":"Ειδοποίηση","Send":"Αποστολή","Fan control":"Έλεγχος ανεμιστήρα","Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.":"Η θερμοκρασία στην οποία ανεβάζει στροφές ο ανεμιστήρας. Χαμηλότερη τιμή: πιο δροσερή κονσόλα αλλά περισσότερος θόρυβος.","Cool (50°C)":"Δροσερό (50°C)","Balanced (factory)":"Ισορροπημένο (εργοστασιακό)","Quiet (70°C)":"Ήσυχο (70°C)","Apply":"Εφαρμογή","Lights":"Φώτα","Console LED":"LED κονσόλας","Controller light bar":"Φωτεινή μπάρα χειριστηρίου","Pair new device":"Σύζευξη νέας συσκευής","Enable service":"Ενεργοποίηση υπηρεσίας","Network":"Δίκτυο","Controller":"Χειριστήριο","Interface":"Περιβάλλον","Restart UI":"Επανεκκίνηση περιβάλλοντος","Restart the PS5 interface?":"Επανεκκίνηση του περιβάλλοντος του PS5;","ShellUI restarts and the screen goes blank for a moment.":"Το ShellUI ξεκινά ξανά και η οθόνη μαυρίζει για λίγο.","Add home-screen tile":"Προσθήκη εικονιδίου στην αρχική","Remove home-screen tile":"Αφαίρεση εικονιδίου από την αρχική","Remove the PS5 Suite tile?":"Αφαίρεση του εικονιδίου του PS5 Suite;","The shortcut disappears from the home screen. You can add it again from this page.":"Η συντόμευση φεύγει από την αρχική οθόνη. Μπορείτε να την ξαναβάλετε από αυτή τη σελίδα.","Remove":"Αφαίρεση","Power":"Ισχύς","Reboot":"Επανεκκίνηση","Reboot the PS5?":"Επανεκκίνηση του PS5;","Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.":"Τα παιχνίδια κλείνουν και χάνεται η πρόοδος που δεν αποθηκεύτηκε. Μετά πρέπει να φορτωθεί ξανά το payload.","Shut down":"Τερματισμός λειτουργίας","Shut down the PS5?":"Να σβήσει το PS5;","Running games close and unsaved progress is lost. You will need to turn the console on by hand.":"Τα παιχνίδια κλείνουν και χάνεται η πρόοδος που δεν αποθηκεύτηκε. Θα πρέπει να ανοίξετε την κονσόλα με το χέρι.","The console did not report it":"Η κονσόλα δεν το ανέφερε","Network info unavailable":"Δεν υπάρχουν πληροφορίες δικτύου","No controller connected":"Δεν είναι συνδεδεμένο χειριστήριο","online":"συνδεδεμένο","offline":"εκτός σύνδεσης","up {0}":"ανοιχτό {0}","Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.":"Χάθηκε η σύνδεση με το payload του PS5 Suite. Ελέγξτε ότι η κονσόλα είναι ανοιχτή και το payload φορτωμένο — η σελίδα συνδέεται ξανά μόνη της.","connecting…":"γίνεται σύνδεση…"},"de":{"No connection to the console":"Keine Verbindung zur Konsole","Cancel":"Abbrechen","Close":"Schließen","Continue":"Weiter","Result":"Ergebnis","Failed":"Fehlgeschlagen","Done":"Fertig","Dashboard":"Übersicht","Games":"Spiele","Install":"Installieren","Trophies":"Trophäen","Saves":"Spielstände","Files":"Dateien","Kernel Log":"Kernel-Protokoll","Tools":"Werkzeuge","mounted":"eingebunden","Launch":"Starten","Launching {0}…":"{0} wird gestartet…","Title ID":"Title-ID","Location":"Speicherort","Unmount":"Aushängen","Unmounting…":"Wird ausgehängt…","Mount":"Einbinden","Mounting…":"Wird eingebunden…","Repair registration":"Registrierung reparieren","Repairing…":"Wird repariert…","Browse files":"Dateien durchsuchen","suspended":"angehalten","Resume":"Fortsetzen","Suspend":"Anhalten","Suspend a system process?":"Systemprozess anhalten?","{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.":"{0} gehört zur Systemsoftware der Konsole. Das Anhalten kann die PS5 einfrieren, bis du sie aus- und wieder einschaltest.","Suspend anyway":"Trotzdem anhalten","Kill":"Beenden","Kill a system process?":"Systemprozess beenden?","{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.":"{0} gehört zur Systemsoftware der Konsole. Das Beenden kann die PS5 abstürzen oder neu starten lassen; nicht gespeicherte Daten gehen verloren.","Kill anyway":"Trotzdem beenden","Close {0}?":"{0} schließen?","Unsaved progress in this app will be lost.":"Nicht gespeicherter Fortschritt geht verloren.","Close app":"App schließen","Loading…":"Lädt…","Free storage":"Freier Speicher","CPU temperature":"CPU-Temperatur","SoC temperature":"SoC-Temperatur","Console uptime":"Laufzeit der Konsole","Running now":"Läuft gerade","Refresh":"Aktualisieren","Your games":"Deine Spiele","No game or app is running.":"Es läuft kein Spiel und keine App.","of {0}":"von {0}","{0} mounted titles":"{0} eingebundene Titel","No games found.":"Keine Spiele gefunden.","SoC power":"SoC-Leistung","CPU clock":"CPU-Takt","Temperatures":"Temperaturen","Power draw":"Stromverbrauch","SoC consumption (W)":"SoC-Verbrauch (W)","CPU load":"CPU-Auslastung","Memory":"Speicher","Console":"Konsole","peak {0}":"Spitze {0}","Core {0}":"Kern {0}","Not available":"Nicht verfügbar","System RAM (CPU pool)":"System-RAM (CPU-Pool)","GPU pool":"GPU-Pool","Direct memory":"Direktspeicher","Flexible available: {0} · Free: {1}":"Flexibel verfügbar: {0} · Frei: {1}","Model":"Modell","Serial":"Seriennummer","CPU cores":"CPU-Kerne","Machine":"Maschine","Console on time":"Einschaltzeit der Konsole","Storage used":"Belegter Speicher","{0} of {1}":"{0} von {1}","Search games":"Spiele suchen","Mount all":"Alle einbinden","Mounting all games…":"Alle Spiele werden eingebunden…","Unmount all":"Alle aushängen","Unmount all games?":"Alle Spiele aushängen?","Every mounted title will be unmounted. Close running games first.":"Alle eingebundenen Titel werden ausgehängt. Schließe zuerst laufende Spiele.","Repair all":"Alle reparieren","Repairing registrations…":"Registrierungen werden repariert…","Repair all registrations?":"Alle Registrierungen reparieren?","Re-registers every title mounted by PS5 Suite.":"Registriert alle von PS5 Suite eingebundenen Titel neu.","{0} games · {1} mounted":"{0} Spiele · {1} eingebunden","Nothing matches your search.":"Keine Treffer für deine Suche.","Cannot read {0}":"{0} kann nicht gelesen werden","Up one folder":"Eine Ebene höher","No folders or PKG files here":"Hier gibt es keine Ordner oder PKG-Dateien","Install package":"Paket installieren","Starting install…":"Installation wird gestartet…","Install started":"Installation gestartet","Install failed":"Installation fehlgeschlagen","Trophy {0}":"Trophäe {0}","Could not read trophy data":"Trophäendaten konnten nicht gelesen werden","Reading trophy data… this can take a few seconds.":"Trophäendaten werden gelesen… das kann einige Sekunden dauern.","All":"Alle","Unlock by trophy ID":"Per Trophäen-ID freischalten","Unlocks that ID in whichever game is running right now. This cannot be undone.":"Schaltet diese ID im gerade laufenden Spiel frei. Das lässt sich nicht rückgängig machen.","Trophy ID (0-1023)":"Trophäen-ID (0-1023)","Unlock":"Freischalten","Enter a number from 0 to 1023":"Gib eine Zahl von 0 bis 1023 ein","Unlocking trophy {0}…":"Trophäe {0} wird freigeschaltet…","Unlock by ID":"Per ID freischalten","Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.":"Das Freischalten läuft über das laufende Spiel, starte es also zuerst. Freigeschaltete Trophäen lassen sich nicht wieder sperren.","Launch the game first":"Zuerst das Spiel starten","{0} is not running. Trophies can only be unlocked while their own game is running.":"{0} läuft nicht. Trophäen lassen sich nur freischalten, während ihr Spiel läuft.","Running now: {0}":"Läuft gerade: {0}","Unlock \"{0}\"?":"„{0}“ freischalten?","This set has no title ID, so make sure the matching game is the one running.":"Dieses Set hat keine Title-ID; stelle sicher, dass das passende Spiel läuft.","The trophy is added to your profile and cannot be locked again.":"Die Trophäe wird deinem Profil hinzugefügt und kann nicht wieder gesperrt werden.","Unlocking \"{0}\"…":"„{0}“ wird freigeschaltet…","Unlock failed":"Freischalten fehlgeschlagen","No answer from the console":"Keine Antwort von der Konsole","Sent — waiting for the console to record it…":"Gesendet — warte, bis die Konsole es speichert…","Unlocked: {0}":"Freigeschaltet: {0}","The console has not confirmed \"{0}\" yet. Press Refresh in a moment.":"Die Konsole hat „{0}“ noch nicht bestätigt. Drücke gleich auf Aktualisieren.","hidden":"versteckt","Earned {0}":"Erhalten am {0}","No trophies to show in this set":"Keine Trophäen in diesem Set anzuzeigen","No trophy sets found.":"Keine Trophäen-Sets gefunden.","Scanning saves…":"Spielstände werden gesucht…","Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.":"Beim Einbinden wird ein Spielstand entschlüsselt unter /data/save_mnt geöffnet. Es geht nur einer gleichzeitig.","Browse":"Durchsuchen","Mount failed":"Einbinden fehlgeschlagen","Save mounted at /data/save_mnt":"Spielstand unter /data/save_mnt eingebunden","Could not scan saves":"Spielstände konnten nicht gesucht werden","No saves found.":"Keine Spielstände gefunden.","Saves: {0}":"Spielstände: {0}","user {0}":"Benutzer {0}","Download":"Herunterladen","Delete this save?":"Diesen Spielstand löschen?","The save is removed from the console. This cannot be undone.":"Der Spielstand wird von der Konsole entfernt. Das lässt sich nicht rückgängig machen.","Delete save":"Spielstand löschen","No screenshots found.":"Keine Screenshots gefunden.","thumbnail only":"nur Vorschaubild","Delete this screenshot?":"Diesen Screenshot löschen?","Delete":"Löschen","This folder is empty":"Dieser Ordner ist leer","Rename":"Umbenennen","A name cannot contain / or |":"Ein Name darf kein / oder | enthalten","Deleting…":"Wird gelöscht…","Delete this folder and everything in it?":"Diesen Ordner samt Inhalt löschen?","Delete this file?":"Diese Datei löschen?","This cannot be undone.":"Das lässt sich nicht rückgängig machen.","New folder":"Neuer Ordner","Inside {0}":"In {0}","Folder name":"Ordnername","Create":"Erstellen","A name cannot contain /":"Ein Name darf kein / enthalten","Filter lines":"Zeilen filtern","(no matching lines)":"(keine passenden Zeilen)","(empty)":"(leer)","auto-refresh":"automatisch aktualisieren","(no output)":"(keine Ausgabe)","Message to show on the TV":"Nachricht für den Fernseher","Notification sent":"Benachrichtigung gesendet","Reading current setting…":"Aktuelle Einstellung wird gelesen…","Fan threshold set to {0}":"Lüfterschwelle auf {0} gesetzt","Could not set the fan":"Lüfter konnte nicht eingestellt werden","Current threshold: {0}":"Aktuelle Schwelle: {0}","Fan is back to factory settings":"Lüfter wieder auf Werkseinstellung","Could not restore the fan":"Lüfter konnte nicht zurückgesetzt werden","Factory settings":"Werkseinstellungen","White":"Weiß","Blue":"Blau","Purple":"Lila","Sunrise":"Sonnenaufgang","Blue breathe":"Blau atmend","White breathe":"Weiß atmend","Pink breathe":"Pink atmend","Off":"Aus","Red":"Rot","Green":"Grün","Allow this user":"Diesen Benutzer zulassen","Remote Play service":"Remote-Play-Dienst","enabled":"aktiviert","disabled":"deaktiviert","available":"verfügbar","missing on this firmware":"fehlt auf dieser Firmware","Account":"Konto","no activated PSN account":"kein aktiviertes PSN-Konto","User allowed":"Benutzer zugelassen","yes":"ja","no — sessions refused":"nein — Sitzungen werden abgelehnt","Paired devices":"Gekoppelte Geräte","PAIRING PIN — enter it in Chiaki / pxplay on this network":"KOPPLUNGS-PIN — in Chiaki / pxplay in diesem Netzwerk eingeben","expires in {0}s":"läuft in {0}s ab","Device paired — Remote Play ready":"Gerät gekoppelt — Remote Play ist bereit","Run":"Ausführen","Notification":"Benachrichtigung","Send":"Senden","Fan control":"Lüftersteuerung","Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.":"Temperatur, ab der der Lüfter schneller dreht. Ein niedrigerer Wert hält die Konsole kühler, aber lauter.","Cool (50°C)":"Kühl (50°C)","Balanced (factory)":"Ausgewogen (Werk)","Quiet (70°C)":"Leise (70°C)","Apply":"Anwenden","Lights":"Beleuchtung","Console LED":"Konsolen-LED","Controller light bar":"Lichtleiste des Controllers","Pair new device":"Neues Gerät koppeln","Enable service":"Dienst aktivieren","Network":"Netzwerk","Interface":"Oberfläche","Restart UI":"Oberfläche neu starten","Restart the PS5 interface?":"PS5-Oberfläche neu starten?","ShellUI restarts and the screen goes blank for a moment.":"ShellUI startet neu, der Bildschirm wird kurz schwarz.","Add home-screen tile":"Kachel zum Startbildschirm","Remove home-screen tile":"Kachel vom Startbildschirm entfernen","Remove the PS5 Suite tile?":"Die PS5-Suite-Kachel entfernen?","The shortcut disappears from the home screen. You can add it again from this page.":"Die Verknüpfung verschwindet vom Startbildschirm. Du kannst sie auf dieser Seite wieder hinzufügen.","Remove":"Entfernen","Power":"Strom","Reboot":"Neu starten","Reboot the PS5?":"PS5 neu starten?","Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.":"Laufende Spiele werden beendet, nicht gespeicherter Fortschritt geht verloren. Danach muss das Payload neu geladen werden.","Shut down":"Ausschalten","Shut down the PS5?":"PS5 ausschalten?","Running games close and unsaved progress is lost. You will need to turn the console on by hand.":"Laufende Spiele werden beendet, nicht gespeicherter Fortschritt geht verloren. Die Konsole muss von Hand eingeschaltet werden.","The console did not report it":"Die Konsole hat es nicht gemeldet","Network info unavailable":"Netzwerkinfo nicht verfügbar","No controller connected":"Kein Controller verbunden","up {0}":"läuft seit {0}","Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.":"Verbindung zum PS5-Suite-Payload verloren. Prüfe, ob die Konsole an und das Payload noch geladen ist — die Seite verbindet sich selbst wieder.","connecting…":"Verbinden…"},"es":{"No connection to the console":"Sin conexión con la consola","Cancel":"Cancelar","Close":"Cerrar","OK":"Aceptar","Continue":"Continuar","Result":"Resultado","Failed":"Con error","Done":"Hecho","Dashboard":"Panel","System":"Sistema","Games":"Juegos","Install":"Instalar","Trophies":"Trofeos","Screenshots":"Capturas","Files":"Archivos","Kernel Log":"Registro del kernel","Tools":"Herramientas","mounted":"montado","Launch":"Iniciar","Launching {0}…":"Iniciando {0}…","Title ID":"ID del título","Region":"Región","Location":"Ubicación","Unmount":"Desmontar","Unmounting…":"Desmontando…","Mount":"Montar","Mounting…":"Montando…","Repair registration":"Reparar registro","Repairing…":"Reparando…","Browse files":"Explorar archivos","suspended":"suspendido","Resume":"Reanudar","Suspend":"Suspender","Suspend a system process?":"¿Suspender un proceso del sistema?","{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.":"{0} pertenece al software del sistema de la consola. Suspenderlo puede congelar la PS5 hasta que la apagues y la enciendas.","Suspend anyway":"Suspender de todos modos","Kill":"Terminar","Kill a system process?":"¿Terminar un proceso del sistema?","{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.":"{0} pertenece al software del sistema de la consola. Terminarlo puede colgar o reiniciar la PS5 y perder datos sin guardar.","Kill anyway":"Terminar de todos modos","Close {0}?":"¿Cerrar {0}?","Unsaved progress in this app will be lost.":"Se perderá el progreso no guardado.","Close app":"Cerrar aplicación","Loading…":"Cargando…","Free storage":"Espacio libre","CPU temperature":"Temperatura de la CPU","SoC temperature":"Temperatura del SoC","Console uptime":"Tiempo encendida","Running now":"En ejecución","Refresh":"Actualizar","Your games":"Tus juegos","No game or app is running.":"No hay ningún juego ni aplicación en ejecución.","of {0}":"de {0}","{0} mounted titles":"{0} títulos montados","No games found.":"No se encontraron juegos.","SoC power":"Consumo del SoC","CPU clock":"Frecuencia de la CPU","Temperatures":"Temperaturas","live":"en vivo","Power draw":"Consumo de energía","SoC consumption (W)":"Consumo del SoC (W)","CPU load":"Carga de la CPU","Memory":"Memoria","Console":"Consola","peak {0}":"máx. {0}","Core {0}":"Núcleo {0}","Not available":"No disponible","System RAM (CPU pool)":"RAM del sistema (CPU)","GPU pool":"Memoria de la GPU","Direct memory":"Memoria directa","Flexible available: {0} · Free: {1}":"Flexible disponible: {0} · Libre: {1}","Model":"Modelo","Serial":"N.º de serie","CPU cores":"Núcleos de CPU","Machine":"Máquina","Console on time":"Tiempo total de uso","Storage used":"Espacio usado","{0} of {1}":"{0} de {1}","Search games":"Buscar juegos","Mount all":"Montar todo","Mounting all games…":"Montando todos los juegos…","Unmount all":"Desmontar todo","Unmount all games?":"¿Desmontar todos los juegos?","Every mounted title will be unmounted. Close running games first.":"Se desmontarán todos los títulos. Cierra antes los juegos en ejecución.","Repair all":"Reparar todo","Repairing registrations…":"Reparando registros…","Repair all registrations?":"¿Reparar todos los registros?","Re-registers every title mounted by PS5 Suite.":"Vuelve a registrar todos los títulos montados por PS5 Suite.","{0} games · {1} mounted":"{0} juegos · {1} montados","Nothing matches your search.":"Nada coincide con la búsqueda.","Cannot read {0}":"No se puede leer {0}","Up one folder":"Subir una carpeta","No folders or PKG files here":"Aquí no hay carpetas ni archivos PKG","Install package":"Instalar paquete","Starting install…":"Iniciando la instalación…","Install started":"Instalación iniciada","Install failed":"La instalación falló","Trophy {0}":"Trofeo {0}","Could not read trophy data":"No se pudieron leer los datos de trofeos","Reading trophy data… this can take a few seconds.":"Leyendo los trofeos… puede tardar unos segundos.","All":"Todo","Unlock by trophy ID":"Desbloquear por ID de trofeo","Unlocks that ID in whichever game is running right now. This cannot be undone.":"Desbloquea ese ID en el juego que se esté ejecutando ahora. No se puede deshacer.","Trophy ID (0-1023)":"ID de trofeo (0-1023)","Unlock":"Desbloquear","Enter a number from 0 to 1023":"Escribe un número de 0 a 1023","Unlocking trophy {0}…":"Desbloqueando el trofeo {0}…","Unlock by ID":"Desbloquear por ID","Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.":"El desbloqueo pasa por el juego en ejecución, así que ábrelo primero. Los trofeos desbloqueados no se pueden volver a bloquear.","Launch the game first":"Inicie primero el juego","{0} is not running. Trophies can only be unlocked while their own game is running.":"{0} no se está ejecutando. Los trofeos solo se desbloquean con su propio juego en ejecución.","Running now: {0}":"En ejecución: {0}","Unlock \"{0}\"?":"¿Desbloquear «{0}»?","This set has no title ID, so make sure the matching game is the one running.":"Este conjunto no tiene title ID; asegúrate de que el juego en ejecución sea el correcto.","The trophy is added to your profile and cannot be locked again.":"El trofeo se añade a tu perfil y no se puede volver a bloquear.","Unlocking \"{0}\"…":"Desbloqueando «{0}»…","Unlock failed":"El desbloqueo falló","No answer from the console":"La consola no responde","Sent — waiting for the console to record it…":"Enviado — esperando a que la consola lo registre…","Unlocked: {0}":"Desbloqueado: {0}","The console has not confirmed \"{0}\" yet. Press Refresh in a moment.":"La consola aún no ha confirmado «{0}». Pulsa Actualizar en un momento.","hidden":"oculto","Earned {0}":"Conseguido el {0}","No trophies to show in this set":"No hay trofeos que mostrar en este conjunto","No trophy sets found.":"No se encontraron conjuntos de trofeos.","Scanning saves…":"Buscando partidas guardadas…","Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.":"Al montar, la partida se abre descifrada en /data/save_mnt. Solo se puede montar una a la vez.","Browse":"Examinar","Mount failed":"No se pudo montar","Save mounted at /data/save_mnt":"Partida montada en /data/save_mnt","Could not scan saves":"No se pudieron buscar las partidas","No saves found.":"No se encontraron partidas guardadas.","Saves: {0}":"Partidas: {0}","user {0}":"usuario {0}","Download":"Descargar","Delete this save?":"¿Borrar esta partida?","The save is removed from the console. This cannot be undone.":"La partida se elimina de la consola. No se puede deshacer.","Delete save":"Eliminar save","No screenshots found.":"No se encontraron capturas.","thumbnail only":"solo miniatura","Delete this screenshot?":"¿Borrar esta captura?","Delete":"Eliminar","This folder is empty":"Esta carpeta está vacía","Rename":"Renombrar","A name cannot contain / or |":"Un nombre no puede contener / ni |","Deleting…":"Borrando…","Delete this folder and everything in it?":"¿Borrar esta carpeta y todo su contenido?","Delete this file?":"¿Borrar este archivo?","This cannot be undone.":"No se puede deshacer.","New folder":"Nueva carpeta","Inside {0}":"Dentro de {0}","Folder name":"Nombre de carpeta","Create":"Crear","A name cannot contain /":"Un nombre no puede contener /","Filter lines":"Filtrar líneas","(no matching lines)":"(ninguna línea coincide)","(empty)":"(vacío)","auto-refresh":"actualización automática","(no output)":"(sin salida)","Message to show on the TV":"Mensaje para mostrar en la tele","Notification sent":"Notificación enviada","Reading current setting…":"Leyendo el ajuste actual…","Fan threshold set to {0}":"Umbral del ventilador fijado en {0}","Could not set the fan":"No se pudo ajustar el ventilador","Current threshold: {0}":"Umbral actual: {0}","Fan is back to factory settings":"El ventilador vuelve a los valores de fábrica","Could not restore the fan":"No se pudo restaurar el ventilador","Factory settings":"Ajustes de fábrica","White":"Blanco","Blue":"Azul","Orange":"Naranja","Purple":"Morado","Pink":"Rosa","Sunrise":"Amanecer","Blue breathe":"Azul pulsante","White breathe":"Blanco pulsante","Pink breathe":"Rosa pulsante","Off":"Apagado","Auto":"Automático","Red":"Rojo","Green":"Verde","Allow this user":"Permitir este usuario","Remote Play service":"Servicio de Remote Play","enabled":"activado","disabled":"desactivado","available":"disponible","missing on this firmware":"no existe en este firmware","Account":"Cuenta","no activated PSN account":"no hay ninguna cuenta PSN activada","User allowed":"Usuario permitido","yes":"sí","no — sessions refused":"no — se rechazan las sesiones","Paired devices":"Dispositivos emparejados","PAIRING PIN — enter it in Chiaki / pxplay on this network":"PIN DE EMPAREJAMIENTO — escríbelo en Chiaki / pxplay en esta red","expires in {0}s":"caduca en {0}s","Device paired — Remote Play ready":"Dispositivo emparejado — Remote Play listo","Run":"Ejecutar","Notification":"Notificación","Send":"Enviar","Fan control":"Control del ventilador","Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.":"Temperatura a partir de la cual el ventilador acelera. Un valor más bajo mantiene la consola más fría pero hace más ruido.","Cool (50°C)":"Frío (50°C)","Balanced (factory)":"Equilibrado (fábrica)","Quiet (70°C)":"Silencio (70°C)","Apply":"Aplicar","Lights":"Luces","Console LED":"LED de la consola","Controller light bar":"Barra de luz del mando","Pair new device":"Emparejar otro dispositivo","Enable service":"Activar servicio","Network":"Red","Controller":"Mando","Interface":"Interfaz","Restart UI":"Reiniciar interfaz","Restart the PS5 interface?":"¿Reiniciar la interfaz de la PS5?","ShellUI restarts and the screen goes blank for a moment.":"ShellUI se reinicia y la pantalla se queda en negro un momento.","Add home-screen tile":"Añadir icono al inicio","Remove home-screen tile":"Quitar icono del inicio","Remove the PS5 Suite tile?":"¿Quitar el icono de PS5 Suite?","The shortcut disappears from the home screen. You can add it again from this page.":"El acceso desaparece de la pantalla de inicio. Puedes volver a añadirlo desde esta página.","Remove":"Quitar","Power":"Energía","Reboot":"Reiniciar","Reboot the PS5?":"¿Reiniciar la PS5?","Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.":"Los juegos se cierran y se pierde el progreso sin guardar. Después hay que cargar de nuevo el payload.","Shut down":"Apagar","Shut down the PS5?":"¿Apagar la PS5?","Running games close and unsaved progress is lost. You will need to turn the console on by hand.":"Los juegos se cierran y se pierde el progreso sin guardar. Tendrás que encender la consola a mano.","The console did not report it":"La consola no lo ha indicado","Network info unavailable":"Información de red no disponible","No controller connected":"No hay ningún mando conectado","online":"en línea","offline":"sin conexión","up {0}":"activo {0}","Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.":"Se perdió la conexión con el payload de PS5 Suite. Comprueba que la consola esté encendida y el payload cargado; la página se reconecta sola.","connecting…":"conectando…"},"fr":{"No connection to the console":"Pas de connexion à la console","Cancel":"Annuler","Close":"Fermer","Continue":"Continuer","Result":"Résultat","Failed":"Échec","Done":"Terminé","Dashboard":"Tableau de bord","System":"Système","Games":"Jeux","Install":"Installer","Trophies":"Trophées","Saves":"Sauvegardes","Screenshots":"Captures","Files":"Fichiers","Kernel Log":"Journal du noyau","Tools":"Outils","mounted":"monté","Launch":"Lancer","Launching {0}…":"Lancement de {0}…","Title ID":"ID du titre","Region":"Région","Location":"Emplacement","Unmount":"Démonter","Unmounting…":"Démontage…","Mount":"Monter","Mounting…":"Montage…","Repair registration":"Réparer l’enregistrement","Repairing…":"Réparation…","Browse files":"Parcourir les fichiers","suspended":"suspendu","Resume":"Reprendre","Suspend":"Suspendre","Suspend a system process?":"Suspendre un processus système ?","{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.":"{0} fait partie du logiciel système de la console. Le suspendre peut figer la PS5 jusqu’à ce que vous l’éteigniez puis la rallumiez.","Suspend anyway":"Suspendre quand même","Kill":"Arrêter","Kill a system process?":"Arrêter un processus système ?","{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.":"{0} fait partie du logiciel système de la console. L’arrêter peut planter ou redémarrer la PS5 et faire perdre des données non enregistrées.","Kill anyway":"Arrêter quand même","Close {0}?":"Fermer {0} ?","Unsaved progress in this app will be lost.":"La progression non enregistrée sera perdue.","Close app":"Fermer l’application","Loading…":"Chargement…","Free storage":"Espace libre","CPU temperature":"Température du CPU","SoC temperature":"Température du SoC","Console uptime":"Temps de fonctionnement","Running now":"En cours d’exécution","Refresh":"Actualiser","Your games":"Vos jeux","No game or app is running.":"Aucun jeu ni application en cours.","of {0}":"sur {0}","{0} mounted titles":"{0} titres montés","No games found.":"Aucun jeu trouvé.","SoC power":"Consommation du SoC","CPU clock":"Fréquence du CPU","Temperatures":"Températures","live":"en direct","Power draw":"Consommation électrique","SoC consumption (W)":"Consommation du SoC (W)","CPU load":"Charge du CPU","Memory":"Mémoire","peak {0}":"max {0}","Core {0}":"Cœur {0}","Not available":"Non disponible","System RAM (CPU pool)":"RAM système (CPU)","GPU pool":"Mémoire GPU","Direct memory":"Mémoire directe","Flexible available: {0} · Free: {1}":"Flexible disponible : {0} · Libre : {1}","Model":"Modèle","Serial":"N° de série","CPU cores":"Cœurs CPU","Console on time":"Durée totale d’allumage","Storage used":"Espace utilisé","{0} of {1}":"{0} sur {1}","Search games":"Rechercher des jeux","Mount all":"Tout monter","Mounting all games…":"Montage de tous les jeux…","Unmount all":"Tout démonter","Unmount all games?":"Démonter tous les jeux ?","Every mounted title will be unmounted. Close running games first.":"Tous les titres montés seront démontés. Fermez d’abord les jeux en cours.","Repair all":"Tout réparer","Repairing registrations…":"Réparation des enregistrements…","Repair all registrations?":"Réparer tous les enregistrements ?","Re-registers every title mounted by PS5 Suite.":"Réenregistre tous les titres montés par PS5 Suite.","{0} games · {1} mounted":"{0} jeux · {1} montés","Nothing matches your search.":"Aucun résultat pour votre recherche.","Cannot read {0}":"Impossible de lire {0}","Up one folder":"Dossier parent","No folders or PKG files here":"Aucun dossier ni fichier PKG ici","Install package":"Installer le paquet","Starting install…":"Démarrage de l’installation…","Install started":"Installation démarrée","Install failed":"Échec de l’installation","Trophy {0}":"Trophée {0}","Could not read trophy data":"Impossible de lire les données des trophées","Reading trophy data… this can take a few seconds.":"Lecture des trophées… cela peut prendre quelques secondes.","All":"Tout","Unlock by trophy ID":"Débloquer par ID de trophée","Unlocks that ID in whichever game is running right now. This cannot be undone.":"Débloque cet ID dans le jeu en cours. Action irréversible.","Trophy ID (0-1023)":"ID du trophée (0-1023)","Unlock":"Déverrouiller","Enter a number from 0 to 1023":"Saisissez un nombre de 0 à 1023","Unlocking trophy {0}…":"Déblocage du trophée {0}…","Unlock by ID":"Débloquer par ID","Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.":"Le déblocage passe par le jeu en cours, lancez-le d’abord. Un trophée débloqué ne peut pas être reverrouillé.","Launch the game first":"Lancez d'abord le jeu","{0} is not running. Trophies can only be unlocked while their own game is running.":"{0} n’est pas lancé. Les trophées ne se débloquent que pendant que leur jeu tourne.","Running now: {0}":"En cours : {0}","Unlock \"{0}\"?":"Débloquer « {0} » ?","This set has no title ID, so make sure the matching game is the one running.":"Cet ensemble n’a pas de title ID ; vérifiez que le bon jeu est lancé.","The trophy is added to your profile and cannot be locked again.":"Le trophée est ajouté à votre profil et ne peut pas être reverrouillé.","Unlocking \"{0}\"…":"Déblocage de « {0} »…","Unlock failed":"Échec du déverrouillage","No answer from the console":"Pas de réponse de la console","Sent — waiting for the console to record it…":"Envoyé — en attente de l’enregistrement par la console…","Unlocked: {0}":"Débloqué : {0}","The console has not confirmed \"{0}\" yet. Press Refresh in a moment.":"La console n’a pas encore confirmé « {0} ». Appuyez sur Actualiser dans un instant.","hidden":"caché","Earned {0}":"Obtenu le {0}","No trophies to show in this set":"Aucun trophée à afficher dans cet ensemble","No trophy sets found.":"Aucun ensemble de trophées trouvé.","Scanning saves…":"Analyse des sauvegardes…","Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.":"Le montage ouvre la sauvegarde déchiffrée dans /data/save_mnt. Une seule à la fois.","Browse":"Parcourir","Mount failed":"Échec du montage","Save mounted at /data/save_mnt":"Sauvegarde montée dans /data/save_mnt","Could not scan saves":"Impossible d’analyser les sauvegardes","No saves found.":"Aucune sauvegarde trouvée.","Saves: {0}":"Sauvegardes : {0}","user {0}":"utilisateur {0}","Download":"Télécharger","Delete this save?":"Supprimer cette sauvegarde ?","The save is removed from the console. This cannot be undone.":"La sauvegarde est supprimée de la console. Action irréversible.","Delete save":"Supprimer la sauvegarde","No screenshots found.":"Aucune capture trouvée.","thumbnail only":"miniature seulement","Delete this screenshot?":"Supprimer cette capture ?","Delete":"Supprimer","This folder is empty":"Ce dossier est vide","Rename":"Renommer","A name cannot contain / or |":"Un nom ne peut pas contenir / ni |","Deleting…":"Suppression…","Delete this folder and everything in it?":"Supprimer ce dossier et tout son contenu ?","Delete this file?":"Supprimer ce fichier ?","This cannot be undone.":"Action irréversible.","New folder":"Nouveau dossier","Inside {0}":"Dans {0}","Folder name":"Nom du dossier","Create":"Créer","A name cannot contain /":"Un nom ne peut pas contenir /","Filter lines":"Filtrer les lignes","(no matching lines)":"(aucune ligne correspondante)","(empty)":"(vide)","auto-refresh":"actualisation auto","(no output)":"(aucune sortie)","Message to show on the TV":"Message à afficher sur la télé","Notification sent":"Notification envoyée","Reading current setting…":"Lecture du réglage actuel…","Fan threshold set to {0}":"Seuil du ventilateur réglé sur {0}","Could not set the fan":"Impossible de régler le ventilateur","Current threshold: {0}":"Seuil actuel : {0}","Fan is back to factory settings":"Ventilateur revenu aux réglages d’usine","Could not restore the fan":"Impossible de restaurer le ventilateur","Factory settings":"Réglages d’usine","White":"Blanc","Blue":"Bleu","Purple":"Violet","Pink":"Rose","Sunrise":"Lever de soleil","Blue breathe":"Bleu pulsé","White breathe":"Blanc pulsé","Pink breathe":"Rose pulsé","Off":"Éteint","Red":"Rouge","Green":"Vert","Allow this user":"Autoriser cet utilisateur","Remote Play service":"Service Remote Play","enabled":"activé","disabled":"désactivé","available":"disponible","missing on this firmware":"absent de ce firmware","Account":"Compte","no activated PSN account":"aucun compte PSN activé","User allowed":"Utilisateur autorisé","yes":"oui","no — sessions refused":"non — les sessions sont refusées","Paired devices":"Appareils appairés","PAIRING PIN — enter it in Chiaki / pxplay on this network":"PIN D’APPAIRAGE — saisissez-le dans Chiaki / pxplay sur ce réseau","expires in {0}s":"expire dans {0} s","Device paired — Remote Play ready":"Appareil appairé — Remote Play est prêt","Run":"Exécuter","Send":"Envoyer","Fan control":"Contrôle du ventilateur","Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.":"Température à partir de laquelle le ventilateur accélère. Plus la valeur est basse, plus la console reste fraîche mais bruyante.","Cool (50°C)":"Frais (50 °C)","Balanced (factory)":"Équilibré (usine)","Quiet (70°C)":"Silencieux (70 °C)","Apply":"Appliquer","Lights":"Éclairage","Console LED":"LED de la console","Controller light bar":"Barre lumineuse de la manette","Pair new device":"Appairer un appareil","Enable service":"Activer le service","Network":"Réseau","Controller":"Manette","Restart UI":"Redémarrer l’interface","Restart the PS5 interface?":"Redémarrer l’interface de la PS5 ?","ShellUI restarts and the screen goes blank for a moment.":"ShellUI redémarre et l’écran devient noir un instant.","Add home-screen tile":"Ajouter la tuile à l’accueil","Remove home-screen tile":"Retirer la tuile de l’accueil","Remove the PS5 Suite tile?":"Retirer la tuile PS5 Suite ?","The shortcut disappears from the home screen. You can add it again from this page.":"Le raccourci disparaît de l’écran d’accueil. Vous pouvez le rajouter depuis cette page.","Remove":"Retirer","Power":"Alimentation","Reboot":"Redémarrer","Reboot the PS5?":"Redémarrer la PS5 ?","Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.":"Les jeux se ferment et la progression non enregistrée est perdue. Il faudra recharger le payload ensuite.","Shut down":"Éteindre","Shut down the PS5?":"Éteindre la PS5 ?","Running games close and unsaved progress is lost. You will need to turn the console on by hand.":"Les jeux se ferment et la progression non enregistrée est perdue. Il faudra rallumer la console à la main.","The console did not report it":"La console ne l’a pas indiqué","Network info unavailable":"Informations réseau indisponibles","No controller connected":"Aucune manette connectée","online":"en ligne","offline":"hors ligne","up {0}":"actif depuis {0}","Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.":"Connexion au payload PS5 Suite perdue. Vérifiez que la console est allumée et le payload chargé — la page se reconnecte seule.","connecting…":"connexion…"},"it":{"No connection to the console":"Nessuna connessione con la console","Cancel":"Annulla","Close":"Chiudi","Continue":"Continua","Result":"Risultato","Failed":"Non riuscito","Done":"Fatto","Dashboard":"Pannello","System":"Sistema","Games":"Giochi","Install":"Installa","Trophies":"Trofei","Saves":"Salvataggi","Screenshots":"Screenshot","Files":"File","Kernel Log":"Registro kernel","Tools":"Strumenti","mounted":"montato","Launch":"Avvia","Launching {0}…":"Avvio di {0}…","Title ID":"ID titolo","Region":"Regione","Location":"Posizione","Unmount":"Smonta","Unmounting…":"Smontaggio…","Mount":"Monta","Mounting…":"Montaggio…","Repair registration":"Ripara registrazione","Repairing…":"Riparazione…","Browse files":"Sfoglia file","suspended":"sospeso","Resume":"Riprendi","Suspend":"Sospendi","Suspend a system process?":"Sospendere un processo di sistema?","{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.":"{0} fa parte del software di sistema della console. Sospenderlo può bloccare la PS5 finché non la spegni e la riaccendi.","Suspend anyway":"Sospendi comunque","Kill":"Termina","Kill a system process?":"Terminare un processo di sistema?","{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.":"{0} fa parte del software di sistema della console. Terminarlo può bloccare o riavviare la PS5 e far perdere dati non salvati.","Kill anyway":"Termina comunque","Close {0}?":"Chiudere {0}?","Unsaved progress in this app will be lost.":"I progressi non salvati andranno persi.","Close app":"Chiudi app","Loading…":"Caricamento…","Free storage":"Spazio libero","CPU temperature":"Temperatura CPU","SoC temperature":"Temperatura SoC","Console uptime":"Tempo di accensione","Running now":"In esecuzione","Refresh":"Aggiorna","Your games":"I tuoi giochi","No game or app is running.":"Nessun gioco o app in esecuzione.","of {0}":"di {0}","{0} mounted titles":"{0} titoli montati","No games found.":"Nessun gioco trovato.","SoC power":"Consumo SoC","CPU clock":"Frequenza CPU","Temperatures":"Temperature","live":"dal vivo","Power draw":"Assorbimento","SoC consumption (W)":"Consumo SoC (W)","CPU load":"Carico CPU","Memory":"Memoria","peak {0}":"picco {0}","Not available":"Non disponibile","System RAM (CPU pool)":"RAM di sistema (CPU)","GPU pool":"Memoria GPU","Direct memory":"Memoria diretta","Flexible available: {0} · Free: {1}":"Flessibile disponibile: {0} · Libera: {1}","Model":"Modello","Serial":"N. di serie","CPU cores":"Core CPU","Machine":"Macchina","Console on time":"Tempo totale di accensione","Storage used":"Spazio usato","{0} of {1}":"{0} di {1}","Search games":"Cerca giochi","Mount all":"Monta tutto","Mounting all games…":"Montaggio di tutti i giochi…","Unmount all":"Smonta tutto","Unmount all games?":"Smontare tutti i giochi?","Every mounted title will be unmounted. Close running games first.":"Tutti i titoli montati verranno smontati. Chiudi prima i giochi in esecuzione.","Repair all":"Ripara tutto","Repairing registrations…":"Riparazione delle registrazioni…","Repair all registrations?":"Riparare tutte le registrazioni?","Re-registers every title mounted by PS5 Suite.":"Registra di nuovo tutti i titoli montati da PS5 Suite.","{0} games · {1} mounted":"{0} giochi · {1} montati","Nothing matches your search.":"Nessun risultato per la ricerca.","Cannot read {0}":"Impossibile leggere {0}","Up one folder":"Cartella superiore","No folders or PKG files here":"Qui non ci sono cartelle né file PKG","Install package":"Installa pacchetto","Starting install…":"Avvio dell’installazione…","Install started":"Installazione avviata","Install failed":"Installazione non riuscita","Trophy {0}":"Trofeo {0}","Could not read trophy data":"Impossibile leggere i dati dei trofei","Reading trophy data… this can take a few seconds.":"Lettura dei trofei… può richiedere alcuni secondi.","All":"Tutto","Unlock by trophy ID":"Sblocca tramite ID trofeo","Unlocks that ID in whichever game is running right now. This cannot be undone.":"Sblocca quell’ID nel gioco in esecuzione. Non si può annullare.","Trophy ID (0-1023)":"ID trofeo (0-1023)","Unlock":"Sblocca","Enter a number from 0 to 1023":"Inserisci un numero da 0 a 1023","Unlocking trophy {0}…":"Sblocco del trofeo {0}…","Unlock by ID":"Sblocca per ID","Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.":"Lo sblocco passa dal gioco in esecuzione, quindi avvialo prima. I trofei sbloccati non si possono ribloccare.","Launch the game first":"Avvia prima il gioco","{0} is not running. Trophies can only be unlocked while their own game is running.":"{0} non è in esecuzione. I trofei si sbloccano solo mentre il loro gioco è in esecuzione.","Running now: {0}":"In esecuzione: {0}","Unlock \"{0}\"?":"Sbloccare «{0}»?","This set has no title ID, so make sure the matching game is the one running.":"Questo set non ha title ID: assicurati che sia in esecuzione il gioco giusto.","The trophy is added to your profile and cannot be locked again.":"Il trofeo viene aggiunto al profilo e non si può ribloccare.","Unlocking \"{0}\"…":"Sblocco di «{0}»…","Unlock failed":"Sblocco non riuscito","No answer from the console":"Nessuna risposta dalla console","Sent — waiting for the console to record it…":"Inviato — in attesa che la console lo registri…","Unlocked: {0}":"Sbloccato: {0}","The console has not confirmed \"{0}\" yet. Press Refresh in a moment.":"La console non ha ancora confermato «{0}». Premi Aggiorna tra poco.","hidden":"nascosto","Earned {0}":"Ottenuto il {0}","No trophies to show in this set":"Nessun trofeo da mostrare in questo set","No trophy sets found.":"Nessun set di trofei trovato.","Scanning saves…":"Ricerca dei salvataggi…","Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.":"Il montaggio apre il salvataggio decifrato in /data/save_mnt. Uno alla volta.","Browse":"Sfoglia","Mount failed":"Montaggio non riuscito","Save mounted at /data/save_mnt":"Salvataggio montato in /data/save_mnt","Could not scan saves":"Impossibile cercare i salvataggi","No saves found.":"Nessun salvataggio trovato.","Saves: {0}":"Salvataggi: {0}","user {0}":"utente {0}","Download":"Scarica","Delete this save?":"Eliminare questo salvataggio?","The save is removed from the console. This cannot be undone.":"Il salvataggio viene rimosso dalla console. Non si può annullare.","Delete save":"Elimina salvataggio","No screenshots found.":"Nessuna schermata trovata.","thumbnail only":"solo miniatura","Delete this screenshot?":"Eliminare questa schermata?","Delete":"Elimina","This folder is empty":"La cartella è vuota","Rename":"Rinomina","A name cannot contain / or |":"Un nome non può contenere / o |","Deleting…":"Eliminazione…","Delete this folder and everything in it?":"Eliminare la cartella e tutto il contenuto?","Delete this file?":"Eliminare questo file?","This cannot be undone.":"Non si può annullare.","New folder":"Nuova cartella","Inside {0}":"In {0}","Folder name":"Nome cartella","Create":"Crea","A name cannot contain /":"Un nome non può contenere /","Filter lines":"Filtra righe","(no matching lines)":"(nessuna riga corrispondente)","(empty)":"(vuoto)","auto-refresh":"aggiornamento automatico","(no output)":"(nessun output)","Message to show on the TV":"Messaggio da mostrare sulla TV","Notification sent":"Notifica inviata","Reading current setting…":"Lettura dell’impostazione attuale…","Fan threshold set to {0}":"Soglia della ventola impostata a {0}","Could not set the fan":"Impossibile regolare la ventola","Current threshold: {0}":"Soglia attuale: {0}","Fan is back to factory settings":"Ventola ripristinata alle impostazioni di fabbrica","Could not restore the fan":"Impossibile ripristinare la ventola","Factory settings":"Impostazioni di fabbrica","White":"Bianco","Blue":"Blu","Orange":"Arancione","Purple":"Viola","Pink":"Rosa","Sunrise":"Alba","Blue breathe":"Blu pulsante","White breathe":"Bianco pulsante","Pink breathe":"Rosa pulsante","Off":"Spento","Red":"Rosso","Green":"Verde","Allow this user":"Consenti questo utente","Remote Play service":"Servizio Remote Play","enabled":"attivo","disabled":"disattivato","available":"disponibile","missing on this firmware":"assente in questo firmware","no activated PSN account":"nessun account PSN attivato","User allowed":"Utente consentito","yes":"sì","no — sessions refused":"no — le sessioni vengono rifiutate","Paired devices":"Dispositivi associati","PAIRING PIN — enter it in Chiaki / pxplay on this network":"PIN DI ABBINAMENTO — inseriscilo in Chiaki / pxplay su questa rete","expires in {0}s":"scade tra {0}s","Device paired — Remote Play ready":"Dispositivo abbinato — Remote Play pronto","Run":"Esegui","Notification":"Notifica","Send":"Invia","Fan control":"Controllo ventola","Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.":"Temperatura a cui la ventola accelera. Un valore più basso tiene la console più fresca ma più rumorosa.","Cool (50°C)":"Fresco (50°C)","Balanced (factory)":"Bilanciato (di fabbrica)","Quiet (70°C)":"Silenzioso (70°C)","Apply":"Applica","Lights":"Luci","Console LED":"LED della console","Controller light bar":"Barra luminosa del controller","Pair new device":"Abbina nuovo dispositivo","Enable service":"Attiva servizio","Network":"Rete","Interface":"Interfaccia","Restart UI":"Riavvia interfaccia","Restart the PS5 interface?":"Riavviare l’interfaccia della PS5?","ShellUI restarts and the screen goes blank for a moment.":"ShellUI si riavvia e lo schermo diventa nero per un momento.","Add home-screen tile":"Aggiungi riquadro alla home","Remove home-screen tile":"Rimuovi riquadro dalla home","Remove the PS5 Suite tile?":"Rimuovere il riquadro di PS5 Suite?","The shortcut disappears from the home screen. You can add it again from this page.":"Il collegamento sparisce dalla home. Puoi aggiungerlo di nuovo da questa pagina.","Remove":"Rimuovi","Power":"Alimentazione","Reboot":"Riavvia","Reboot the PS5?":"Riavviare la PS5?","Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.":"I giochi si chiudono e i progressi non salvati vanno persi. Poi bisogna ricaricare il payload.","Shut down":"Spegni","Shut down the PS5?":"Spegnere la PS5?","Running games close and unsaved progress is lost. You will need to turn the console on by hand.":"I giochi si chiudono e i progressi non salvati vanno persi. La console andrà riaccesa a mano.","The console did not report it":"La console non l’ha comunicato","Network info unavailable":"Informazioni di rete non disponibili","No controller connected":"Nessun controller connesso","up {0}":"attivo da {0}","Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.":"Connessione con il payload di PS5 Suite persa. Controlla che la console sia accesa e il payload caricato: la pagina si ricollega da sola.","connecting…":"connessione…"},"ja":{"No connection to the console":"本体に接続できません","Cancel":"キャンセル","Close":"閉じる","Continue":"続ける","Result":"結果","Failed":"失敗","Done":"完了","Dashboard":"ダッシュボード","System":"システム","Games":"ゲーム","Install":"インストール","Trophies":"トロフィー","Saves":"セーブ","Screenshots":"スクリーンショット","Files":"ファイル","Kernel Log":"カーネルログ","Tools":"ツール","mounted":"マウント済み","Launch":"起動","Launching {0}…":"{0}を起動しています…","Title ID":"タイトルID","Region":"領域","Location":"場所","Unmount":"マウント解除","Unmounting…":"マウントを解除しています…","Mount":"マウント","Mounting…":"マウントしています…","Repair registration":"登録を修復","Repairing…":"修復しています…","Browse files":"ファイルを表示","suspended":"一時停止中","Resume":"再開","Suspend":"一時停止","Suspend a system process?":"システムプロセスを一時停止しますか?","{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.":"{0}は本体のシステムソフトウェアの一部です。一時停止すると、電源を入れ直すまでPS5が固まることがあります。","Suspend anyway":"それでも一時停止","Kill":"終了","Kill a system process?":"システムプロセスを強制終了しますか?","{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.":"{0}は本体のシステムソフトウェアの一部です。強制終了するとPS5がクラッシュまたは再起動し、保存していないデータが失われることがあります。","Kill anyway":"それでも強制終了","Close {0}?":"{0}を終了しますか?","Unsaved progress in this app will be lost.":"保存していない進行状況は失われます。","Close app":"アプリを終了","Loading…":"読み込み中…","Free storage":"空き容量","CPU temperature":"CPU温度","SoC temperature":"SoC温度","Console uptime":"本体の稼働時間","Running now":"実行中","Refresh":"更新","Your games":"あなたのゲーム","No game or app is running.":"実行中のゲームやアプリはありません。","of {0}":"全{0}","{0} mounted titles":"マウント済みタイトル: {0}","No games found.":"ゲームが見つかりません。","SoC power":"SoCの消費電力","CPU clock":"CPUクロック","Temperatures":"温度","live":"リアルタイム","Power draw":"消費電力","SoC consumption (W)":"SoCの消費電力 (W)","CPU load":"CPU使用率","Memory":"メモリ","Console":"本体","peak {0}":"最大 {0}","Core {0}":"コア{0}","Not available":"利用できません","System RAM (CPU pool)":"システムRAM (CPU)","GPU pool":"GPUメモリ","Direct memory":"ダイレクトメモリ","Flexible available: {0} · Free: {1}":"フレキシブル利用可能: {0} · 空き: {1}","Model":"モデル","Firmware":"ファームウェア","Serial":"シリアル番号","CPU cores":"CPUコア数","Machine":"マシン","Console on time":"本体の通算稼働時間","Storage used":"使用容量","{0} of {1}":"{1}中{0}","Search games":"ゲームを検索","Mount all":"すべてマウント","Mounting all games…":"すべてのゲームをマウントしています…","Unmount all":"すべて解除","Unmount all games?":"すべてのゲームのマウントを解除しますか?","Every mounted title will be unmounted. Close running games first.":"マウント中のすべてのタイトルを解除します。先に実行中のゲームを終了してください。","Repair all":"すべて修復","Repairing registrations…":"登録を修復しています…","Repair all registrations?":"すべての登録を修復しますか?","Re-registers every title mounted by PS5 Suite.":"PS5 Suiteでマウントした全タイトルを再登録します。","{0} games · {1} mounted":"ゲーム {0} · マウント済み {1}","Nothing matches your search.":"検索に一致するものはありません。","Cannot read {0}":"{0}を読み取れません","Up one folder":"上のフォルダーへ","No folders or PKG files here":"フォルダーもPKGファイルもありません","Install package":"パッケージをインストール","Starting install…":"インストールを開始しています…","Install started":"インストールを開始しました","Install failed":"インストールに失敗しました","Trophy {0}":"トロフィー{0}","Could not read trophy data":"トロフィーのデータを読み取れませんでした","Reading trophy data… this can take a few seconds.":"トロフィーを読み込んでいます…数秒かかることがあります。","All":"すべて","Unlock by trophy ID":"トロフィーIDで解除","Unlocks that ID in whichever game is running right now. This cannot be undone.":"現在実行中のゲームでそのIDを解除します。元に戻せません。","Trophy ID (0-1023)":"トロフィーID (0-1023)","Unlock":"解除","Enter a number from 0 to 1023":"0から1023の数字を入力してください","Unlocking trophy {0}…":"トロフィー{0}を解除しています…","Unlock by ID":"IDで解除","Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.":"解除は実行中のゲームを通して行うため、先にゲームを起動してください。解除したトロフィーは元に戻せません。","Launch the game first":"先にゲームを起動してください","{0} is not running. Trophies can only be unlocked while their own game is running.":"{0}は実行されていません。トロフィーはそのゲームの実行中にのみ解除できます。","Running now: {0}":"実行中: {0}","Unlock \"{0}\"?":"「{0}」を解除しますか?","This set has no title ID, so make sure the matching game is the one running.":"このセットにはタイトルIDがないため、対応するゲームが実行中か確認してください。","The trophy is added to your profile and cannot be locked again.":"トロフィーはプロフィールに追加され、元に戻せません。","Unlocking \"{0}\"…":"「{0}」を解除しています…","Unlock failed":"解除に失敗しました","No answer from the console":"本体から応答がありません","Sent — waiting for the console to record it…":"送信しました。本体に記録されるのを待っています…","Unlocked: {0}":"解除しました: {0}","The console has not confirmed \"{0}\" yet. Press Refresh in a moment.":"本体はまだ「{0}」を確認していません。少し待って更新を押してください。","hidden":"隠し","Earned {0}":"獲得日時 {0}","No trophies to show in this set":"このセットに表示するトロフィーはありません","No trophy sets found.":"トロフィーセットが見つかりません。","Scanning saves…":"セーブデータを検索しています…","Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.":"マウントするとセーブデータが復号されて /data/save_mnt に開きます。一度にマウントできるのは1つです。","Browse":"参照","Mount failed":"マウントに失敗しました","Save mounted at /data/save_mnt":"セーブデータを /data/save_mnt にマウントしました","Could not scan saves":"セーブデータを検索できませんでした","No saves found.":"セーブデータがありません。","Saves: {0}":"セーブデータ: {0}","user {0}":"ユーザー {0}","Download":"ダウンロード","Delete this save?":"このセーブデータを削除しますか?","The save is removed from the console. This cannot be undone.":"セーブデータは本体から削除されます。元に戻せません。","Delete save":"セーブを削除","No screenshots found.":"スクリーンショットがありません。","thumbnail only":"サムネイルのみ","Delete this screenshot?":"このスクリーンショットを削除しますか?","Delete":"削除","This folder is empty":"このフォルダーは空です","Rename":"名前の変更","A name cannot contain / or |":"名前に / や | は使えません","Deleting…":"削除しています…","Delete this folder and everything in it?":"このフォルダーと中身をすべて削除しますか?","Delete this file?":"このファイルを削除しますか?","This cannot be undone.":"元に戻せません。","New folder":"新しいフォルダー","Inside {0}":"{0}の中","Folder name":"フォルダー名","Create":"作成","A name cannot contain /":"名前に / は使えません","Filter lines":"行を絞り込む","(no matching lines)":"(一致する行はありません)","(empty)":"(空)","auto-refresh":"自動更新","(no output)":"(出力なし)","Message to show on the TV":"テレビに表示するメッセージ","Notification sent":"通知を送信しました","Reading current setting…":"現在の設定を読み込んでいます…","Fan threshold set to {0}":"ファンのしきい値を{0}に設定しました","Could not set the fan":"ファンを設定できませんでした","Current threshold: {0}":"現在のしきい値: {0}","Fan is back to factory settings":"ファンを出荷時の設定に戻しました","Could not restore the fan":"ファンを元に戻せませんでした","Factory settings":"出荷時の設定","White":"白","Blue":"青","Orange":"オレンジ","Purple":"紫","Pink":"ピンク","Sunrise":"サンライズ","Blue breathe":"青(呼吸)","White breathe":"白(呼吸)","Pink breathe":"ピンク(呼吸)","Off":"オフ","Auto":"自動","Red":"赤","Green":"緑","Allow this user":"このユーザーを許可","Remote Play service":"Remote Playサービス","enabled":"有効","disabled":"無効","available":"利用可能","missing on this firmware":"このファームウェアにはありません","Account":"アカウント","no activated PSN account":"アクティベートされたPSNアカウントがありません","User allowed":"ユーザーの許可","yes":"はい","no — sessions refused":"いいえ(接続は拒否されます)","Paired devices":"ペアリング済みの端末","PAIRING PIN — enter it in Chiaki / pxplay on this network":"ペアリングPIN — このネットワーク上のChiaki / pxplayに入力してください","expires in {0}s":"あと {0} 秒で期限切れ","Device paired — Remote Play ready":"機器をペアリングしました。Remote Playの準備ができました","Run":"実行","Notification":"通知","Send":"送信","Fan control":"ファン制御","Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.":"ファンの回転が上がる温度です。低くすると本体は冷えますが、音は大きくなります。","Cool (50°C)":"低温 (50°C)","Balanced (factory)":"バランス（出荷時）","Quiet (70°C)":"静音 (70°C)","Apply":"適用","Lights":"ライト","Console LED":"本体のLED","Controller light bar":"コントローラーのライトバー","Pair new device":"新しい機器をペアリング","Enable service":"サービスを有効化","Network":"ネットワーク","Controller":"コントローラー","Interface":"インターフェース","Restart UI":"UIを再起動","Restart the PS5 interface?":"PS5のUIを再起動しますか?","ShellUI restarts and the screen goes blank for a moment.":"ShellUIが再起動し、画面が一瞬暗くなります。","Add home-screen tile":"ホーム画面にタイルを追加","Remove home-screen tile":"ホーム画面のタイルを削除","Remove the PS5 Suite tile?":"PS5 Suiteのタイルを削除しますか?","The shortcut disappears from the home screen. You can add it again from this page.":"ショートカットがホーム画面から消えます。このページから再び追加できます。","Remove":"削除","Power":"電源","Reboot":"再起動","Reboot the PS5?":"PS5を再起動しますか?","Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.":"実行中のゲームは終了し、保存していない進行状況は失われます。その後はpayloadの再読み込みが必要です。","Shut down":"電源を切る","Shut down the PS5?":"PS5の電源を切りますか?","Running games close and unsaved progress is lost. You will need to turn the console on by hand.":"実行中のゲームは終了し、保存していない進行状況は失われます。本体の電源は手動で入れる必要があります。","The console did not report it":"本体から情報がありません","Network info unavailable":"ネットワーク情報を取得できません","No controller connected":"コントローラーが接続されていません","online":"オンライン","offline":"オフライン","up {0}":"稼働 {0}","Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.":"PS5 Suiteのpayloadとの接続が切れました。本体の電源とpayloadの読み込みを確認してください。このページは自動で再接続します。","connecting…":"接続中…"},"pt-BR":{"No connection to the console":"Sem conexão com o console","Cancel":"Cancelar","Close":"Fechar","Continue":"Continuar","Result":"Resultado","Failed":"Falhou","Done":"Concluído","Dashboard":"Painel","System":"Sistema","Games":"Jogos","Install":"Instalar","Trophies":"Troféus","Screenshots":"Capturas","Files":"Arquivos","Kernel Log":"Registro do kernel","Tools":"Ferramentas","mounted":"montado","Launch":"Iniciar","Launching {0}…":"Iniciando {0}…","Title ID":"ID do título","Region":"Região","Location":"Local","Unmount":"Desmontar","Unmounting…":"Desmontando…","Mount":"Montar","Mounting…":"Montando…","Repair registration":"Reparar registro","Repairing…":"Reparando…","Browse files":"Procurar arquivos","suspended":"suspenso","Resume":"Retomar","Suspend":"Suspender","Suspend a system process?":"Suspender um processo do sistema?","{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.":"{0} faz parte do software do sistema do console. Suspendê-lo pode travar o PS5 até você desligar e ligar de novo.","Suspend anyway":"Suspender mesmo assim","Kill":"Encerrar","Kill a system process?":"Encerrar um processo do sistema?","{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.":"{0} faz parte do software do sistema do console. Encerrá-lo pode travar ou reiniciar o PS5 e perder dados não salvos.","Kill anyway":"Encerrar mesmo assim","Close {0}?":"Fechar {0}?","Unsaved progress in this app will be lost.":"O progresso não salvo será perdido.","Close app":"Fechar aplicativo","Loading…":"Carregando…","Free storage":"Espaço livre","CPU temperature":"Temperatura da CPU","SoC temperature":"Temperatura do SoC","Console uptime":"Tempo ligado","Running now":"Em execução","Refresh":"Atualizar","Your games":"Seus jogos","No game or app is running.":"Nenhum jogo ou aplicativo em execução.","of {0}":"de {0}","{0} mounted titles":"{0} títulos montados","No games found.":"Nenhum jogo encontrado.","SoC power":"Consumo do SoC","CPU clock":"Frequência da CPU","Temperatures":"Temperaturas","live":"ao vivo","Power draw":"Consumo de energia","SoC consumption (W)":"Consumo do SoC (W)","CPU load":"Uso da CPU","Memory":"Memória","peak {0}":"pico {0}","Core {0}":"Núcleo {0}","Not available":"Indisponível","System RAM (CPU pool)":"RAM do sistema (CPU)","GPU pool":"Memória da GPU","Direct memory":"Memória direta","Flexible available: {0} · Free: {1}":"Flexível disponível: {0} · Livre: {1}","Model":"Modelo","Serial":"Nº de série","CPU cores":"Núcleos da CPU","Machine":"Máquina","Console on time":"Tempo total ligado","Storage used":"Espaço usado","{0} of {1}":"{0} de {1}","Search games":"Buscar jogos","Mount all":"Montar tudo","Mounting all games…":"Montando todos os jogos…","Unmount all":"Desmontar tudo","Unmount all games?":"Desmontar todos os jogos?","Every mounted title will be unmounted. Close running games first.":"Todos os títulos montados serão desmontados. Feche antes os jogos em execução.","Repair all":"Reparar tudo","Repairing registrations…":"Reparando registros…","Repair all registrations?":"Reparar todos os registros?","Re-registers every title mounted by PS5 Suite.":"Registra novamente todos os títulos montados pelo PS5 Suite.","{0} games · {1} mounted":"{0} jogos · {1} montados","Nothing matches your search.":"Nada corresponde à busca.","Cannot read {0}":"Não é possível ler {0}","Up one folder":"Subir uma pasta","No folders or PKG files here":"Não há pastas nem arquivos PKG aqui","Install package":"Instalar pacote","Starting install…":"Iniciando a instalação…","Install started":"Instalação iniciada","Install failed":"Falha na instalação","Trophy {0}":"Troféu {0}","Could not read trophy data":"Não foi possível ler os dados de troféus","Reading trophy data… this can take a few seconds.":"Lendo os troféus… pode levar alguns segundos.","All":"Tudo","Unlock by trophy ID":"Desbloquear pelo ID do troféu","Unlocks that ID in whichever game is running right now. This cannot be undone.":"Desbloqueia esse ID no jogo em execução. Não pode ser desfeito.","Trophy ID (0-1023)":"ID do troféu (0-1023)","Unlock":"Desbloquear","Enter a number from 0 to 1023":"Digite um número de 0 a 1023","Unlocking trophy {0}…":"Desbloqueando o troféu {0}…","Unlock by ID":"Desbloquear por ID","Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.":"O desbloqueio passa pelo jogo em execução, então abra-o primeiro. Troféus desbloqueados não podem ser bloqueados de novo.","Launch the game first":"Abra o jogo primeiro","{0} is not running. Trophies can only be unlocked while their own game is running.":"{0} não está em execução. Os troféus só podem ser desbloqueados com o próprio jogo aberto.","Running now: {0}":"Em execução: {0}","Unlock \"{0}\"?":"Desbloquear \"{0}\"?","This set has no title ID, so make sure the matching game is the one running.":"Este conjunto não tem title ID; confirme que o jogo certo está em execução.","The trophy is added to your profile and cannot be locked again.":"O troféu é adicionado ao seu perfil e não pode ser bloqueado de novo.","Unlocking \"{0}\"…":"Desbloqueando \"{0}\"…","Unlock failed":"Falha ao desbloquear","No answer from the console":"O console não respondeu","Sent — waiting for the console to record it…":"Enviado — aguardando o console registrar…","Unlocked: {0}":"Desbloqueado: {0}","The console has not confirmed \"{0}\" yet. Press Refresh in a moment.":"O console ainda não confirmou \"{0}\". Toque em Atualizar em instantes.","hidden":"oculto","Earned {0}":"Conquistado em {0}","No trophies to show in this set":"Nenhum troféu para mostrar neste conjunto","No trophy sets found.":"Nenhum conjunto de troféus encontrado.","Scanning saves…":"Procurando dados salvos…","Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.":"Montar abre o dado salvo descriptografado em /data/save_mnt. Um de cada vez.","Browse":"Procurar","Mount failed":"Falha ao montar","Save mounted at /data/save_mnt":"Dado salvo montado em /data/save_mnt","Could not scan saves":"Não foi possível procurar os dados salvos","No saves found.":"Nenhum dado salvo encontrado.","Saves: {0}":"Dados salvos: {0}","user {0}":"usuário {0}","Download":"Baixar","Delete this save?":"Excluir este dado salvo?","The save is removed from the console. This cannot be undone.":"O dado salvo é removido do console. Não pode ser desfeito.","Delete save":"Excluir save","No screenshots found.":"Nenhuma captura encontrada.","thumbnail only":"somente miniatura","Delete this screenshot?":"Excluir esta captura?","Delete":"Excluir","This folder is empty":"Esta pasta está vazia","Rename":"Renomear","A name cannot contain / or |":"Um nome não pode conter / nem |","Deleting…":"Excluindo…","Delete this folder and everything in it?":"Excluir esta pasta e tudo que há nela?","Delete this file?":"Excluir este arquivo?","This cannot be undone.":"Não pode ser desfeito.","New folder":"Nova pasta","Inside {0}":"Dentro de {0}","Folder name":"Nome da pasta","Create":"Criar","A name cannot contain /":"Um nome não pode conter /","Filter lines":"Filtrar linhas","(no matching lines)":"(nenhuma linha corresponde)","(empty)":"(vazio)","auto-refresh":"atualização automática","(no output)":"(sem saída)","Message to show on the TV":"Mensagem para mostrar na TV","Notification sent":"Notificação enviada","Reading current setting…":"Lendo o ajuste atual…","Fan threshold set to {0}":"Limite da ventoinha definido em {0}","Could not set the fan":"Não foi possível ajustar a ventoinha","Current threshold: {0}":"Limite atual: {0}","Fan is back to factory settings":"Ventoinha restaurada ao padrão de fábrica","Could not restore the fan":"Não foi possível restaurar a ventoinha","Factory settings":"Padrão de fábrica","White":"Branco","Blue":"Azul","Orange":"Laranja","Purple":"Roxo","Pink":"Rosa","Sunrise":"Nascer do sol","Blue breathe":"Azul pulsante","White breathe":"Branco pulsante","Pink breathe":"Rosa pulsante","Off":"Desligado","Auto":"Automático","Red":"Vermelho","Green":"Verde","Allow this user":"Permitir este usuário","Remote Play service":"Serviço Remote Play","enabled":"ativado","disabled":"desativado","available":"disponível","missing on this firmware":"ausente neste firmware","Account":"Conta","no activated PSN account":"nenhuma conta PSN ativada","User allowed":"Usuário permitido","yes":"sim","no — sessions refused":"não — sessões recusadas","Paired devices":"Aparelhos pareados","PAIRING PIN — enter it in Chiaki / pxplay on this network":"PIN DE PAREAMENTO — digite no Chiaki / pxplay nesta rede","expires in {0}s":"expira em {0}s","Device paired — Remote Play ready":"Aparelho pareado — Remote Play pronto","Run":"Executar","Notification":"Notificação","Send":"Enviar","Fan control":"Controle da ventoinha","Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.":"Temperatura em que a ventoinha acelera. Um valor menor deixa o console mais frio, porém mais barulhento.","Cool (50°C)":"Frio (50°C)","Balanced (factory)":"Balanceado (fábrica)","Quiet (70°C)":"Silencioso (70°C)","Apply":"Aplicar","Lights":"Luzes","Console LED":"LED do console","Controller light bar":"Barra de luz do controle","Pair new device":"Parear novo aparelho","Enable service":"Ativar serviço","Network":"Rede","Controller":"Controle","Restart UI":"Reiniciar interface","Restart the PS5 interface?":"Reiniciar a interface do PS5?","ShellUI restarts and the screen goes blank for a moment.":"O ShellUI reinicia e a tela fica preta por um instante.","Add home-screen tile":"Adicionar ícone à tela inicial","Remove home-screen tile":"Remover ícone da tela inicial","Remove the PS5 Suite tile?":"Remover o ícone do PS5 Suite?","The shortcut disappears from the home screen. You can add it again from this page.":"O atalho some da tela inicial. Você pode adicioná-lo de novo por esta página.","Remove":"Remover","Power":"Energia","Reboot":"Reiniciar","Reboot the PS5?":"Reiniciar o PS5?","Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.":"Os jogos são fechados e o progresso não salvo é perdido. Depois será preciso carregar o payload de novo.","Shut down":"Desligar","Shut down the PS5?":"Desligar o PS5?","Running games close and unsaved progress is lost. You will need to turn the console on by hand.":"Os jogos são fechados e o progresso não salvo é perdido. Você terá de ligar o console manualmente.","The console did not report it":"O console não informou","Network info unavailable":"Informações de rede indisponíveis","No controller connected":"Nenhum controle conectado","up {0}":"ativo há {0}","Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.":"Conexão com o payload do PS5 Suite perdida. Verifique se o console está ligado e o payload carregado — a página reconecta sozinha.","connecting…":"conectando…"},"ru":{"No connection to the console":"Нет связи с консолью","Cancel":"Отмена","Close":"Закрыть","OK":"ОК","Continue":"Продолжить","Result":"Результат","Failed":"Ошибка","Done":"Готово","Dashboard":"Обзор","System":"Система","Games":"Игры","Install":"Установить","Trophies":"Трофеи","Saves":"Сохранения","Screenshots":"Скриншоты","Files":"Файлы","Kernel Log":"Журнал ядра","Tools":"Инструменты","mounted":"смонтировано","Launch":"Запустить","Launching {0}…":"Запуск {0}…","Title ID":"ID игры","Region":"Область","Location":"Расположение","Unmount":"Отмонтировать","Unmounting…":"Отмонтирование…","Mount":"Смонтировать","Mounting…":"Монтирование…","Repair registration":"Восстановить регистрацию","Repairing…":"Восстановление…","Browse files":"Обзор файлов","suspended":"приостановлено","Resume":"Продолжить","Suspend":"Приостановить","Suspend a system process?":"Приостановить системный процесс?","{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.":"{0} относится к системному ПО консоли. Приостановка может «повесить» PS5 до перезапуска питания.","Suspend anyway":"Всё равно приостановить","Kill":"Завершить","Kill a system process?":"Завершить системный процесс?","{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.":"{0} относится к системному ПО консоли. Завершение может вызвать сбой или перезагрузку PS5 с потерей несохранённых данных.","Kill anyway":"Всё равно завершить","Close {0}?":"Закрыть {0}?","Unsaved progress in this app will be lost.":"Несохранённый прогресс будет потерян.","Close app":"Закрыть приложение","Loading…":"Загрузка…","Free storage":"Свободное место","CPU temperature":"Температура CPU","SoC temperature":"Температура SoC","Console uptime":"Время работы консоли","Running now":"Сейчас запущено","Refresh":"Обновить","Your games":"Ваши игры","No game or app is running.":"Нет запущенных игр и приложений.","of {0}":"из {0}","{0} mounted titles":"Смонтировано: {0}","No games found.":"Игры не найдены.","SoC power":"Мощность SoC","CPU clock":"Частота CPU","Temperatures":"Температуры","live":"онлайн","Power draw":"Энергопотребление","SoC consumption (W)":"Потребление SoC (Вт)","CPU load":"Загрузка CPU","Memory":"Память","Console":"Консоль","peak {0}":"пик {0}","Core {0}":"Ядро {0}","Not available":"Недоступно","System RAM (CPU pool)":"Системная ОЗУ (CPU)","GPU pool":"Память GPU","Direct memory":"Прямая память","Flexible available: {0} · Free: {1}":"Доступно (flexible): {0} · Свободно: {1}","Model":"Модель","Firmware":"Прошивка","Serial":"Серийный номер","CPU cores":"Ядра CPU","Machine":"Платформа","RAM":"ОЗУ","Console on time":"Общее время работы","Storage used":"Занято места","{0} of {1}":"{0} из {1}","Search games":"Поиск игр","Mount all":"Смонтировать все","Mounting all games…":"Монтирование всех игр…","Unmount all":"Отмонтировать все","Unmount all games?":"Отмонтировать все игры?","Every mounted title will be unmounted. Close running games first.":"Все смонтированные игры будут отмонтированы. Сначала закройте запущенные игры.","Repair all":"Восстановить все","Repairing registrations…":"Восстановление регистраций…","Repair all registrations?":"Восстановить все регистрации?","Re-registers every title mounted by PS5 Suite.":"Повторно регистрирует все игры, смонтированные PS5 Suite.","{0} games · {1} mounted":"Игр: {0} · смонтировано: {1}","Nothing matches your search.":"Ничего не найдено.","Cannot read {0}":"Не удаётся прочитать {0}","Up one folder":"На уровень выше","No folders or PKG files here":"Здесь нет папок и файлов PKG","Install package":"Установить пакет","Starting install…":"Начинается установка…","Install started":"Установка началась","Install failed":"Ошибка установки","Trophy {0}":"Трофей {0}","Could not read trophy data":"Не удалось прочитать данные трофеев","Reading trophy data… this can take a few seconds.":"Чтение трофеев… это может занять несколько секунд.","All":"Все","Unlock by trophy ID":"Разблокировать по ID трофея","Unlocks that ID in whichever game is running right now. This cannot be undone.":"Разблокирует этот ID в запущенной сейчас игре. Отменить нельзя.","Trophy ID (0-1023)":"ID трофея (0-1023)","Unlock":"Открыть","Enter a number from 0 to 1023":"Введите число от 0 до 1023","Unlocking trophy {0}…":"Разблокировка трофея {0}…","Unlock by ID":"Разблокировать по ID","Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.":"Разблокировка идёт через запущенную игру, поэтому сначала запустите её. Разблокированные трофеи нельзя заблокировать снова.","Launch the game first":"Сначала запустите игру","{0} is not running. Trophies can only be unlocked while their own game is running.":"{0} не запущена. Трофеи разблокируются только пока запущена их игра.","Running now: {0}":"Сейчас запущено: {0}","Unlock \"{0}\"?":"Разблокировать «{0}»?","This set has no title ID, so make sure the matching game is the one running.":"У этого набора нет title ID, убедитесь, что запущена нужная игра.","The trophy is added to your profile and cannot be locked again.":"Трофей добавится в профиль, и заблокировать его снова будет нельзя.","Unlocking \"{0}\"…":"Разблокировка «{0}»…","Unlock failed":"Не удалось открыть","No answer from the console":"Консоль не отвечает","Sent — waiting for the console to record it…":"Отправлено — ждём, пока консоль запишет…","Unlocked: {0}":"Разблокирован: {0}","The console has not confirmed \"{0}\" yet. Press Refresh in a moment.":"Консоль ещё не подтвердила «{0}». Нажмите «Обновить» чуть позже.","hidden":"скрытый","Earned {0}":"Получен {0}","No trophies to show in this set":"В этом наборе нечего показать","No trophy sets found.":"Наборы трофеев не найдены.","Scanning saves…":"Поиск сохранений…","Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.":"Монтирование открывает сохранение расшифрованным в /data/save_mnt. Только одно за раз.","Browse":"Обзор","Mount failed":"Ошибка монтирования","Save mounted at /data/save_mnt":"Сохранение смонтировано в /data/save_mnt","Could not scan saves":"Не удалось найти сохранения","No saves found.":"Сохранения не найдены.","Saves: {0}":"Сохранений: {0}","user {0}":"пользователь {0}","Download":"Скачать","Delete this save?":"Удалить это сохранение?","The save is removed from the console. This cannot be undone.":"Сохранение удаляется с консоли. Отменить нельзя.","Delete save":"Удалить сохранение","No screenshots found.":"Снимки экрана не найдены.","thumbnail only":"только миниатюра","Delete this screenshot?":"Удалить этот снимок?","Delete":"Удалить","This folder is empty":"Папка пуста","Rename":"Переименовать","A name cannot contain / or |":"Имя не может содержать / или |","Deleting…":"Удаление…","Delete this folder and everything in it?":"Удалить папку со всем содержимым?","Delete this file?":"Удалить этот файл?","This cannot be undone.":"Отменить это нельзя.","New folder":"Новая папка","Inside {0}":"В папке {0}","Folder name":"Имя папки","Create":"Создать","A name cannot contain /":"Имя не может содержать /","Filter lines":"Фильтр строк","(no matching lines)":"(нет подходящих строк)","(empty)":"(пусто)","auto-refresh":"автообновление","(no output)":"(нет вывода)","Message to show on the TV":"Сообщение на экран телевизора","Notification sent":"Уведомление отправлено","Reading current setting…":"Чтение текущей настройки…","Fan threshold set to {0}":"Порог вентилятора установлен: {0}","Could not set the fan":"Не удалось настроить вентилятор","Current threshold: {0}":"Текущий порог: {0}","Fan is back to factory settings":"Вентилятор вернулся к заводским настройкам","Could not restore the fan":"Не удалось восстановить вентилятор","Factory settings":"Заводские настройки","White":"Белый","Blue":"Синий","Orange":"Оранжевый","Purple":"Фиолетовый","Pink":"Розовый","Sunrise":"Рассвет","Blue breathe":"Синий пульсирующий","White breathe":"Белый пульсирующий","Pink breathe":"Розовый пульсирующий","Off":"Выкл.","Auto":"Авто","Red":"Красный","Green":"Зелёный","Allow this user":"Разрешить этому пользователю","Remote Play service":"Служба Remote Play","enabled":"включена","disabled":"отключена","available":"доступна","missing on this firmware":"нет в этой прошивке","Account":"Учётная запись","no activated PSN account":"нет активированной учётной записи PSN","User allowed":"Пользователь разрешён","yes":"да","no — sessions refused":"нет — сеансы отклоняются","Paired devices":"Сопряжённые устройства","PAIRING PIN — enter it in Chiaki / pxplay on this network":"PIN СОПРЯЖЕНИЯ — введите его в Chiaki / pxplay в этой сети","expires in {0}s":"истекает через {0} с","Device paired — Remote Play ready":"Устройство сопряжено — Remote Play готов","Run":"Выполнить","Notification":"Уведомление","Send":"Отправить","Fan control":"Управление вентилятором","Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.":"Температура, при которой вентилятор ускоряется. Чем ниже значение, тем холоднее, но шумнее консоль.","Cool (50°C)":"Прохладно (50°C)","Balanced (factory)":"Баланс (заводской)","Quiet (70°C)":"Тихо (70°C)","Apply":"Применить","Lights":"Подсветка","Console LED":"Индикатор консоли","Controller light bar":"Световая панель контроллера","Pair new device":"Сопрячь новое устройство","Enable service":"Включить службу","Network":"Сеть","Controller":"Контроллер","Interface":"Интерфейс","Restart UI":"Перезапустить интерфейс","Restart the PS5 interface?":"Перезапустить интерфейс PS5?","ShellUI restarts and the screen goes blank for a moment.":"ShellUI перезапустится, экран на мгновение погаснет.","Add home-screen tile":"Добавить плитку на главный экран","Remove home-screen tile":"Убрать плитку с главного экрана","Remove the PS5 Suite tile?":"Убрать плитку PS5 Suite?","The shortcut disappears from the home screen. You can add it again from this page.":"Ярлык исчезнет с главного экрана. Его можно добавить снова на этой странице.","Remove":"Убрать","Power":"Питание","Reboot":"Перезагрузить","Reboot the PS5?":"Перезагрузить PS5?","Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.":"Игры закроются, несохранённый прогресс пропадёт. После этого payload нужно загрузить заново.","Shut down":"Выключить","Shut down the PS5?":"Выключить PS5?","Running games close and unsaved progress is lost. You will need to turn the console on by hand.":"Игры закроются, несохранённый прогресс пропадёт. Включать консоль придётся вручную.","The console did not report it":"Консоль не сообщила","Network info unavailable":"Сведения о сети недоступны","No controller connected":"Контроллер не подключён","online":"в сети","offline":"не в сети","up {0}":"работает {0}","Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.":"Связь с payload PS5 Suite потеряна. Проверьте, что консоль включена и payload загружен — страница подключится сама.","connecting…":"подключение…"},"zh-Hans":{"No connection to the console":"无法连接主机","Cancel":"取消","Close":"关闭","OK":"确定","Continue":"继续","Result":"结果","Failed":"失败","Done":"完成","Dashboard":"概览","System":"系统","Games":"游戏","Install":"安装","Trophies":"奖杯","Saves":"存档","Screenshots":"截图","Files":"文件","Kernel Log":"内核日志","Tools":"工具","mounted":"已挂载","Launch":"启动","Launching {0}…":"正在启动 {0}…","Title ID":"标题 ID","Region":"区域","Location":"位置","Unmount":"卸载","Unmounting…":"正在卸载…","Mount":"挂载","Mounting…":"正在挂载…","Repair registration":"修复注册","Repairing…":"正在修复…","Browse files":"浏览文件","suspended":"已挂起","Resume":"继续","Suspend":"挂起","Suspend a system process?":"要挂起系统进程吗?","{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.":"{0} 属于主机系统软件。挂起它可能导致 PS5 卡死,直到重新开机。","Suspend anyway":"仍要挂起","Kill":"结束","Kill a system process?":"要结束系统进程吗?","{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.":"{0} 属于主机系统软件。结束它可能导致 PS5 崩溃或重启,并丢失未保存的数据。","Kill anyway":"仍要结束","Close {0}?":"要关闭 {0} 吗?","Unsaved progress in this app will be lost.":"未保存的进度将丢失。","Close app":"关闭应用","Loading…":"加载中…","Free storage":"可用空间","CPU temperature":"CPU 温度","SoC temperature":"SoC 温度","Console uptime":"主机运行时间","Running now":"正在运行","Refresh":"刷新","Your games":"你的游戏","No game or app is running.":"没有正在运行的游戏或应用。","of {0}":"共 {0}","{0} mounted titles":"已挂载 {0} 个","No games found.":"未找到游戏。","SoC power":"SoC 功耗","CPU clock":"CPU 频率","Temperatures":"温度","live":"实时","Power draw":"功耗","SoC consumption (W)":"SoC 功耗 (W)","CPU load":"CPU 负载","Memory":"内存","Console":"主机","peak {0}":"峰值 {0}","Core {0}":"核心 {0}","Not available":"不可用","System RAM (CPU pool)":"系统内存(CPU)","GPU pool":"GPU 内存","Direct memory":"直接内存","Flexible available: {0} · Free: {1}":"弹性内存可用:{0} · 空闲:{1}","Model":"型号","Firmware":"固件","Serial":"序列号","CPU cores":"CPU 核心数","Machine":"机器类型","RAM":"内存","Console on time":"主机累计开机时间","Storage used":"已用空间","{0} of {1}":"{0} / {1}","Search games":"搜索游戏","Mount all":"全部挂载","Mounting all games…":"正在挂载所有游戏…","Unmount all":"全部卸载","Unmount all games?":"要卸载所有游戏吗?","Every mounted title will be unmounted. Close running games first.":"所有已挂载的游戏都将卸载。请先关闭正在运行的游戏。","Repair all":"全部修复","Repairing registrations…":"正在修复注册…","Repair all registrations?":"要修复所有注册吗?","Re-registers every title mounted by PS5 Suite.":"重新注册由 PS5 Suite 挂载的所有游戏。","{0} games · {1} mounted":"{0} 个游戏 · 已挂载 {1}","Nothing matches your search.":"没有匹配的结果。","Cannot read {0}":"无法读取 {0}","Up one folder":"返回上一级","No folders or PKG files here":"这里没有文件夹或 PKG 文件","Install package":"安装软件包","Starting install…":"正在开始安装…","Install started":"安装已开始","Install failed":"安装失败","Trophy {0}":"奖杯 {0}","Could not read trophy data":"无法读取奖杯数据","Reading trophy data… this can take a few seconds.":"正在读取奖杯数据…可能需要几秒钟。","All":"全部","Unlock by trophy ID":"按奖杯 ID 解锁","Unlocks that ID in whichever game is running right now. This cannot be undone.":"在当前运行的游戏中解锁该 ID。此操作无法撤销。","Trophy ID (0-1023)":"奖杯 ID (0-1023)","Unlock":"解锁","Enter a number from 0 to 1023":"请输入 0 到 1023 之间的数字","Unlocking trophy {0}…":"正在解锁奖杯 {0}…","Unlock by ID":"按 ID 解锁","Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.":"解锁通过正在运行的游戏进行,请先启动游戏。已解锁的奖杯无法重新锁定。","Launch the game first":"请先启动游戏","{0} is not running. Trophies can only be unlocked while their own game is running.":"{0} 未在运行。只有在对应游戏运行时才能解锁奖杯。","Running now: {0}":"正在运行:{0}","Unlock \"{0}\"?":"要解锁“{0}”吗?","This set has no title ID, so make sure the matching game is the one running.":"此奖杯组没有 title ID,请确认运行的是对应的游戏。","The trophy is added to your profile and cannot be locked again.":"奖杯会添加到你的账户,且无法重新锁定。","Unlocking \"{0}\"…":"正在解锁“{0}”…","Unlock failed":"解锁失败","No answer from the console":"主机没有响应","Sent — waiting for the console to record it…":"已发送——等待主机记录…","Unlocked: {0}":"已解锁:{0}","The console has not confirmed \"{0}\" yet. Press Refresh in a moment.":"主机尚未确认“{0}”。请稍后点击刷新。","hidden":"隐藏","Earned {0}":"获得于 {0}","No trophies to show in this set":"此奖杯组没有可显示的奖杯","No trophy sets found.":"未找到奖杯组。","Scanning saves…":"正在扫描存档…","Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.":"挂载后,存档会解密打开到 /data/save_mnt。一次只能挂载一个。","Browse":"浏览","Mount failed":"挂载失败","Save mounted at /data/save_mnt":"存档已挂载到 /data/save_mnt","Could not scan saves":"无法扫描存档","No saves found.":"未找到存档。","Saves: {0}":"存档:{0}","user {0}":"用户 {0}","Download":"下载","Delete this save?":"要删除此存档吗?","The save is removed from the console. This cannot be undone.":"存档将从主机中删除。此操作无法撤销。","Delete save":"删除存档","No screenshots found.":"未找到截图。","thumbnail only":"仅缩略图","Delete this screenshot?":"要删除此截图吗?","Delete":"删除","This folder is empty":"此文件夹为空","Rename":"重命名","A name cannot contain / or |":"名称不能包含 / 或 |","Deleting…":"正在删除…","Delete this folder and everything in it?":"要删除此文件夹及其中所有内容吗?","Delete this file?":"要删除此文件吗?","This cannot be undone.":"此操作无法撤销。","New folder":"新建文件夹","Inside {0}":"位置:{0}","Folder name":"文件夹名称","Create":"创建","A name cannot contain /":"名称不能包含 /","Filter lines":"筛选行","(no matching lines)":"(没有匹配的行)","(empty)":"(空)","auto-refresh":"自动刷新","(no output)":"(无输出)","Message to show on the TV":"在电视上显示的消息","Notification sent":"通知已发送","Reading current setting…":"正在读取当前设置…","Fan threshold set to {0}":"风扇阈值已设为 {0}","Could not set the fan":"无法设置风扇","Current threshold: {0}":"当前阈值:{0}","Fan is back to factory settings":"风扇已恢复出厂设置","Could not restore the fan":"无法恢复风扇","Factory settings":"出厂设置","White":"白色","Blue":"蓝色","Orange":"橙色","Purple":"紫色","Pink":"粉色","Sunrise":"日出","Blue breathe":"蓝色呼吸","White breathe":"白色呼吸","Pink breathe":"粉色呼吸","Off":"关","Auto":"自动","Red":"红色","Green":"绿色","Allow this user":"允许此用户","Remote Play service":"Remote Play 服务","enabled":"已启用","disabled":"已停用","available":"可用","missing on this firmware":"此固件中缺失","Account":"账户","no activated PSN account":"没有已激活的 PSN 账户","User allowed":"用户已允许","yes":"是","no — sessions refused":"否——会话会被拒绝","Paired devices":"已配对设备","PAIRING PIN — enter it in Chiaki / pxplay on this network":"配对 PIN——请在同一网络的 Chiaki / pxplay 中输入","expires in {0}s":"{0} 秒后过期","Device paired — Remote Play ready":"设备已配对——Remote Play 已就绪","Run":"运行","Notification":"通知","Send":"发送","Fan control":"风扇控制","Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.":"风扇开始加速的温度。数值越低,主机越凉,但噪音越大。","Cool (50°C)":"低温（50°C）","Balanced (factory)":"均衡（出厂）","Quiet (70°C)":"安静（70°C）","Apply":"应用","Lights":"灯光","Console LED":"主机指示灯","Controller light bar":"手柄灯条","Pair new device":"配对新设备","Enable service":"启用服务","Network":"网络","Controller":"手柄","Interface":"界面","Restart UI":"重启界面","Restart the PS5 interface?":"要重启 PS5 界面吗?","ShellUI restarts and the screen goes blank for a moment.":"ShellUI 会重启,屏幕会暂时黑屏。","Add home-screen tile":"添加主屏幕图标","Remove home-screen tile":"移除主屏幕图标","Remove the PS5 Suite tile?":"要移除 PS5 Suite 图标吗?","The shortcut disappears from the home screen. You can add it again from this page.":"快捷方式将从主屏幕消失。可在本页面重新添加。","Remove":"移除","Power":"电源","Reboot":"重启","Reboot the PS5?":"要重启 PS5 吗?","Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.":"正在运行的游戏会关闭,未保存的进度将丢失。之后需要重新加载 payload。","Shut down":"关机","Shut down the PS5?":"要关闭 PS5 吗?","Running games close and unsaved progress is lost. You will need to turn the console on by hand.":"正在运行的游戏会关闭,未保存的进度将丢失。之后需要手动开机。","The console did not report it":"主机未提供","Network info unavailable":"无法获取网络信息","No controller connected":"未连接手柄","online":"在线","offline":"离线","up {0}":"已运行 {0}","Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.":"与 PS5 Suite payload 的连接已断开。请确认主机已开机且 payload 仍已加载——本页面会自动重新连接。","connecting…":"连接中…"}};
+const NAMES = { en: 'English', el: 'Ελληνικά', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano', ja: '日本語', 'pt-BR': 'Português (Brasil)', ru: 'Русский', 'zh-Hans': '简体中文' };
+const LANG = (() => {
+  let saved = '';
+  try { saved = localStorage.getItem('lang') || ''; } catch (e) { /* private mode */ }
+  if (NAMES[saved]) return saved;
+  for (const l of navigator.languages || [navigator.language || 'en']) {
+    const two = l.slice(0, 2).toLowerCase();
+    if (two === 'pt') return 'pt-BR';
+    if (two === 'zh') return 'zh-Hans';
+    if (NAMES[two]) return two;
+  }
+  return 'en';
+})();
+function tr(text, ...parts) {
+  const out = (I18N[LANG] || {})[text] || text;
+  return parts.length ? out.replace(/\{(\d)\}/g, (m, i) => parts[i]) : out;
+}
+document.documentElement.lang = LANG;
+
+/* ---------- DOM helpers (text is always inserted as text, never as HTML) ---------- */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) {
+    if (c === null || c === undefined || c === false || c === '') continue;
+    e.append(c.nodeType ? c : String(c));
+  }
+  return e;
+}
+function fill(el, ...kids) {
+  if (!el) return;
+  el.textContent = '';
+  for (const c of kids.flat(Infinity)) if (c !== null && c !== undefined && c !== false) el.append(c);
+}
+const ICONS = {
+  dash: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  system: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  games: '<path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7 2.6L14 15h-4l-1 .6A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3M16 11h.01M18 13h.01"/>',
+  install: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+  trophy: '<path d="M8 4h8v6a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 14v3m-4 4h8m-6-4h4l1 4H9l1-4z"/>',
+  saves: '<path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 3v5h8V3M7 21v-7h10v7"/>',
+  screens: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',
+  files: '<path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/>',
+  klog: '<path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v6h6M8 13h8M8 17h6"/>',
+  tools: '<path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5M14.5 6.5A4 4 0 0 1 19 3l-2.5 2.5 2 2L21 5a4 4 0 0 1-1.5 6.5"/>',
+  chev: '<path d="m9 6 6 6-6 6"/>',
+  file: '<path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v6h6"/>',
+  up: '<path d="M12 19V5m0 0-6 6m6-6 6 6"/>',
+  down: '<path d="M12 5v14m0 0 6-6m-6 6-6-6"/>',
+  edit: '<path d="M4 20h4L20 8l-4-4L4 16v4zM14 6l4 4"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14-5L4 8m0-5v5h5M4 13a8 8 0 0 0 14 5l2-2m0 5v-5h-5"/>',
+  play: '<path d="M7 4v16l13-8z"/>',
+  power: '<path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/>',
+  fan: '<circle cx="12" cy="12" r="2"/><path d="M12 10c0-7 7-6 5-1-1 2-3 2-5 1zM14 12c7 0 6 7 1 5-2-1-2-3-1-5zM12 14c0 7-7 6-5 1 1-2 3-2 5-1zM10 12c-7 0-6-7-1-5 2 1 2 3 1 5z"/>',
+  net: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 11c.8.6 1 1.3 1 2h5c0-.7.2-1.4 1-2A6 6 0 0 0 12 3z"/>',
+  remote: '<rect x="2" y="5" width="20" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/>'
+};
+function icon(n) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('class', 'i');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.innerHTML = ICONS[n] || ICONS.file;
+  return s;
+}
+function btn(label, onclick, cls, ic) {
+  return h('button', { type: 'button', class: 'btn' + (cls ? ' ' + cls : ''), onclick }, ic ? icon(ic) : null, label);
+}
+function h2(ic, text, extra) { return h('h2', null, icon(ic), text, extra ? h('span', { class: 'extra' }, extra) : null); }
+function empty(text) { return h('div', { class: 'empty' }, text); }
+function img(src, alt) { const i = h('img', { loading: 'lazy', alt: alt || '', src }); i.onerror = () => i.remove(); return i; }
+
+/* ---------- formatting / parsing ---------- */
+function fmt(b) {
+  b = +b || 0;
+  const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+  let i = 0;
+  while (b >= 1024 && i < 4) { b /= 1024; i++; }
+  return (i ? b.toFixed(1) : b) + ' ' + u[i];
+}
+function lines(t) { return String(t).split(/\r?\n/).filter(l => l.trim()); }
+function kv(t) {
+  const o = {};
+  lines(t).forEach(l => { const i = l.indexOf('='); if (i > 0) o[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+  return o;
+}
+function hm(sec) { sec = +sec || 0; return Math.floor(sec / 3600) + 'h ' + Math.floor(sec % 3600 / 60) + 'm'; }
+function join(dir, name) { return dir + (dir === '/' ? '' : '/') + name; }
+function baseName(p) { return p.slice(p.lastIndexOf('/') + 1); }
+
+/* ---------- API ---------- */
+const HDR = { 'X-PS5Suite': '1' };
+function url(cmd, arg) { return '/api?cmd=' + cmd + (arg ? '&arg=' + encodeURIComponent(arg) : ''); }
+async function api(cmd, arg) {
+  try {
+    const r = await fetch(url(cmd, arg), { headers: HDR, cache: 'no-store' });
+    const text = await r.text();
+    return { ok: r.ok, text };
+  } catch (e) {
+    return { ok: false, text: tr('No connection to the console'), offline: true };
+  }
+}
+const iconUrl = tid => url('icon', tid);
+const dlUrl = path => '/dl?path=' + encodeURIComponent(path);
+
+/* ---------- toasts and dialogs ---------- */
+function toast(msg, kind, ms) {
+  const t = h('div', { class: 'toast ' + (kind || '') }, msg);
+  $('toasts').append(t);
+  setTimeout(() => t.remove(), ms || (kind === 'bad' ? 7000 : 4000));
+  return t;
+}
+let closeModal = null;
+function modal(o) {
+  if (closeModal) closeModal(null);
+  return new Promise(resolve => {
+    const input = o.input !== undefined ? h('input', { type: 'text', value: o.input, placeholder: o.placeholder || '', autocomplete: 'off', spellcheck: 'false' }) : null;
+    const done = v => { document.removeEventListener('keydown', key); scrim.remove(); closeModal = null; resolve(v); };
+    const accept = () => done(input ? input.value : true);
+    const key = e => { if (e.key === 'Escape') done(null); else if (e.key === 'Enter' && input) accept(); };
+    const cancel = o.info ? null : btn(tr('Cancel'), () => done(null));
+    const ok = btn(o.ok || (o.info ? tr('Close') : tr('OK')), accept, o.danger ? 'dgr' : 'pri');
+    const scrim = h('div', { class: 'scrim', onclick: e => { if (e.target === scrim) done(null); } },
+      h('div', { class: 'modal' + (o.wide ? ' wide' : ''), role: 'dialog' },
+        h('h3', null, o.title),
+        o.body ? h('div', { class: 'msg' + (o.mono ? ' term' : '') }, o.body) : null,
+        input,
+        h('div', { class: 'row', style: 'justify-content:flex-end' }, cancel, ok)));
+    document.addEventListener('keydown', key);
+    document.body.append(scrim);
+    closeModal = done;
+    (input || (o.danger && cancel) || ok).focus();
+  });
+}
+const confirmBox = (title, body, okText) => modal({ title, body, ok: okText || tr('Continue'), danger: true });
+
+/* Run a command and report the outcome. Short answers toast, long ones open a dialog. */
+async function act(cmd, arg, o) {
+  o = o || {};
+  if (o.confirm && !(await confirmBox(o.confirm[0], o.confirm[1], o.confirm[2]))) return null;
+  const busy = o.busy ? toast(o.busy, '', 120000) : null;
+  const r = await api(cmd, arg);
+  if (busy) busy.remove();
+  const text = r.text.trim();
+  if (text.length > 160 || text.split('\n').length > 3) modal({ title: o.title || (r.ok ? tr('Result') : tr('Failed')), body: text, mono: true, info: true, wide: true });
+  else toast(text || o.done || (r.ok ? tr('Done') : tr('Failed')), r.ok ? 'ok' : 'bad');
+  return r;
+}
+
+/* ---------- router ---------- */
+const PAGES = [['dash', tr('Dashboard')], ['system', tr('System')], ['games', tr('Games')], ['install', tr('Install')], ['trophy', tr('Trophies')], ['saves', tr('Saves')], ['screens', tr('Screenshots')], ['files', tr('Files')], ['klog', tr('Kernel Log')], ['tools', tr('Tools')]];
+const FN = {};
+let gen = 0, timers = [], current = '';
+const alive = g => g === gen;
+/* Repeats fn while the page it was started on stays open; skips while hidden or still busy. */
+function every(ms, fn) {
+  const g = gen;
+  let busy = false;
+  timers.push(setInterval(async () => {
+    if (!alive(g) || busy || document.hidden) return;
+    busy = true;
+    try { await fn(); } finally { busy = false; }
+  }, ms));
+}
+function show(p, arg) {
+  if (!FN[p]) p = 'dash';
+  gen++;
+  current = p;
+  timers.forEach(clearInterval);
+  timers = [];
+  if (closeModal) closeModal(null);
+  for (const b of $('nav').querySelectorAll('.tab')) {
+    b.classList.toggle('on', b.dataset.p === p);
+    if (b.dataset.p === p && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  const title = PAGES.find(x => x[0] === p)[1];
+  $('title').textContent = title;
+  document.title = title + ' · PS5 Suite';
+  if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p);
+  fill($('view'));
+  $('main').scrollTop = 0;
+  FN[p](gen, arg);
+}
+
+/* ---------- shared: games and processes ---------- */
+async function loadGames() {
+  const r = await api('games');
+  if (!r.ok) return { error: r.text, list: [] };
+  const list = lines(r.text).map(l => l.split('|')).filter(p => p.length >= 6)
+    .map(p => ({ tid: p[0], name: p[1] === 'Unknown' ? p[0] : p[1], path: p[2], region: p[4], mounted: p[5].trim() === '1' }));
+  return { list };
+}
+function gameCard(g, full, reload) {
+  const art = h('div', { class: 'art' }, h('div', { class: 'ph' }, g.tid), img(iconUrl(g.tid), g.name),
+    g.mounted ? h('span', { class: 'badge ok' }, tr('mounted')) : null);
+  const launch = btn(tr('Launch'), () => act('launchgame', g.tid, { busy: tr('Launching {0}…', g.name) }), 'sm pri', 'play');
+  const more = full ? btn('⋯', () => gameMenu(g, reload), 'sm ic') : null;
+  return h('div', { class: 'game' }, art,
+    h('div', { class: 'body' },
+      h('div', null, h('div', { class: 'nm clip', title: g.name }, g.name), h('div', { class: 'dim mono' }, g.tid)),
+      h('div', { class: 'row' }, launch, more)));
+}
+function gameMenu(g, reload) {
+  const run = async (cmd, o) => { if (closeModal) closeModal(null); const r = await act(cmd, g.tid, o); if (r && reload) reload(); };
+  modal({
+    title: g.name, info: true, body: h('div', null,
+      h('div', { class: 'kv', style: 'margin-bottom:14px;border:1px solid var(--bd)' },
+        h('div', null, tr('Title ID')), h('div', { class: 'mono' }, g.tid),
+        h('div', null, tr('Region')), h('div', null, g.region),
+        h('div', null, tr('Location')), h('div', { class: 'mono break' }, g.path)),
+      h('div', { class: 'row' },
+        g.mounted ? btn(tr('Unmount'), () => run('unmountgame', { busy: tr('Unmounting…') })) : btn(tr('Mount'), () => run('mountgame', { busy: tr('Mounting…') }), 'pri'),
+        btn(tr('Repair registration'), () => run('repair', { busy: tr('Repairing…') })),
+        btn(tr('Browse files'), () => { if (closeModal) closeModal(null); show('files', g.path); })))
+  });
+}
+/* "pid|appid|titleid|comm|apptype|cpu_x100|suspended" */
+function parseProcs(text) {
+  return lines(text).map(l => l.split('|')).filter(p => p.length >= 7).map(p => {
+    const x = { pid: p[0], appid: p[1], tid: p[2], comm: p[3], cpu: (+p[5] || 0) / 100, susp: p[6].trim() === '1' };
+    x.user = !/^NPXS/.test(x.tid) && (x.comm === 'eboot.bin' || /^[A-Z]{4}\d{5}$/.test(x.tid));
+    return x;
+  });
+}
+function procRow(x, game, reload) {
+  const name = game ? game.name : (x.comm === 'eboot.bin' && x.tid ? x.tid : x.comm);
+  const arg = x.appid + '|' + x.pid;
+  const run = async (cmd, confirm) => { const r = await act(cmd, arg, confirm ? { confirm } : {}); if (r) setTimeout(reload, 800); };
+  const sys = !x.user;
+  return h('div', { class: 'item' },
+    h('div', { class: 'thumb' }, icon(x.user ? 'games' : 'system'), x.user && x.tid ? img(iconUrl(x.tid)) : null),
+    h('div', { class: 'grow' },
+      h('div', { class: 'clip' }, name, x.susp ? h('span', { class: 'badge', style: 'margin-left:8px' }, tr('suspended')) : null),
+      h('div', { class: 'dim mono clip' }, (x.tid || '—') + ' · pid ' + x.pid + ' · app ' + x.appid + ' · cpu ' + x.cpu.toFixed(1) + '%')),
+    h('div', { class: 'row' },
+      x.susp
+        ? btn(tr('Resume'), () => run('appresume'), 'sm')
+        : btn(tr('Suspend'), () => run('appsuspend', sys ? [tr('Suspend a system process?'), tr('{0} belongs to the console system software. Suspending it can freeze the PS5 until you power-cycle it.', name), tr('Suspend anyway')] : null), 'sm'),
+      btn(sys ? tr('Kill') : tr('Close'), () => run('appkill', sys
+        ? [tr('Kill a system process?'), tr('{0} belongs to the console system software. Killing it can crash or reboot the PS5 and lose unsaved data.', name), tr('Kill anyway')]
+        : [tr('Close {0}?', name), tr('Unsaved progress in this app will be lost.'), tr('Close app')]), 'sm dgr')));
+}
+
+/* ---------- Dashboard ---------- */
+function stat(k, id, sub, bar) {
+  return h('div', { class: 'card stat' }, h('div', { class: 'k' }, k), h('div', { class: 'v', id }, '…'),
+    h('div', { class: 's', id: id + '_s' }, sub || ' '), bar ? h('div', { class: 'bar' }, h('i', { id: id + '_b', style: 'width:0' })) : null);
+}
+const set = (id, v, color) => { const e = $(id); if (e) { e.textContent = v; if (color) e.style.color = color; } };
+const tempColor = t => t >= 75 ? 'var(--bad)' : t >= 60 ? 'var(--warn)' : 'var(--ok)';
+
+FN.dash = function (g) {
+  const running = h('div', null, h('div', { class: 'card dim' }, tr('Loading…')));
+  const games = h('div', null, h('div', { class: 'card dim' }, tr('Loading…')));
+  fill($('view'),
+    h('div', { class: 'stats' },
+      stat(tr('Free storage'), 'd_sto', '', true), stat(tr('CPU temperature'), 'd_cpu'), stat(tr('SoC temperature'), 'd_soc'), stat(tr('Console uptime'), 'd_up')),
+    h('h2', null, icon('play'), tr('Running now'), h('span', { class: 'extra' }, btn(tr('Refresh'), () => loadRunning(), 'sm', 'refresh'))),
+    running,
+    h2('games', tr('Your games')),
+    games);
+  let gameList = [];
+  async function loadRunning() {
+    const r = await api('apps');
+    if (!alive(g)) return;
+    const apps = parseProcs(r.text).filter(x => x.user);
+    fill(running, apps.length
+      ? h('div', { class: 'card flush list' }, apps.map(x => procRow(x, gameList.find(y => y.tid === x.tid), loadRunning)))
+      : h('div', { class: 'card dim' }, tr('No game or app is running.')));
+  }
+  async function temps() {
+    const r = await api('temps');
+    if (!alive(g) || !r.ok) return;
+    const d = kv(r.text);
+    set('d_cpu', (+d.cpu_temp || 0) + '°C', tempColor(+d.cpu_temp));
+    set('d_soc', (+d.soc_temp || 0) + '°C', tempColor(+d.soc_temp));
+    set('d_cpu_s', (+d.cpu_freq_mhz || 0) > 0 ? d.cpu_freq_mhz + ' MHz' : ' ');
+    set('d_soc_s', ((+d.soc_power_mw || 0) / 1000).toFixed(1) + ' W');
+  }
+  async function info() {
+    const r = await api('info');
+    if (!alive(g) || !r.ok) return;
+    const d = kv(r.text), tot = +d.storage_total || 0, free = +d.storage_free || 0;
+    if (tot) {
+      set('d_sto', fmt(free));
+      set('d_sto_s', tr('of {0}', fmt(tot)));
+      const b = $('d_sto_b');
+      if (b) b.style.width = Math.round(100 * (tot - free) / tot) + '%';
+    }
+    set('d_up', hm(d.server_uptime));
+  }
+  info();
+  temps();
+  every(5000, temps);
+  (async () => {
+    const res = await loadGames();
+    if (!alive(g)) return;
+    gameList = res.list;
+    /* the payload's own counter restarts at zero with every load, so count the list */
+    if (!res.error) set('d_up_s', tr('{0} mounted titles', res.list.filter(x => x.mounted).length));
+    fill(games, res.list.length
+      ? h('div', { class: 'games mini' }, res.list.map(x => gameCard(x, false)))
+      : h('div', { class: 'card dim' }, res.error || tr('No games found.')));
+    loadRunning();
+  })();
+};
+
+/* ---------- System ---------- */
+const HIST = {};
+function hPush(k, v) { const a = HIST[k] = HIST[k] || []; a.push(v); if (a.length > 60) a.shift(); }
+function chart(id, series, mn, mx, unit) {
+  const c = $(id);
+  if (!c) return;
+  const ratio = window.devicePixelRatio || 1;
+  const w = c.clientWidth || 600, ht = c.clientHeight || 170;
+  c.width = w * ratio;
+  c.height = ht * ratio;
+  const x = c.getContext('2d');
+  x.scale(ratio, ratio);
+  x.strokeStyle = '#1f2c4d';
+  x.fillStyle = '#6d80ab';
+  x.font = '10px monospace';
+  x.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = 8 + (ht - 20) * i / 4;
+    x.beginPath(); x.moveTo(36, y); x.lineTo(w - 4, y); x.stroke();
+    x.fillText((mx - (mx - mn) * i / 4).toFixed(0) + unit, 2, y + 3);
+  }
+  series.forEach(s => {
+    const d = HIST[s.k] || [];
+    if (d.length < 2) return;
+    let px = 36;
+    x.beginPath();
+    d.forEach((v, i) => {
+      px = 36 + i / 59 * (w - 42);
+      const py = 8 + (ht - 20) * (1 - (Math.min(mx, Math.max(mn, v)) - mn) / (mx - mn));
+      if (i) x.lineTo(px, py); else x.moveTo(px, py);
+    });
+    x.strokeStyle = s.c; x.lineWidth = 1.8; x.stroke();
+    x.lineTo(px, ht - 12); x.lineTo(36, ht - 12); x.closePath();
+    x.fillStyle = s.c + '22'; x.fill();
+  });
+}
+function meter(label, value, pct) {
+  return h('div', { style: 'margin-bottom:10px' },
+    h('div', { class: 'row small' }, h('span', { class: 'grow' }, label), h('span', { class: 'dim mono' }, value)),
+    h('div', { class: 'bar', style: 'margin-top:4px' }, h('i', { style: 'width:' + Math.max(0, Math.min(100, pct || 0)) + '%' })));
+}
+FN.system = function (g) {
+  for (const k in HIST) delete HIST[k];
+  const load = h('div', { class: 'card' }, h('span', { class: 'dim' }, tr('Loading…')));
+  const mem = h('div', { class: 'card' }, h('span', { class: 'dim' }, tr('Loading…')));
+  const hw = h('div', { class: 'card flush' }, empty(tr('Loading…')));
+  const chartCard = (id, legend) => h('div', { class: 'card' }, h('canvas', { id }), h('div', { class: 'small dim', style: 'margin-top:6px' }, legend));
+  fill($('view'),
+    h('div', { class: 'stats' }, stat(tr('CPU temperature'), 's_ct'), stat(tr('SoC temperature'), 's_st'), stat(tr('SoC power'), 's_pw'), stat(tr('CPU clock'), 's_fq')),
+    h('div', { class: 'cols' },
+      h('div', null, h2('system', tr('Temperatures'), tr('live')), chartCard('ch_t', [h('span', { style: 'color:#ff9d9d' }, '● CPU'), '   ', h('span', { style: 'color:#f0c040' }, '● SoC')])),
+      h('div', null, h2('power', tr('Power draw'), tr('live')), chartCard('ch_p', h('span', { style: 'color:#5fd68a' }, '● ' + tr('SoC consumption (W)')))),
+      h('div', null, h2('system', tr('CPU load')), load),
+      h('div', null, h2('dash', tr('Memory')), mem)),
+    h2('tools', tr('Console')), hw);
+  async function tick() {
+    const [t, m] = await Promise.all([api('temps'), api('mem')]);
+    if (!alive(g)) return;
+    if (t.ok) {
+      const d = kv(t.text);
+      const ct = +d.cpu_temp || 0, st = +d.soc_temp || 0, pw = (+d.soc_power_mw || 0) / 1000, fq = +d.cpu_freq_mhz || 0;
+      hPush('ct', ct); hPush('st', st); hPush('pw', pw);
+      set('s_ct', ct + '°C', tempColor(ct)); set('s_ct_s', tr('peak {0}', Math.max(...HIST.ct) + '°C'));
+      set('s_st', st + '°C', tempColor(st)); set('s_st_s', tr('peak {0}', Math.max(...HIST.st) + '°C'));
+      set('s_pw', pw.toFixed(1) + ' W'); set('s_pw_s', tr('peak {0}', Math.max(...HIST.pw).toFixed(1) + ' W'));
+      set('s_fq', fq > 0 ? fq + ' MHz' : '—');
+      chart('ch_t', [{ k: 'ct', c: '#ff9d9d' }, { k: 'st', c: '#f0c040' }], 20, 95, '°');
+      chart('ch_p', [{ k: 'pw', c: '#5fd68a' }], 0, Math.max(50, Math.ceil(Math.max(...HIST.pw) * 1.3 / 50) * 50), 'W');
+      const bars = [];
+      for (let i = 0; i < 16; i++) {
+        if (d['cpu_usage_' + i] === undefined) break;
+        const u = +d['cpu_usage_' + i] || 0;
+        bars.push(meter(tr('Core {0}', i), u + '%', u));
+      }
+      fill(load, bars.length ? bars : h('span', { class: 'dim' }, tr('Not available')));
+    }
+    if (m.ok) {
+      const d = kv(m.text);
+      const pool = (label, total, used) => meter(label, fmt(used) + ' / ' + fmt(total), total ? used * 100 / total : 0);
+      fill(mem,
+        pool(tr('System RAM (CPU pool)'), +d.cpu_pool_total || 0, (+d.cpu_pool_total || 0) - (+d.cpu_pool_free || 0)),
+        pool(tr('GPU pool'), +d.gpu_pool_total || 0, (+d.gpu_pool_total || 0) - (+d.gpu_pool_free || 0)),
+        pool(tr('Direct memory'), +d.direct_total || 0, +d.direct_used || 0),
+        h('div', { class: 'small dim' }, tr('Flexible available: {0} · Free: {1}', fmt(d.flexible_available), fmt(d.free_memory))));
+    }
+  }
+  (async () => {
+    const [r, p, i] = await Promise.all([api('hw'), api('power'), api('info')]);
+    if (!alive(g)) return;
+    const d = kv(r.text), pd = kv(p.text), id = kv(i.text);
+    const rows = [
+      [tr('Model'), d.model || d.hw_model || 'PlayStation 5'], [tr('Firmware'), d.os || '?'], [tr('Serial'), d.serial || '?'],
+      [tr('CPU cores'), d.ncpu || '?'], [tr('Machine'), d.hw_machine || '?'], [tr('RAM'), +d.physmem ? fmt(d.physmem) : '—'],
+      [tr('Console on time'), (+pd.operating_time_hours || 0) + 'h ' + (+pd.operating_time_minutes || 0) + 'm'],
+      [tr('Storage used'), tr('{0} of {1}', fmt((+id.storage_total || 0) - (+id.storage_free || 0)), fmt(id.storage_total))]];
+    fill(hw, h('div', { class: 'kv' }, rows.map(x => [h('div', null, x[0]), h('div', { class: 'mono' }, x[1])])));
+  })();
+  tick();
+  every(2000, tick);
+};
+
+/* ---------- Games ---------- */
+FN.games = function (g) {
+  const grid = h('div', null, h('div', { class: 'card dim' }, tr('Loading…')));
+  const count = h('span', { class: 'dim small' });
+  const search = h('input', { type: 'search', placeholder: tr('Search games'), class: 'grow', oninput: () => draw() });
+  let all = [], error = '';
+  const global = async (cmd, arg, o) => { const r = await act(cmd, arg, o); if (r) load(); };
+  fill($('view'),
+    h('div', { class: 'row', style: 'margin-bottom:16px' }, search, count,
+      btn(tr('Mount all'), () => global('mount', '', { busy: tr('Mounting all games…') }), 'pri'),
+      btn(tr('Unmount all'), () => global('unmount', '', { busy: tr('Unmounting…'), confirm: [tr('Unmount all games?'), tr('Every mounted title will be unmounted. Close running games first.'), tr('Unmount all')] })),
+      btn(tr('Repair all'), () => global('repair', 'all', { busy: tr('Repairing registrations…'), confirm: [tr('Repair all registrations?'), tr('Re-registers every title mounted by PS5 Suite.'), tr('Repair all')] })),
+      btn('', () => load(), 'ic', 'refresh')),
+    grid);
+  function draw() {
+    const q = search.value.trim().toLowerCase();
+    const list = all.filter(x => !q || x.name.toLowerCase().includes(q) || x.tid.toLowerCase().includes(q));
+    count.textContent = tr('{0} games · {1} mounted', all.length, all.filter(x => x.mounted).length);
+    fill(grid, list.length
+      ? h('div', { class: 'games' }, list.map(x => gameCard(x, true, load)))
+      : h('div', { class: 'card dim' }, error || (all.length ? tr('Nothing matches your search.') : tr('No games found.'))));
+  }
+  async function load() {
+    const res = await loadGames();
+    if (!alive(g)) return;
+    all = res.list;
+    error = res.error || '';
+    draw();
+  }
+  load();
+};
+
+/* ---------- shared: directory listing ---------- */
+async function listDir(path) {
+  const r = await api('jls', path);
+  if (!r.ok) return null;
+  try {
+    const o = JSON.parse(r.text);
+    if (o.err) return null;
+    return (o.e || []).sort((a, b) => (b.d - a.d) || a.n.localeCompare(b.n));
+  } catch (e) { return null; }
+}
+function crumbs(path, go) {
+  const parts = path.split('/').filter(Boolean);
+  const out = [btn('/', () => go('/'), 'sm')];
+  let p = '';
+  for (const part of parts) {
+    p += '/' + part;
+    const to = p;
+    out.push(btn(part, () => go(to), 'sm'));
+  }
+  return h('div', { class: 'row', style: 'margin-bottom:12px' }, out);
+}
+function parentDir(p) { const i = p.lastIndexOf('/'); return i <= 0 ? '/' : p.slice(0, i); }
+
+/* ---------- Install ---------- */
+FN.install = function (g) {
+  const nav = h('div'), list = h('div', { class: 'card flush list', style: 'max-height:46vh;overflow-y:auto' });
+  const chosen = h('div'), status = h('div', { class: 'mono dim', style: 'margin-top:12px;white-space:pre-wrap' });
+  let cur = '';
+  async function go(path) {
+    cur = path;
+    fill(chosen);
+    fill(nav, crumbs(path, go));
+    fill(list, empty(tr('Loading…')));
+    const rows = await listDir(path);
+    if (!alive(g) || cur !== path) return;
+    if (!rows) return fill(list, empty(tr('Cannot read {0}', path)));
+    const items = rows.filter(e => e.d || /\.pkg$/i.test(e.n)).map(e => {
+      const fp = join(path, e.n);
+      return h('div', { class: 'item link', tabindex: '0', onclick: () => e.d ? go(fp) : pick(fp, e.s) },
+        h('div', { class: 'thumb' }, icon(e.d ? 'folder' : 'install')),
+        h('div', { class: 'grow break' }, e.n),
+        h('span', { class: 'dim small' }, e.d ? '' : fmt(e.s)));
+    });
+    if (path !== '/') items.unshift(h('div', { class: 'item link', tabindex: '0', onclick: () => go(parentDir(path)) }, h('div', { class: 'thumb' }, icon('up')), h('div', { class: 'grow' }, tr('Up one folder'))));
+    fill(list, items.length ? items : empty(tr('No folders or PKG files here')));
+  }
+  function pick(fp, size) {
+    fill(chosen, h('div', { class: 'card', style: 'margin-top:12px' },
+      h('div', { class: 'mono break' }, fp),
+      h('div', { class: 'row', style: 'margin-top:10px' },
+        btn(tr('Install package'), async () => {
+          status.textContent = tr('Starting install…');
+          const r = await api('install', fp);
+          if (alive(g)) status.textContent = r.text;
+          toast(r.text || (r.ok ? tr('Install started') : tr('Install failed')), r.ok ? 'ok' : 'bad');
+        }, 'pri', 'install'),
+        h('span', { class: 'dim small' }, fmt(size)))));
+    chosen.scrollIntoView({ block: 'nearest' });
+  }
+  fill($('view'),
+    h('div', { class: 'row', style: 'margin-bottom:12px' }, ['/data/pkg', '/data/homebrew', '/mnt/usb0', '/mnt/usb1', '/mnt/ext0', '/data'].map(p => btn(p, () => go(p), 'sm', 'folder'))),
+    nav, list, chosen, status);
+  go('/data/pkg');
+  every(2500, async () => {
+    const r = await api('installstatus');
+    const t = r.text.trim();
+    if (alive(g) && r.ok && t && t !== 'IDLE') status.textContent = t;
+  });
+};
+
+/* ---------- Trophies ---------- */
+function parseTrophyBlob(b) {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), td = new TextDecoder();
+  let o = 0;
+  const n = dv.getUint16(o, true); o += 2;
+  const str = () => { const l = b[o++]; const s = td.decode(b.subarray(o, o + l)); o += l; return s; };
+  const blob = () => { const l = dv.getUint32(o, true); o += 4; const x = b.subarray(o, o + l); o += l; return x; };
+  const sets = [];
+  for (let i = 0; i < n; i++) sets.push({ npwr: str(), tid: str(), uid: str(), uname: str(), conf: blob(), meta: blob(), trp: blob() });
+  return sets;
+}
+const numKey = id => /^\d+$/.test(String(id)) ? String(parseInt(id, 10)) : String(id);
+function parseTrophySet(s) {
+  const td = new TextDecoder();
+  const conf = new Map(), names = new Map(), groups = new Map();
+  s.title = '';
+  try {
+    for (const t of JSON.parse(td.decode(s.conf)).trophies || [])
+      if (t && t.id !== undefined && t.id !== '') conf.set(numKey(t.id), { grade: String(t.grade || ''), hidden: !!t.hidden, group: t.groupId || '' });
+  } catch (e) { s.broken = true; }
+  try {
+    const md = JSON.parse(td.decode(s.meta)).metadata || {};
+    if (md.titleMetadata) s.title = md.titleMetadata.name || '';
+    for (const x of md.groupMetadata || []) if (x && x.id !== undefined) groups.set(numKey(x.id), x.name || '');
+    for (const t of md.trophyMetadata || []) if (t && t.id !== undefined) names.set(numKey(t.id), { n: t.name || '', d: t.detail || '' });
+  } catch (e) { /* names fall back to ids */ }
+  s.list = Array.from(conf.keys()).map(k => {
+    const c = conf.get(k), nm = names.get(k) || {};
+    return { id: parseInt(k, 10) || 0, grade: c.grade.charAt(0).toUpperCase(), hidden: c.hidden, group: groups.get(numKey(c.group)) || c.group, name: nm.n || tr('Trophy {0}', k), detail: nm.d || '', unlocked: false, known: false, when: null };
+  }).sort((a, b) => a.id - b.id);
+  applyTrpTitle(s);
+}
+/* TRPTITLE.DAT unlock state — same rules as the desktop app (MainWindow.Trophies.cs). */
+function applyTrpTitle(s) {
+  const d = s.trp;
+  if (!d || d.length < 0x200 || d[0] !== 84 || d[1] !== 50 || d[2] !== 80 || d[3] !== 68) return;
+  const isRec = (o, type, size) => o + 8 <= d.length && !d[o] && !d[o + 1] && d[o + 2] === type && !d[o + 3] && !d[o + 4] && !d[o + 5] && !d[o + 6] && d[o + 7] === size;
+  const u32 = o => ((d[o] << 24) | (d[o + 1] << 16) | (d[o + 2] << 8) | d[o + 3]) >>> 0;
+  /* microseconds since year 1; only values that land in 2001..2100 count as a time */
+  const when = o => {
+    if (o + 8 > d.length) return null;
+    const us = u32(o) * 4294967296 + u32(o + 4);
+    return us >= 6.3113904e16 && us < 6.62695776e16 ? new Date((us / 1e6 - 62135596800) * 1000) : null;
+  };
+  let maxId = -1;
+  for (let o = 0x200; o + 0x14 <= d.length; o += 4) {
+    if (!isRec(o, 5, 0xC0)) continue;
+    const id = u32(o + 0x10);
+    if (id < 512 && id > maxId) maxId = id;
+  }
+  const rows = new Map();
+  for (let o = 0x800; o + 0x28 <= d.length; o += 4) {
+    if (!isRec(o, 8, 0x50)) continue;
+    const id = u32(o + 0x10);
+    if (id >= 512) continue;
+    if (id > maxId) maxId = id;
+    const unlocked = (u32(o + 0x14) & 1) !== 0;
+    rows.set(id, { unlocked, when: unlocked ? (when(o + 0x20) || when(o + 0x40) || when(o + 0x50)) : null });
+  }
+  const nbits = maxId + 1, nb = (nbits + 7) >> 3;
+  const union = new Uint8Array(nb);
+  let groupRecs = 0;
+  for (let o = 0x800; o + 0x40 + nb <= d.length; o += 4) {
+    if (!isRec(o, 7, 0xB0)) continue;
+    groupRecs++;
+    for (let j = 0; j < nb; j++) union[j] |= d[o + 0x40 + j];
+  }
+  if (!groupRecs) return;
+  let pop = 0, stray = false;
+  for (let i = 0; i < nb * 8; i++) {
+    if (!((union[i >> 3] >> (i & 7)) & 1)) continue;
+    if (i >= nbits) { stray = true; break; }
+    pop++;
+  }
+  let mask;
+  if (stray) {
+    if (!rows.size) return;
+    mask = new Uint8Array(nb);
+    rows.forEach((r, id) => { if (r.unlocked) mask[id >> 3] |= 1 << (id & 7); });
+  } else if (!pop) {
+    mask = new Uint8Array(nb);
+  } else {
+    let found = null;
+    for (let o = 0x200; o + nb + 4 <= d.length && !found; o += 8) {
+      let p = 0, ok = true;
+      for (let j = 0; j < nb && ok; j++)
+        for (let bit = 0; bit < 8; bit++)
+          if ((d[o + j] >> bit) & 1) { if (j * 8 + bit >= nbits) { ok = false; break; } p++; }
+      if (!ok || p !== pop) continue;
+      if (d[o + nb] || d[o + nb + 1] || d[o + nb + 2] || d[o + nb + 3]) continue;
+      found = d.subarray(o, o + nb);
+    }
+    mask = found || union;
+  }
+  for (const t of s.list) {
+    if (t.id < 0 || t.id >= nbits) continue;
+    const bit = ((mask[t.id >> 3] >> (t.id & 7)) & 1) !== 0;
+    const r = rows.get(t.id);
+    t.unlocked = r ? r.unlocked && (!!r.when || bit) : bit;
+    t.when = r ? r.when : null;
+    t.known = true;
+  }
+}
+async function loadTrophies() {
+  try {
+    const r = await fetch(url('trophy'), { headers: HDR, cache: 'no-store' });
+    const b = new Uint8Array(await r.arrayBuffer());
+    if (!r.ok) return { error: new TextDecoder().decode(b) || tr('Could not read trophy data'), sets: [] };
+    const sets = parseTrophyBlob(b);
+    sets.forEach(parseTrophySet);
+    return { sets };
+  } catch (e) { return { error: tr('Could not read trophy data'), sets: [] }; }
+}
+async function runningTitles() {
+  const r = await api('running');
+  return lines(r.text).map(l => (l.match(/title_id=([A-Z]{4}\d{5})/) || [])[1]).filter(Boolean);
+}
+const GRADES = { P: 'Platinum', G: 'Gold', S: 'Silver', B: 'Bronze' };
+const openSets = new Set();
+let trophyFilter = 'all';
+
+FN.trophy = function (g) {
+  const list = h('div', null, h('div', { class: 'card dim' }, tr('Reading trophy data… this can take a few seconds.')));
+  let sets = [];
+  const key = s => s.npwr + '/' + s.uid;
+  const filters = h('div', { class: 'row' }, [['all', tr('All')], ['locked', 'Locked'], ['unlocked', 'Unlocked']].map(f =>
+    h('button', { type: 'button', class: 'btn sm' + (trophyFilter === f[0] ? ' on' : ''), onclick: e => {
+      trophyFilter = f[0];
+      for (const b of filters.children) b.classList.toggle('on', b === e.currentTarget);
+      draw();
+    } }, f[1])));
+  async function byId() {
+    const v = await modal({ title: tr('Unlock by trophy ID'), body: tr('Unlocks that ID in whichever game is running right now. This cannot be undone.'), input: '', placeholder: tr('Trophy ID (0-1023)'), ok: tr('Unlock'), danger: true });
+    if (v === null || !/^\d{1,4}$/.test(v.trim())) { if (v !== null) toast(tr('Enter a number from 0 to 1023'), 'bad'); return; }
+    await act('unlock', v.trim(), { busy: tr('Unlocking trophy {0}…', v.trim()) });
+    load();
+  }
+  fill($('view'),
+    h('div', { class: 'row', style: 'margin-bottom:6px' }, filters, h('span', { class: 'grow' }), btn(tr('Unlock by ID'), byId, 'sm'), btn(tr('Refresh'), () => load(), 'sm', 'refresh')),
+    h('div', { class: 'dim small', style: 'margin-bottom:14px' }, tr('Unlocking goes through the running game, so launch the title first. Unlocked trophies cannot be locked again.')),
+    list);
+
+  async function unlock(s, t) {
+    const titles = await runningTitles();
+    if (!titles.length || (s.tid && !titles.includes(s.tid))) {
+      modal({ title: tr('Launch the game first'), body: tr('{0} is not running. Trophies can only be unlocked while their own game is running.', '"' + (s.title || s.npwr) + '"' + (s.tid ? ' (' + s.tid + ')' : '')) + (titles.length ? '\n\n' + tr('Running now: {0}', titles.join(', ')) : ''), info: true });
+      return;
+    }
+    if (!(await confirmBox(tr('Unlock "{0}"?', t.name), (s.tid ? '' : tr('This set has no title ID, so make sure the matching game is the one running.') + '\n\n') + tr('The trophy is added to your profile and cannot be locked again.'), tr('Unlock')))) return;
+    const busy = toast(tr('Unlocking "{0}"…', t.name), '', 120000);
+    const r = await api('unlock', String(t.id));
+    busy.remove();
+    if (!r.ok || /\bok=0 fail=[1-9]/.test(r.text)) {
+      modal({ title: tr('Unlock failed'), body: r.text || tr('No answer from the console'), mono: true, info: true, wide: true });
+      return;
+    }
+    const check = toast(tr('Sent — waiting for the console to record it…'), '', 60000);
+    for (const wait of [1500, 4500, 9000, 15000]) {
+      await new Promise(done => setTimeout(done, wait));
+      if (!alive(g)) break;
+      const fresh = await loadTrophies();
+      if (!alive(g)) break;
+      if (!fresh.sets.length) continue;
+      sets = fresh.sets;
+      draw();
+      const now = sets.find(x => key(x) === key(s));
+      if (now && now.list.some(x => x.id === t.id && x.unlocked)) {
+        check.remove();
+        toast(tr('Unlocked: {0}', t.name), 'ok', 6000);
+        return;
+      }
+    }
+    check.remove();
+    if (alive(g)) toast(tr('The console has not confirmed "{0}" yet. Press Refresh in a moment.', t.name), 'bad');
+  }
+
+  function row(s, t) {
+    const file = s.npwr + '|trop' + String(t.id).padStart(4, '0') + '.png';
+    return h('div', { class: 'item trophy' + (t.unlocked ? '' : ' locked') },
+      h('div', { class: 'thumb' }, icon('trophy'), img(url('ticon', file))),
+      h('div', { class: 'grow' },
+        h('div', null, h('b', null, t.name), ' ', t.hidden ? h('span', { class: 'badge' }, tr('hidden')) : null),
+        t.detail ? h('div', { class: 'dim small' }, t.detail) : null,
+        t.unlocked && t.when ? h('div', { class: 'dim small' }, tr('Earned {0}', t.when.toLocaleString(LANG))) : null),
+      h('span', { class: 'small g-' + t.grade }, GRADES[t.grade] || t.grade || '?'),
+      t.unlocked ? h('span', { class: 'badge ok' }, '✓ unlocked')
+        : btn(tr('Unlock'), () => unlock(s, t), 'sm'));   /* also when the game has no progress file yet */
+  }
+  function setRows(box, s) {
+    const items = s.list.filter(t => trophyFilter === 'all' || (trophyFilter === 'unlocked') === t.unlocked);
+    fill(box,
+      h('div', { class: 'row', style: 'padding:10px 16px;border-bottom:1px solid var(--bd)' },
+        h('span', { class: 'dim mono grow' }, [s.npwr, s.tid, s.uname].filter(Boolean).join(' · ')),
+        s.tid ? btn(tr('Repair registration'), () => act('repair', s.tid, { busy: tr('Repairing…') }), 'sm') : null),
+      items.length ? h('div', { class: 'list' }, items.map(t => row(s, t))) : empty(tr('No trophies to show in this set')));
+  }
+  function card(s) {
+    const total = s.list.length, got = s.list.filter(t => t.unlocked).length;
+    const pct = total ? Math.round(got * 100 / total) : 0;
+    const box = h('div', { class: 'in' });
+    const counts = ['P', 'G', 'S', 'B'].map(k => {
+      const n = s.list.filter(t => t.grade === k).length;
+      return n ? h('span', { class: 'g-' + k, title: GRADES[k] }, '● ' + s.list.filter(t => t.grade === k && t.unlocked).length + '/' + n + '  ') : null;
+    });
+    const d = h('details', { open: openSets.has(key(s)) },
+      h('summary', null, h('span', { class: 'chev' }, icon('chev')),
+        h('div', { class: 'thumb' }, icon('trophy'), img(url('ticon', s.npwr + '|icon0.png'))),
+        h('div', { class: 'grow' },
+          h('div', { class: 'clip' }, h('b', null, s.title || s.npwr), s.uname ? h('span', { class: 'dim small' }, '  ' + s.uname) : null),
+          h('div', { class: 'small' }, counts),
+          h('div', { class: 'bar', style: 'margin-top:4px' }, h('i', { style: 'width:' + pct + '%' }))),
+        h('div', { class: 'small', style: 'text-align:right' }, h('b', null, got + '/' + total), h('div', { class: 'dim' }, pct + '%'))),
+      box);
+    /* rows (and their icons) are only built when a set is opened */
+    d.addEventListener('toggle', () => {
+      if (d.open) { openSets.add(key(s)); if (!box.firstChild) setRows(box, s); }
+      else openSets.delete(key(s));
+    });
+    if (d.open) setRows(box, s);
+    return d;
+  }
+  function draw() {
+    const top = $('main').scrollTop;
+    fill(list, sets.length ? sets.map(card) : h('div', { class: 'card dim' }, tr('No trophy sets found.')));
+    $('main').scrollTop = top;
+  }
+  async function load() {
+    const res = await loadTrophies();
+    if (!alive(g)) return;
+    sets = res.sets;
+    if (res.error) fill(list, h('div', { class: 'card dim' }, res.error));
+    else draw();
+  }
+  load();
+};
+
+/* ---------- Saves ---------- */
+FN.saves = function (g) {
+  const mounted = h('div'), list = h('div', null, h('div', { class: 'card dim' }, tr('Scanning saves…')));
+  fill($('view'), h('div', { class: 'row', style: 'margin-bottom:14px' }, h('span', { class: 'grow dim small' }, tr('Mounting opens a save decrypted at /data/save_mnt. One save can be mounted at a time.')), btn(tr('Refresh'), () => load(), 'sm', 'refresh')), mounted, list);
+  async function status() {
+    const r = await api('savemountstatus');
+    if (!alive(g)) return;
+    const p = r.text.trim().split('|');
+    fill(mounted, p[0] === 'MOUNTED' ? h('div', { class: 'card row', style: 'margin-bottom:14px;border-color:var(--ok)' },
+      h('span', { class: 'badge ok' }, tr('mounted')),
+      h('span', { class: 'mono grow break' }, p[1] || ''),
+      btn(tr('Browse'), () => show('files', p[2] || '/data/save_mnt'), 'sm pri', 'folder'),
+      btn(tr('Unmount'), async () => { await act('saveunmount', '', { busy: tr('Unmounting…') }); status(); }, 'sm')) : null);
+  }
+  async function mount(path, browse) {
+    const busy = toast(tr('Mounting…'), '', 120000);
+    const r = await api('savemount', path);
+    busy.remove();
+    const p = r.text.trim().split('|');
+    if (!r.ok || p[0] !== 'MOUNTED') { toast(r.text || tr('Mount failed'), 'bad'); return status(); }
+    toast(tr('Save mounted at /data/save_mnt'), 'ok');
+    if (!alive(g)) return;
+    if (browse) show('files', p[2] || '/data/save_mnt'); else status();
+  }
+  async function load() {
+    const names = {};
+    (await loadGames()).list.forEach(x => { names[x.tid] = x.name; });
+    const r = await api('savescan');
+    if (!alive(g)) return;
+    if (!r.ok) return fill(list, h('div', { class: 'card dim' }, r.text || tr('Could not scan saves')));
+    const groups = new Map();
+    lines(r.text).map(l => l.split('|')).forEach(p => {
+      if (p.length < 6 || p[2].indexOf('sce_bu_') >= 0) return;
+      const s = { path: p[0], tid: p[1], name: p[2], uid: p[3], size: +p[4], ps4: p[5] === '1' };
+      if (!groups.has(s.tid)) groups.set(s.tid, []);
+      groups.get(s.tid).push(s);
+    });
+    if (!groups.size) return fill(list, h('div', { class: 'card dim' }, tr('No saves found.')));
+    fill(list, Array.from(groups.keys()).map(tid => {
+      const saves = groups.get(tid);
+      return h('details', { open: groups.size === 1 },
+        h('summary', null, h('span', { class: 'chev' }, icon('chev')),
+          h('div', { class: 'thumb' }, icon('saves'), img(iconUrl(tid))),
+          h('div', { class: 'grow clip' }, h('b', null, names[tid] || tid), h('div', { class: 'dim mono' }, tid)),
+          h('span', { class: 'dim small' }, tr('Saves: {0}', saves.length))),
+        h('div', { class: 'in list' }, saves.map(s => h('div', { class: 'item' },
+          h('div', { class: 'thumb' }, icon('saves'), img(url('saveicon', s.path))),
+          h('div', { class: 'grow' }, h('div', { class: 'break' }, s.name.replace(/^sdimg_/, ''), ' ', h('span', { class: 'badge' }, s.ps4 ? 'PS4' : 'PS5')), h('div', { class: 'dim mono' }, fmt(s.size) + ' · ' + tr('user {0}', s.uid))),
+          h('div', { class: 'row' },
+            btn(tr('Mount'), () => mount(s.path, false), 'sm'),
+            btn(tr('Browse'), () => mount(s.path, true), 'sm'),
+            h('a', { class: 'btn sm', href: dlUrl(s.path), download: s.name }, icon('down'), tr('Download')),
+            btn('', async () => {
+              const x = await act('savedelete', s.path, { confirm: [tr('Delete this save?'), (names[tid] || tid) + '\n' + s.name + '\n\n' + tr('The save is removed from the console. This cannot be undone.'), tr('Delete save')] });
+              if (x) load();
+            }, 'sm ic dgr', 'trash'))))));
+    }));
+  }
+  status();
+  load();
+};
+
+/* ---------- Screenshots ---------- */
+FN.screens = function (g) {
+  const grid = h('div', null, h('div', { class: 'card dim' }, tr('Loading…')));
+  fill($('view'), h('div', { class: 'row', style: 'margin-bottom:14px' }, h('span', { class: 'grow' }), btn(tr('Refresh'), () => load(), 'sm', 'refresh')), grid);
+  function zoom(src) {
+    const s = h('div', { class: 'scrim lightbox', onclick: () => closeModal && closeModal() }, h('img', { src, alt: '' }));
+    const key = e => { if (e.key === 'Escape') closeModal(); };
+    closeModal = () => { document.removeEventListener('keydown', key); s.remove(); closeModal = null; };
+    document.addEventListener('keydown', key);
+    document.body.append(s);
+  }
+  async function load() {
+    const r = await api('screenshots');
+    if (!alive(g)) return;
+    /* the list holds both the picture and its thumbnail: show each shot once */
+    const shots = new Map();
+    lines(r.text).filter(l => l.indexOf('|') > 0).forEach(l => {
+      const p = l.split('|'), path = p[0];
+      const isThumb = path.indexOf('/thumbnails/') >= 0;
+      const id = path.replace('/thumbnails/', '/').replace(/(\.jpg)?\.jpe?g$|\.(png|jpg|jpeg)$/i, '');
+      const s = shots.get(id) || { time: 0 };
+      if (isThumb) s.thumb = path;
+      else { s.full = path; s.size = +p[2]; }
+      s.time = Math.max(s.time, +p[3] || 0);
+      shots.set(id, s);
+    });
+    const list = Array.from(shots.values()).sort((a, b) => b.time - a.time);
+    if (!list.length) return fill(grid, h('div', { class: 'card dim' }, tr('No screenshots found.')));
+    fill(grid, h('div', { class: 'shots' }, list.map(s => {
+      const main = s.full || s.thumb;
+      return h('div', { class: 'card flush shot' },
+        h('div', { class: 'pic', onclick: () => zoom(dlUrl(main)) }, img(dlUrl(s.thumb || main))),
+        h('div', { style: 'padding:10px 12px' },
+          h('div', { class: 'mono clip', title: baseName(main) }, baseName(main)),
+          h('div', { class: 'row', style: 'margin-top:8px' },
+            h('span', { class: 'grow dim small' }, s.size ? fmt(s.size) : tr('thumbnail only')),
+            h('a', { class: 'btn sm ic', href: dlUrl(main), download: baseName(main), title: tr('Download') }, icon('down')),
+            btn('', async () => {
+              const x = await act('delscreenshot', main, { confirm: [tr('Delete this screenshot?'), baseName(main), tr('Delete')] });
+              if (x) load();
+            }, 'sm ic dgr', 'trash'))));
+    })));
+  }
+  load();
+};
+
+/* ---------- Files ---------- */
+let lastDir = '/data';
+FN.files = function (g, start) {
+  const nav = h('div'), box = h('div', { class: 'card flush list' });
+  let cur = '';
+  const again = () => go(cur);
+  async function go(path) {
+    cur = lastDir = path;
+    fill(nav, crumbs(path, go));
+    fill(box, empty(tr('Loading…')));
+    const rows = await listDir(path);
+    if (!alive(g) || cur !== path) return;
+    if (!rows) return fill(box, empty(tr('Cannot read {0}', path)));
+    const items = rows.map(e => row(path, e));
+    if (path !== '/') items.unshift(h('div', { class: 'item link', tabindex: '0', onclick: () => go(parentDir(path)) }, h('div', { class: 'thumb' }, icon('up')), h('div', { class: 'grow' }, tr('Up one folder'))));
+    fill(box, items.length ? items : empty(tr('This folder is empty')));
+  }
+  function row(dir, e) {
+    const fp = join(dir, e.n);
+    const picture = !e.d && /\.(png|jpe?g|gif|bmp|webp)$/i.test(e.n);
+    return h('div', { class: 'item' + (e.d ? ' link' : '') },
+      h('div', { class: 'thumb' }, icon(e.d ? 'folder' : 'file'), picture && e.s < 8388608 ? img(dlUrl(fp)) : null),
+      h('div', e.d ? { class: 'grow break', tabindex: '0', onclick: () => go(fp) } : { class: 'grow break' }, e.n, e.d ? null : h('div', { class: 'dim small' }, fmt(e.s))),
+      h('div', { class: 'row' },
+        e.d ? null : h('a', { class: 'btn sm ic', href: dlUrl(fp), download: e.n, title: tr('Download') }, icon('down')),
+        btn('', async () => {
+          const n = await modal({ title: tr('Rename'), body: fp, input: e.n, ok: tr('Rename') });
+          if (n === null || !n || n === e.n) return;
+          if (n.indexOf('/') >= 0 || n.indexOf('|') >= 0) return toast(tr('A name cannot contain / or |'), 'bad');
+          await act('renamefile', fp + '\n' + join(dir, n));
+          again();
+        }, 'sm ic', 'edit'),
+        btn('', async () => {
+          const x = await act(e.d ? 'deletedir' : 'deletefile', fp, { busy: tr('Deleting…'), confirm: [e.d ? tr('Delete this folder and everything in it?') : tr('Delete this file?'), fp + '\n\n' + tr('This cannot be undone.'), tr('Delete')] });
+          if (x) again();
+        }, 'sm ic dgr', 'trash')));
+  }
+  async function mkdir() {
+    const n = await modal({ title: tr('New folder'), body: tr('Inside {0}', cur), input: '', placeholder: tr('Folder name'), ok: tr('Create') });
+    if (!n) return;
+    if (n.indexOf('/') >= 0) return toast(tr('A name cannot contain /'), 'bad');
+    await act('createdir', join(cur, n));
+    again();
+  }
+  fill($('view'),
+    h('div', { class: 'row', style: 'margin-bottom:10px' },
+      ['/data', '/data/homebrew', '/data/pkg', '/data/etaHEN', '/user', '/mnt'].map(p => btn(p, () => go(p), 'sm', 'folder')),
+      h('span', { class: 'grow' }), btn(tr('New folder'), mkdir, 'sm pri'), btn('', again, 'sm ic', 'refresh')),
+    nav, box);
+  go(start || lastDir);
+};
+
+/* ---------- Kernel log ---------- */
+FN.klog = function (g) {
+  const out = h('div', { class: 'term', style: 'height:calc(100vh - 230px);min-height:260px' }, tr('Loading…'));
+  const filter = h('input', { type: 'search', placeholder: tr('Filter lines'), class: 'grow', oninput: () => draw(false) });
+  const auto = h('input', { type: 'checkbox' });
+  let text = '';
+  function draw(stick) {
+    const q = filter.value.trim().toLowerCase();
+    const atEnd = stick || out.scrollHeight - out.scrollTop - out.clientHeight < 40;
+    const shown = q ? text.split('\n').filter(l => l.toLowerCase().includes(q)).join('\n') : text;
+    out.textContent = shown || (q ? tr('(no matching lines)') : tr('(empty)'));
+    if (atEnd) out.scrollTop = out.scrollHeight;
+  }
+  async function load(stick) {
+    const r = await api('klog');
+    if (!alive(g) || (!r.ok && text)) return;
+    text = r.text;
+    draw(stick);
+  }
+  fill($('view'),
+    h('div', { class: 'row', style: 'margin-bottom:12px' }, filter,
+      h('label', { class: 'row small dim', style: 'gap:6px' }, auto, tr('auto-refresh')),
+      btn(tr('Refresh'), () => load(true), 'sm', 'refresh')),
+    out);
+  load(true);
+  every(3000, async () => { if (auto.checked) await load(false); });
+};
+
+/* ---------- Tools ---------- */
+FN.tools = function (g) {
+  const cmdIn = h('input', { type: 'text', class: 'grow mono', placeholder: 'ls /data', autocomplete: 'off', spellcheck: 'false' });
+  const term = h('div', { class: 'term', style: 'max-height:280px;margin-top:10px', hidden: true });
+  async function shell() {
+    const c = cmdIn.value.trim();
+    if (!c) return;
+    term.hidden = false;
+    term.textContent = '$ ' + c + '\n…';
+    const r = await api('shell', c);
+    term.textContent = '$ ' + c + '\n' + (r.text || tr('(no output)'));
+  }
+  cmdIn.addEventListener('keydown', e => { if (e.key === 'Enter') shell(); });
+  const note = h('input', { type: 'text', class: 'grow', placeholder: tr('Message to show on the TV'), maxlength: '200' });
+  const send = () => { if (note.value.trim()) act('notify', note.value.trim(), { done: tr('Notification sent') }); };
+  note.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+
+  /* The value is the temperature at which the fan ramps up, so LOWER means a cooler and louder console. */
+  const fanVal = h('b', { class: 'mono' }, '60°C');
+  const fanNow = h('span', null, tr('Reading current setting…'));
+  const fan = h('input', { type: 'range', min: '30', max: '90', value: '60', class: 'grow', oninput: () => { fanVal.textContent = fan.value + '°C'; } });
+  async function fanApply(v) {
+    fan.value = v;
+    fanVal.textContent = v + '°C';
+    const r = await api('fanset', String(v));
+    const ok = r.ok && /^OK:/.test(r.text);
+    toast(ok ? tr('Fan threshold set to {0}', v + '°C') : (r.text || tr('Could not set the fan')), ok ? 'ok' : 'bad');
+    if (ok && alive(g)) fanNow.textContent = tr('Current threshold: {0}', v + '°C');
+  }
+  async function fanDefault() {
+    const r = await api('fandefault');
+    const m = r.text.match(/^OK:(-?\d+)/), v = m ? +m[1] : 0;
+    toast(r.ok && m ? tr('Fan is back to factory settings') : (r.text || tr('Could not restore the fan')), r.ok && m ? 'ok' : 'bad');
+    if (!(r.ok && m) || !alive(g)) return;
+    if (v >= 30 && v <= 90) { fan.value = v; fanVal.textContent = v + '°C'; }
+    fanNow.textContent = v > 0 ? tr('Current threshold: {0}', v + '°C') : tr('Factory settings');
+  }
+  const net = h('div', { class: 'card flush' }, empty(tr('Loading…'))), pad = h('div', { class: 'card flush' }, empty(tr('Loading…')));
+  const kvCard = async (cmd, box, none) => {
+    const r = await api(cmd);
+    if (!alive(g)) return;
+    const d = r.ok ? kv(r.text) : {};
+    const keys = Object.keys(d);
+    fill(box, keys.length ? h('div', { class: 'kv' }, keys.map(k => [h('div', null, k.replace(/_/g, ' ')), h('div', { class: 'mono' }, d[k])])) : empty(none));
+  };
+
+  const led = [[tr('White'), 'white'], [tr('Blue'), 'blue'], [tr('Orange'), 'orange'], [tr('Purple'), 'purple'], [tr('Pink'), 'pink'], [tr('Sunrise'), 'sunrise'], [tr('Blue breathe'), 'blue-breathe'], [tr('White breathe'), 'white-breathe'], [tr('Pink breathe'), 'pink-breathe'], [tr('Off'), 'off'], [tr('Auto'), 'auto']];
+  const bar = [[tr('Blue'), '0,0,255'], [tr('Red'), '255,0,0'], [tr('Green'), '0,255,0'], [tr('Purple'), '160,32,240'], [tr('White'), '255,255,255'], [tr('Off'), '0,0,0']];
+
+  const rpState = h('span', { class: 'extra' });
+  const rpInfo = h('div', null, h('span', { class: 'dim' }, tr('Loading…')));
+  const rpPin = h('div', { style: 'text-align:center' });
+  const rpAllow = btn(tr('Allow this user'), () => rpCmd('enableuser'));
+  rpAllow.hidden = true;
+  let rpWaiting = false;
+  function rpRender(text) {
+    let j;
+    try { j = JSON.parse(text); } catch (e) { fill(rpInfo, h('span', { class: 'dim' }, text)); return; }
+    const flag = (ok, yes, no) => h('span', { class: 'badge ' + (ok ? 'ok' : 'bad') }, ok ? yes : no);
+    const rows = [[tr('Remote Play service'), flag(j.service_enabled, tr('enabled'), tr('disabled'))], ['libSceRemoteplay', flag(j.symbols_ok, tr('available'), tr('missing on this firmware'))],
+      [tr('Account'), j.account_id ? h('span', { class: 'mono' }, j.account_id + '  (uid ' + j.account_uid + ' · ' + j.account_via + ')') : flag(false, '', tr('no activated PSN account'))]];
+    if (j.has_per_user) rows.push([tr('User allowed'), flag(j.user_enabled, tr('yes'), tr('no — sessions refused'))]);
+    if (j.devices && j.devices.length) rows.push([tr('Paired devices'), j.devices.map(d => h('span', { class: 'badge', style: 'margin-right:6px' }, 'slot ' + d.slot + ' · uid ' + d.user_id + (d.client_type ? ' · type ' + d.client_type : '')))]);
+    fill(rpInfo, h('div', { class: 'kv', style: 'border:1px solid var(--bd)' }, rows.map(x => [h('div', null, x[0]), h('div', null, x[1])])));
+    rpAllow.hidden = !(j.has_per_user && !j.user_enabled);
+    rpState.textContent = j.state || '';
+    rpWaiting = j.state === 'waiting';
+    if (j.state === 'waiting') fill(rpPin, h('div', { class: 'dim small', style: 'margin-top:14px' }, tr('PAIRING PIN — enter it in Chiaki / pxplay on this network')), h('div', { style: 'font-size:44px;font-weight:700;letter-spacing:8px;color:var(--ok)' }, j.pin), h('div', { class: 'dim small' }, tr('expires in {0}s', j.seconds_left)));
+    else if (j.state === 'paired') fill(rpPin, h('div', { style: 'margin-top:14px;font-size:22px;color:var(--ok)' }, tr('Device paired — Remote Play ready')));
+    else fill(rpPin, j.err && j.state !== 'idle' ? h('div', { class: 'banner', style: 'margin-top:12px' }, 'Remote Play: ' + j.err) : null);
+  }
+  async function rpCmd(c) {
+    const r = await api('rp', c);
+    if (!alive(g)) return;
+    if (c === 'status' || c === 'pin' || c === 'poll') rpRender(r.text);
+    else { if (!r.ok) toast(r.text, 'bad'); rpCmd('status'); }
+  }
+
+  const power = (label, cmd, title, body) => btn(label, () => act(cmd, '', { confirm: [title, body, label] }), 'dgr', 'power');
+  fill($('view'),
+    h('div', { class: 'cols' },
+      h('div', null,
+        h2('klog', tr('Shell')), h('div', { class: 'card' }, h('div', { class: 'row' }, cmdIn, btn(tr('Run'), shell, 'pri')), term),
+        h2('tools', tr('Notification')), h('div', { class: 'card row' }, note, btn(tr('Send'), send, 'pri')),
+        h2('fan', tr('Fan control'), null),
+        h('div', { class: 'card' },
+          h('div', { class: 'dim small', style: 'margin-bottom:10px' }, tr('Temperature at which the fan speeds up. A lower value keeps the console cooler but louder.')),
+          h('div', { class: 'row', style: 'gap:14px' }, fan, fanVal),
+          h('div', { class: 'row', style: 'margin-top:12px' }, btn(tr('Cool (50°C)'), () => fanApply(50), 'sm'), btn(tr('Balanced (factory)'), fanDefault, 'sm'), btn(tr('Quiet (70°C)'), () => fanApply(70), 'sm'), h('span', { class: 'grow' }), btn(tr('Apply'), () => fanApply(+fan.value), 'sm pri')),
+          h('div', { class: 'small dim', style: 'margin-top:8px' }, fanNow)),
+        h2('bulb', tr('Lights')),
+        h('div', { class: 'card' },
+          h('div', { class: 'dim small', style: 'margin-bottom:8px' }, tr('Console LED')),
+          h('div', { class: 'row' }, led.map(x => btn(x[0], () => act('icc', 'ledeffect|' + x[1]), 'sm'))),
+          h('div', { class: 'dim small', style: 'margin:14px 0 8px' }, tr('Controller light bar')),
+          h('div', { class: 'row' }, bar.map(x => { const b = btn(x[0], () => act('pad', 'lightbar|' + x[1]), 'sm'); b.style.borderBottom = '3px solid rgb(' + x[1] + ')'; return b; })))),
+      h('div', null,
+        h('h2', null, icon('remote'), 'Remote Play', rpState),
+        h('div', { class: 'card' }, rpInfo, rpPin,
+          h('div', { class: 'row', style: 'margin-top:12px' }, btn(tr('Pair new device'), () => rpCmd('pin'), 'pri'), btn(tr('Enable service'), () => rpCmd('enable')), rpAllow, btn(tr('Cancel'), () => rpCmd('cancel')), btn('', () => rpCmd('status'), 'ic', 'refresh'))),
+        h2('net', tr('Network')), net,
+        h2('games', tr('Controller')), pad)),
+    h2('tools', tr('Interface')),
+    h('div', { class: 'card row' },
+      btn(tr('Restart UI'), () => act('restartui', '', { confirm: [tr('Restart the PS5 interface?'), tr('ShellUI restarts and the screen goes blank for a moment.'), tr('Restart UI')] })),
+      btn(tr('Add home-screen tile'), () => act('addtile', '')),
+      btn(tr('Remove home-screen tile'), () => act('rmtile', '', { confirm: [tr('Remove the PS5 Suite tile?'), tr('The shortcut disappears from the home screen. You can add it again from this page.'), tr('Remove')] }))),
+    h2('power', tr('Power')),
+    h('div', { class: 'card row' },
+      power(tr('Reboot'), 'reboot', tr('Reboot the PS5?'), tr('Running games close and unsaved progress is lost. The payload has to be loaded again afterwards.')),
+      power(tr('Shut down'), 'shutdown', tr('Shut down the PS5?'), tr('Running games close and unsaved progress is lost. You will need to turn the console on by hand.'))));
+  api('fanget').then(r => {
+    if (!alive(g)) return;
+    const m = r.text.match(/^OK:(-?\d+)/);   /* "OK:<threshold|-1>:..." */
+    const v = r.ok && m ? +m[1] : 0;
+    if (v >= 30 && v <= 90) { fan.value = v; fanVal.textContent = v + '°C'; }
+    fanNow.textContent = v > 0 ? tr('Current threshold: {0}', v + '°C') : tr('The console did not report it');
+  });
+  kvCard('netinfo', net, tr('Network info unavailable'));
+  kvCard('padinfo', pad, tr('No controller connected'));
+  rpCmd('status');
+  every(2000, async () => { if (rpWaiting) await rpCmd('poll'); });
+};
+
+/* ---------- start ---------- */
+async function health() {
+  const r = await api('info');
+  const up = !r.offline && r.ok;
+  $('status').classList.toggle('off', !up);
+  $('status-t').textContent = up ? tr('online') : tr('offline');
+  $('offline').hidden = up;
+  if (up) {
+    const d = kv(r.text);
+    set('ver', 'v' + (d.server_version || ''));
+    set('foot', (d.hostname || 'PS5') + ' · ' + tr('up {0}', hm(d.server_uptime)));
+  }
+}
+fill($('nav'),
+  h('div', { class: 'logo' }, h('span', { class: 'mark' }, 'S'), 'PS5 Suite', h('small', { id: 'ver' })),
+  PAGES.map(p => h('button', { type: 'button', class: 'tab', 'data-p': p[0], onclick: () => show(p[0]) }, icon(p[0]), p[1])),
+  h('div', { class: 'navfoot', id: 'foot' }));
+$('host').textContent = location.host;
+$('offline').textContent = tr('Lost connection to the PS5 Suite payload. Check that the console is on and the payload is still loaded — this page reconnects on its own.');
+$('status-t').textContent = tr('connecting…');
+fill($('lang'), Object.keys(NAMES).map(k => h('option', { value: k, selected: k === LANG }, NAMES[k])));
+$('lang').addEventListener('change', e => {
+  try { localStorage.setItem('lang', e.target.value); } catch (x) { /* private mode */ }
+  location.reload();
+});
+health();
+setInterval(() => { if (!document.hidden) health(); }, 5000);
+window.addEventListener('hashchange', () => { const p = location.hash.slice(1); if (p !== current) show(p); });
+show(location.hash.slice(1) || 'dash');
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c797004..59e732d 100755
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -13,6 +13,11 @@ option(CHIAKI_ENABLE_TESTS "Enable tests for Chiaki" ON)
+ option(CHIAKI_ENABLE_CLI "Enable CLI for Chiaki" ON)
+ option(CHIAKI_ENABLE_GUI "Enable Qt GUI" ON)
+ option(CHIAKI_ENABLE_ANDROID "Enable Android (Use only as part of the Gradle Project)" OFF)
++option(CHIAKI_ANDROID_LIB_ONLY "Android: build only the lib, as one shared object, without the Gradle app" OFF)
++if(CHIAKI_ANDROID_LIB_ONLY)
++	# the static dependencies all end up inside that shared object
++	set(CMAKE_POSITION_INDEPENDENT_CODE ON)
++endif()
+ option(CHIAKI_ENABLE_BOREALIS "Enable Borealis GUI (For Nintendo Switch or PC)" OFF)
+ tri_option(CHIAKI_ENABLE_SETSU "Enable libsetsu for touchpad input from controller" AUTO)
+ tri_option(CHIAKI_ENABLE_STEAMDECK_NATIVE "Enable sdeck for native gyro and haptic feedback from Steam Deck" ON)
+@@ -283,7 +288,7 @@ if(CHIAKI_ENABLE_TESTS)
+ 	add_subdirectory(test)
+ endif()
+ 
+-if(CHIAKI_ENABLE_ANDROID)
++if(CHIAKI_ENABLE_ANDROID AND NOT CHIAKI_ANDROID_LIB_ONLY)
+ 	add_subdirectory(android/app)
+ endif()
+ 
+diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
+index d5ab96b..fb7ee87 100644
+--- a/lib/CMakeLists.txt
++++ b/lib/CMakeLists.txt
+@@ -121,7 +121,15 @@ if(CHIAKI_LIB_ENABLE_OPUS)
+ 	include_directories(${Opus_INCLUDE_DIRS})
+ endif()
+ 
+-add_library(chiaki-lib ${HEADER_FILES} ${SOURCE_FILES} ${CHIAKI_LIB_PROTO_SOURCE_FILES} ${CHIAKI_LIB_PROTO_HEADER_FILES})
++if(CHIAKI_ANDROID_LIB_ONLY)
++	add_library(chiaki-lib SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CHIAKI_LIB_PROTO_SOURCE_FILES} ${CHIAKI_LIB_PROTO_HEADER_FILES})
++	if(CHIAKI_PS5SUITE_SHIM)
++		# the app decodes with Android's own decoders
++		target_compile_definitions(chiaki-lib PRIVATE PC_NO_DECODE=1)
++	endif()
++else()
++	add_library(chiaki-lib ${HEADER_FILES} ${SOURCE_FILES} ${CHIAKI_LIB_PROTO_SOURCE_FILES} ${CHIAKI_LIB_PROTO_HEADER_FILES})
++endif()
+ if(WIN32 AND BUILD_SHARED_LIBS)
+ 	set_target_properties(chiaki-lib PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
+ endif()
+@@ -140,6 +148,10 @@ endif()
+ 
+ add_dependencies(chiaki-lib chiaki-pb)
+ set_target_properties(chiaki-lib PROPERTIES OUTPUT_NAME chiaki)
++if(CHIAKI_ANDROID_LIB_ONLY AND CHIAKI_PS5SUITE_SHIM)
++	# the name the app loads, also recorded inside the library
++	set_target_properties(chiaki-lib PROPERTIES OUTPUT_NAME ps5chiaki)
++endif()
+ 
+ if(WIN32)
+ 	target_link_libraries(chiaki-lib wsock32 ws2_32 bcrypt iphlpapi)
+diff --git a/lib/protobuf/CMakeLists.txt b/lib/protobuf/CMakeLists.txt
+index 43fde68..a22713a 100644
+--- a/lib/protobuf/CMakeLists.txt
++++ b/lib/protobuf/CMakeLists.txt
+@@ -11,7 +11,8 @@ add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/takion.pb"
+ set(SOURCE_FILES "${CMAKE_CURRENT_BINARY_DIR}/takion.pb.c")
+ set(HEADER_FILES "${CMAKE_CURRENT_BINARY_DIR}/takion.pb.h")
+ 
+-if(UNIX AND IS_ABSOLUTE "${PROTOC}")
++# not on a Windows host: its PATH is separated by ';', which this would split apart
++if(UNIX AND NOT CMAKE_HOST_WIN32 AND IS_ABSOLUTE "${PROTOC}")
+ 	# make sure protoc is in PATH when invoking the generator below, which needs it.
+ 	get_filename_component(PROTOC_PATH "${PROTOC}" DIRECTORY)
+ 	set(GEN_PREFIX "${CMAKE_COMMAND}" -E env "PATH=${PROTOC_PATH}:$ENV{PATH}")

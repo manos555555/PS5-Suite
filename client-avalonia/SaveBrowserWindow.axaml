@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:local="using:PS5Suite"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PS5Suite.SaveBrowserWindow"
+             Background="{DynamicResource Bg1E1E1E}">
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="{local:T '🔓 Mounted Save (decrypted)'}" FontSize="15" FontWeight="Bold" Foreground="#4EC9B0"/>
+            <TextBlock x:Name="PathText" Text="/data/save_mnt" FontSize="11" Foreground="#9CDCFE" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <!-- Toolbar -->
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+            <Button x:Name="UpButton" Content="{local:T '⬅ Up'}" Padding="10,5" Margin="0,0,6,0" Click="UpButton_Click"/>
+            <Button x:Name="RefreshButton" Content="{local:T '🔄 Refresh'}" Padding="10,5" Margin="0,0,6,0" Click="RefreshButton_Click"/>
+            <Button x:Name="DownloadFileButton" Content="{local:T '⬇ Download'}" Padding="10,5" Margin="0,0,6,0" Background="#28A745" Click="DownloadFileButton_Click"/>
+            <Button x:Name="UploadFileButton" Content="{local:T '⬆ Upload'}" Padding="10,5" Margin="0,0,6,0" Background="{DynamicResource Bg0E639C}" Click="UploadFileButton_Click"/>
+            <Button x:Name="NewFolderButton" Content="{local:T '📁 New Folder'}" Padding="10,5" Margin="0,0,6,0" Click="NewFolderButton_Click"/>
+            <Button x:Name="DeleteEntryButton" Content="{local:T '🗑️ Delete'}" Padding="10,5" Background="#DC3545" Click="DeleteEntryButton_Click"/>
+        </WrapPanel>
+
+        <!-- File list -->
+        <ListBox Grid.Row="2" x:Name="FileListBox" Background="{DynamicResource Bg252526}" BorderThickness="0" DoubleTapped="FileListBox_DoubleTapped">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding IconText}" FontSize="15" Margin="4,4,8,4" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="2" Text="{Binding SizeDisplay}" FontSize="11" Foreground="#9CDCFE" VerticalAlignment="Center" Margin="10,0,4,0"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Status + close -->
+        <Grid Grid.Row="3" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" x:Name="StatusText" Text="" FontSize="11" Foreground="{DynamicResource Fg888888}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="CloseStayMountedButton" Content="{local:T 'Close (stay mounted)'}" Padding="12,5" Margin="0,0,6,0" Click="CloseStayMountedButton_Click"/>
+                <Button x:Name="UnmountCloseButton" Content="{local:T '🔒 Unmount &amp; Close'}" Padding="12,5" Background="{DynamicResource Bg007ACC}" Click="UnmountCloseButton_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

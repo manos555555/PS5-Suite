@@ -1,0 +1,3 @@
+# Scripts run inside WSL/Linux must keep LF line endings.
+*.sh text eol=lf
+Makefile text eol=lf

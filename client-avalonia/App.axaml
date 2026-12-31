@@ -1,0 +1,102 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:PS5Suite"
+             x:Class="PS5Suite.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+    </Application.Styles>
+
+    <!-- The colours of the two looks. "Dark" is the classic one, unchanged. -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="BgRoot">#1E1E1E</SolidColorBrush>
+                    <SolidColorBrush x:Key="BgDrawer">#252526</SolidColorBrush>
+                    <SolidColorBrush x:Key="BgDialog">#1E1E1E</SolidColorBrush>
+                    <SolidColorBrush x:Key="BgCard">#2D2D30</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bd3E3E42">#3E3E42</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg007ACC">#007ACC</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg0D0D0D">#0D0D0D</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg0E639C">#0E639C</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg121212">#121212</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg141414">#141414</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1A1A1B">#1A1A1B</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1A1A1D">#1A1A1D</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1B1B1C">#1B1B1C</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1C97EA">#1C97EA</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1E1E1E">#1E1E1E</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1E3A5F">#1E3A5F</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg252526">#252526</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg2D2D30">#2D2D30</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg3E3E42">#3E3E42</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg4E4E4E">#4E4E4E</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg801A1A1D">#801A1A1D</SolidColorBrush>
+                    <SolidColorBrush x:Key="BgCC2D2D30">#CC2D2D30</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg007ACC">#007ACC</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg0E9CFF">#0E9CFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg606060">#606060</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg666666">#666666</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg707070">#707070</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg808080">#808080</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg888888">#888888</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg999999">#999999</SolidColorBrush>
+                    <SolidColorBrush x:Key="FgA0A0A0">#A0A0A0</SolidColorBrush>
+                    <SolidColorBrush x:Key="FgAAAAAA">#AAAAAA</SolidColorBrush>
+                    <SolidColorBrush x:Key="FgCCCCCC">#CCCCCC</SolidColorBrush>
+                    <SolidColorBrush x:Key="FgDDDDDD">#DDDDDD</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fi4E4E55">#4E4E55</SolidColorBrush>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="{x:Static local:SuiteTheme.Xray}">
+                    <SolidColorBrush x:Key="BgRoot">#04060C</SolidColorBrush>
+                    <SolidColorBrush x:Key="BgDrawer">#F20C152B</SolidColorBrush>
+                    <SolidColorBrush x:Key="BgDialog">#F50A1224</SolidColorBrush>
+                    <SolidColorBrush x:Key="BgCard">#111F3D</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bd3E3E42">#244270</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg007ACC">#2F7EE6</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg0D0D0D">#04070F</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg0E639C">#1F5FB8</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg121212">#A6060A14</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg141414">#A6070C18</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1A1A1B">#A60A1224</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1A1A1D">#A60A1224</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1B1B1C">#A60A1224</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1C97EA">#4A9BF5</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1E1E1E">#55070C18</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg1E3A5F">#17335E</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg252526">#A60E1830</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg2D2D30">#B8111F3D</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg3E3E42">#1B2F57</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg4E4E4E">#2A4272</SolidColorBrush>
+                    <SolidColorBrush x:Key="Bg801A1A1D">#800A1224</SolidColorBrush>
+                    <SolidColorBrush x:Key="BgCC2D2D30">#CC111F3D</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg007ACC">#4DB2FF</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg0E9CFF">#55C2FF</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg606060">#566C93</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg666666">#5F769C</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg707070">#6D84AB</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg808080">#7F97BE</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg888888">#839BC2</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fg999999">#8FA7CC</SolidColorBrush>
+                    <SolidColorBrush x:Key="FgA0A0A0">#96AED6</SolidColorBrush>
+                    <SolidColorBrush x:Key="FgAAAAAA">#9FB6DC</SolidColorBrush>
+                    <SolidColorBrush x:Key="FgCCCCCC">#C3D6F5</SolidColorBrush>
+                    <SolidColorBrush x:Key="FgDDDDDD">#DCE8FF</SolidColorBrush>
+                    <SolidColorBrush x:Key="Fi4E4E55">#33508A</SolidColorBrush>
+                    <Color x:Key="SystemAccentColor">#2F7EE6</Color>
+                    <Color x:Key="SystemAccentColorDark1">#2568C4</Color>
+                    <Color x:Key="SystemAccentColorLight1">#4A9BF5</Color>
+                    <Color x:Key="SystemAccentColorLight2">#7FC4FF</Color>
+                    <CornerRadius x:Key="ControlCornerRadius">9</CornerRadius>
+                    <CornerRadius x:Key="OverlayCornerRadius">14</CornerRadius>
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver">#172A52</SolidColorBrush>
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused">#0B1530</SolidColorBrush>
+                    <SolidColorBrush x:Key="ComboBoxBackground">#111F3D</SolidColorBrush>
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground">#0E1830</SolidColorBrush>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

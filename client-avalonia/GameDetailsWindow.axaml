@@ -1,0 +1,163 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:local="using:PS5Suite"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PS5Suite.GameDetailsWindow"
+             Background="{DynamicResource Bg1E1E1E}">
+    <Grid>
+        <!-- Cover Art Background -->
+        <Image x:Name="BackgroundCoverImage"
+               Stretch="UniformToFill"
+               Opacity="0.25"/>
+
+        <!-- Gradient overlay -->
+        <Border>
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Color="#CC1E1E1E" Offset="0"/>
+                    <GradientStop Color="#E61E1E1E" Offset="0.5"/>
+                    <GradientStop Color="#FF1E1E1E" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header: icon + title -->
+            <Border Grid.Row="0" Background="{DynamicResource BgCC2D2D30}" CornerRadius="6" Padding="15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Width="128" Height="128" CornerRadius="8"
+                            Background="{DynamicResource Bg3E3E42}" ClipToBounds="True" Margin="0,0,20,0">
+                        <Grid>
+                            <TextBlock Text="🎮" FontSize="64"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Image x:Name="GameIconImage" Stretch="UniformToFill"/>
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="GameNameText" Text="{local:T 'Game Name'}"
+                                   FontSize="22" FontWeight="Bold" Foreground="White"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <TextBlock x:Name="TitleIdText" Text="{local:T 'TITLE_ID'}"
+                                       FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Fg007ACC}"/>
+                            <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}" FontSize="14"/>
+                            <TextBlock x:Name="RegionText" Text="{local:T 'Region'}"
+                                       FontSize="14" Foreground="#FFC107"/>
+                            <TextBlock Text=" • " Foreground="{DynamicResource Fg666666}" FontSize="14"/>
+                            <TextBlock x:Name="StatusText" Text="{local:T 'Status'}"
+                                       FontSize="14" Foreground="#28A745"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Details panel -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,15,0,15">
+                <StackPanel>
+                    <Border Background="{DynamicResource BgCC2D2D30}" CornerRadius="6" Padding="15" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="{local:T '📊 Size &amp; Storage'}" FontSize="14" FontWeight="Bold"
+                                       Foreground="#9CDCFE" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{local:T 'Total size:'}" Foreground="{DynamicResource Fg999999}" Margin="0,0,0,4"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="TotalSizeText" Text="-" Foreground="White" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="{local:T 'eboot.bin:'}" Foreground="{DynamicResource Fg999999}" Margin="0,0,0,4"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="EbootSizeText" Text="-" Foreground="White"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{DynamicResource BgCC2D2D30}" CornerRadius="6" Padding="15" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="{local:T '📁 Paths'}" FontSize="14" FontWeight="Bold" Foreground="#9CDCFE" Margin="0,0,0,8"/>
+                            <TextBlock Text="{local:T 'Source path:'}" Foreground="{DynamicResource Fg999999}"/>
+                            <TextBlock x:Name="SourcePathText" Text="-" Foreground="White" TextWrapping="Wrap" Margin="0,2,0,8"/>
+                            <TextBlock Text="{local:T 'Install date:'}" Foreground="{DynamicResource Fg999999}"/>
+                            <TextBlock x:Name="InstallDateText" Text="-" Foreground="White" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{DynamicResource BgCC2D2D30}" CornerRadius="6" Padding="15" Margin="0,0,0,10">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{local:T '🌐 Online Info (PSN Store)'}" FontSize="14" FontWeight="Bold"
+                                           Foreground="#9CDCFE" VerticalAlignment="Center"/>
+                                <Button Grid.Column="1" x:Name="FetchPsnInfoButton"
+                                        Content="{local:T '🔍 Fetch from Internet'}"
+                                        Click="FetchPsnInfoButton_Click"
+                                        Background="{DynamicResource Bg007ACC}" Foreground="White"
+                                        Padding="10,4" BorderThickness="0"/>
+                            </Grid>
+                            <TextBlock x:Name="PsnStatusText" Text="{local:T 'Click the button above to fetch online info'}"
+                                       Foreground="{DynamicResource Fg888888}" FontStyle="Italic" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                            <StackPanel x:Name="PsnInfoPanel" IsVisible="False" Margin="0,8,0,0">
+                                <TextBlock x:Name="PsnTitleText" FontSize="15" FontWeight="Bold"
+                                           Foreground="White" Margin="0,0,0,4" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="PsnPublisherText" Foreground="#9CDCFE" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="PsnReleaseDateText" Foreground="#FFC107" Margin="0,0,0,6"/>
+                                <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <TextBlock x:Name="PsnDescriptionText" Foreground="{DynamicResource FgCCCCCC}" TextWrapping="Wrap"/>
+                                </ScrollViewer>
+                            </StackPanel>
+                            <Button x:Name="OpenInBrowserButton"
+                                    Content="{local:T '🌍 Search on PSN Store (browser)'}"
+                                    Click="OpenInBrowserButton_Click"
+                                    Background="{DynamicResource Bg3E3E42}" Foreground="White"
+                                    Padding="10,4" BorderThickness="0"
+                                    HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{DynamicResource BgCC2D2D30}" CornerRadius="6" Padding="15">
+                        <StackPanel>
+                            <TextBlock Text="{local:T '📜 param.json'}" FontSize="14" FontWeight="Bold"
+                                       Foreground="#9CDCFE" Margin="0,0,0,8"/>
+                            <TextBox x:Name="ParamJsonText"
+                                     IsReadOnly="True"
+                                     TextWrapping="Wrap"
+                                     Background="{DynamicResource Bg1E1E1E}"
+                                     Foreground="{DynamicResource FgCCCCCC}"
+                                     BorderThickness="1"
+                                     BorderBrush="{DynamicResource Bd3E3E42}"
+                                     Padding="8"
+                                     FontFamily="Consolas"
+                                     FontSize="11"
+                                     MinHeight="120"
+                                     MaxHeight="240"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer buttons -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{local:T 'Close'}" Click="CloseButton_Click"
+                        Background="{DynamicResource Bg007ACC}" Foreground="White"
+                        Padding="20,8" BorderThickness="0"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

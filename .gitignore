@@ -1,0 +1,77 @@
+# Build outputs
+bin/
+obj/
+dist/
+publish/
+publish_*/
+publish*/
+out/
+*.user
+*.suo
+msbuild.binlog
+
+# Release binaries (uploaded as GitHub Release assets, not tracked in git)
+release/
+*.apk
+*.aab
+
+# Runtime settings/logs (machine-local)
+ps5suite_settings.json
+*_settings.json
+ps5_favorites.json
+ps5_profiles.json
+ps5suite_*.log
+*.tmp.png
+# pairing keys and saved consoles: never publish
+ps5suite_remoteplay.json
+ps5suite_play.json
+suite_link_consoles.json
+# downloaded store catalog and icons
+prospero_cache.json
+prospero_icons/
+# built from native/ps5chiaki/build-ps5chiaki-android.ps1
+native/ps5chiaki/bin-android/
+# local drafts and build helpers
+design/
+build-all.ps1
+
+# AI/tooling junk
+.aider*
+.freebuff/
+.aider.tags.cache.v4/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# internal test/debug artifacts
+publish-*/
+payload/appdb_*.db
+payload/port9113_killer.*
+lib-prospero-pkg/test-stream/realbuild-out/
+
+# legacy clients (WPF v5/v6, old MAUI app, empty stub template, old Android WIP)
+client/
+mobile/
+client-android/
+
+# dev scratch: homebrew pkg builds, extracted binaries — not for the repo
+homebrew/
+
+# vendored library source — the client uses the compiled dll (client-avalonia/libs/)
+lib-prospero-pkg/
+
+# local dev/debug scripts — not part of the shipped product
+tools/
+
+# vendored Remote Play engine source — fetched per native/ps5chiaki/README.md
+third_party/
+native/ps5chiaki/bin/
+native/ps5chiaki/build/
+native/ps5chiaki/build-*/
+native/ps5chiaki/*.log
+native/ps5chiaki/backup-*/
+binpub/
+backups/
+rphost/build/

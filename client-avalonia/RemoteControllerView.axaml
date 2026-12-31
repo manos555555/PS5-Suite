@@ -1,0 +1,142 @@
+<!-- RemoteControllerView — phone-as-gamepad touch UI.
+     Runs a controller-only Remote Play session (AV disabled); the PS5 treats
+     the connection as a regular controller slot, so multiple phones can be
+     players 1..4 (each needs its own user/pairing on the console). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:local="using:PS5Suite"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PS5Suite.RemoteControllerView"
+             Background="{DynamicResource Bg121212}">
+    <Grid>
+        <!-- video surface (Android video mode) — fills the whole view,
+             controls are overlaid on top of it -->
+        <Image x:Name="VideoImage" Stretch="Uniform" IsVisible="False"/>
+
+        <!-- status/actions — transparent strip floating over the video -->
+        <Grid VerticalAlignment="Top" ColumnDefinitions="*,Auto,Auto,Auto" Margin="10,6">
+            <TextBlock x:Name="StatusText" Text="{local:T 'Connecting…'}" Foreground="{DynamicResource FgDDDDDD}"
+                       FontSize="12" Opacity="0.75" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"/>
+            <Button Grid.Column="1" x:Name="MicBtn" IsVisible="False" Content="{local:T '🎤 Mic off'}"
+                    Click="OnMic" Padding="9,4" FontSize="12" Margin="0,0,8,0"
+                    Background="#3E3E42" Foreground="White" Focusable="False"/>
+            <Button Grid.Column="2" x:Name="AskBtn" IsVisible="False" Content="{local:T '👤 Choose user again'}"
+                    Click="OnAskAgain" Padding="9,4" FontSize="12" Margin="0,0,8,0"
+                    Background="#902D2D30" Foreground="White"/>
+            <Button Grid.Column="3" Content="✕"
+                    Click="OnDisconnect" Padding="9,4" FontSize="13"
+                    Background="#90DC3545" Foreground="White" FontWeight="Bold"/>
+        </Grid>
+
+        <!-- shoulders + system buttons — floating over the video's top edge -->
+        <Grid VerticalAlignment="Top" Margin="6,46" ColumnDefinitions="Auto,*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Border x:Name="BtnL2" Classes="PadBtn" Padding="16,7"><TextBlock Text="L2" Foreground="White"/></Border>
+                <Border x:Name="BtnL1" Classes="PadBtn" Padding="16,7"><TextBlock Text="L1" Foreground="White"/></Border>
+                <Border x:Name="BtnL3" Classes="PadBtn" Padding="16,7"><TextBlock Text="L3" Foreground="White"/></Border>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                <Border x:Name="BtnShare" Classes="PadBtn" Padding="10,7"><TextBlock Text="{local:T 'SHARE'}" Foreground="White" FontSize="11"/></Border>
+                <!-- the two halves of the touchpad -->
+                <Border x:Name="BtnPadLeft" Classes="PadBtn" Padding="12,7"><TextBlock Text="◀ PAD" Foreground="White" FontSize="11"/></Border>
+                <Border x:Name="BtnPadRight" Classes="PadBtn" Padding="12,7" Margin="-6,0,0,0"><TextBlock Text="PAD ▶" Foreground="White" FontSize="11"/></Border>
+                <Border x:Name="BtnPS" Classes="PadBtn" Padding="10,7"><TextBlock Text="{local:T 'PS'}" Foreground="White" FontSize="11"/></Border>
+                <Border x:Name="BtnOptions" Classes="PadBtn" Padding="10,7"><TextBlock Text="{local:T 'OPT'}" Foreground="White" FontSize="11"/></Border>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                <Border x:Name="BtnR3" Classes="PadBtn" Padding="16,7"><TextBlock Text="R3" Foreground="White"/></Border>
+                <Border x:Name="BtnR1" Classes="PadBtn" Padding="16,7"><TextBlock Text="R1" Foreground="White"/></Border>
+                <Border x:Name="BtnR2" Classes="PadBtn" Padding="16,7"><TextBlock Text="R2" Foreground="White"/></Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- pad area — pinned to the bottom; dpad/stick sit side-by-side
+             horizontally so nothing overlaps on landscape phones -->
+        <Grid x:Name="PadArea" VerticalAlignment="Bottom" Margin="10,0,10,8" ColumnDefinitions="*,*">
+            <!-- left: D-pad on the outer edge, left stick toward the middle -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="26"
+                        HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Grid x:Name="DPad" Width="190" Height="170" VerticalAlignment="Center" Background="Transparent">
+                    <Border x:Name="BtnDUp" Classes="PadBtn" Width="56" Height="56"
+                            HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <TextBlock Text="▲" Foreground="White" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border x:Name="BtnDDown" Classes="PadBtn" Width="56" Height="56"
+                            HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                        <TextBlock Text="▼" Foreground="White" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border x:Name="BtnDLeft" Classes="PadBtn" Width="56" Height="56"
+                            HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <TextBlock Text="◀" Foreground="White" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border x:Name="BtnDRight" Classes="PadBtn" Width="56" Height="56"
+                            HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock Text="▶" Foreground="White" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border Width="48" Height="48" Background="{DynamicResource Bg1A1A1D}" CornerRadius="6"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                </Grid>
+                <Border x:Name="StickL" Width="126" Height="126" CornerRadius="63"
+                        Background="{DynamicResource Bg801A1A1D}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="2"
+                        VerticalAlignment="Center">
+                    <Ellipse x:Name="StickLKnob" Width="54" Height="54" Fill="{DynamicResource Fi4E4E55}"/>
+                </Border>
+            </StackPanel>
+
+            <!-- right: right stick toward the middle, face buttons outer edge -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="26"
+                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Border x:Name="StickR" Width="126" Height="126" CornerRadius="63"
+                        Background="{DynamicResource Bg801A1A1D}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="2"
+                        VerticalAlignment="Center">
+                    <Ellipse x:Name="StickRKnob" Width="54" Height="54" Fill="{DynamicResource Fi4E4E55}"/>
+                </Border>
+                <Grid x:Name="FacePad" Width="200" Height="170" VerticalAlignment="Center" Background="Transparent">
+                    <Border x:Name="BtnTriangle" Classes="PadBtn Round" Width="56" Height="56"
+                            HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <TextBlock Text="△" Foreground="#7DD6C2" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border x:Name="BtnCross" Classes="PadBtn Round" Width="56" Height="56"
+                            HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                        <TextBlock Text="X" Foreground="#9AB7E0" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border x:Name="BtnSquare" Classes="PadBtn Round" Width="56" Height="56"
+                            HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <TextBlock Text="▢" Foreground="#E08CBB" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border x:Name="BtnCircle" Classes="PadBtn Round" Width="56" Height="56"
+                            HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock Text="◯" Foreground="#E08C8C" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+        <!-- shown while the PS5 has its on-screen keyboard open; at the top,
+             clear of the phone's own keyboard -->
+        <Border x:Name="KeyboardPanel" IsVisible="False" VerticalAlignment="Top" HorizontalAlignment="Center"
+                Margin="12,8" Padding="10" CornerRadius="8" Background="{DynamicResource Bg1E1E1E}"
+                BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="1">
+            <StackPanel Spacing="6">
+                <TextBlock Text="{local:T '⌨ The PS5 is asking for text'}" Foreground="{DynamicResource FgCCCCCC}" FontSize="12"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBox x:Name="KeyboardBox" Width="300"/>
+                    <Button Content="{local:T 'Send'}" Click="OnKeyboardSend" Background="#28A745" Foreground="White"/>
+                    <Button Content="{local:T 'Cancel'}" Click="OnKeyboardCancel"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+
+    <UserControl.Styles>
+        <Style Selector="Border.PadBtn">
+            <Setter Property="Background" Value="{DynamicResource Bg2D2D30}"/>
+            <Setter Property="BorderBrush" Value="#4E4E55"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+        <Style Selector="Border.PadBtn.Round">
+            <Setter Property="CornerRadius" Value="29"/>
+        </Style>
+    </UserControl.Styles>
+</UserControl>
