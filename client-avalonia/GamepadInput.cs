@@ -34,10 +34,29 @@ namespace PS5Suite
         private int _joystick = -1;
         private long _nextScanMs;
 
-        public string Name => _xinput >= 0 ? "Xbox controller" : _joystick >= 0 ? "PlayStation controller" : "";
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MacPad
+        {
+            public uint Buttons;
+            public short Lx, Ly, Rx, Ry;
+            public byte L2, R2;
+        }
+
+        [DllImport("SuiteMac")] private static extern int sm_read(out MacPad pad);
+        private bool _macConnected;
+        public string Name => _macConnected ? "Game Controller" : _xinput >= 0 ? "Xbox controller" : _joystick >= 0 ? "PlayStation controller" : "";
 
         public PadState Read()
         {
+            if (OperatingSystem.IsMacOS())
+            {
+                _macConnected = sm_read(out var pad) != 0;
+                if (!_macConnected) return PadState.Idle;
+                if (pad.L2 > 30) pad.Buttons |= BTN_L2; else pad.L2 = 0;
+                if (pad.R2 > 30) pad.Buttons |= BTN_R2; else pad.R2 = 0;
+                return new PadState(pad.Buttons, Axis(pad.Lx), Axis(pad.Ly),
+                    Axis(pad.Rx), Axis(pad.Ry), pad.L2, pad.R2);
+            }
             if (!OperatingSystem.IsWindows()) return PadState.Idle;
             try
             {

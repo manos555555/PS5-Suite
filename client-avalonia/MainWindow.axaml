@@ -680,6 +680,8 @@
                                                     <ComboBoxItem Content="{local:T 'H.264 (if H.265 gives trouble)'}"/>
                                                 </ComboBox>
                                                 <CheckBox x:Name="RpVibrationBox" Content="{local:T 'Vibration'}" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                                                <Button x:Name="RpControlsButton" Content="⌨  Controls" Click="RpControls_Click" Margin="16,0,0,6" Padding="12,6" IsVisible="False"
+                                                        ToolTip.Tip="Map keyboard and mouse controls for Remote Play"/>
                                             </WrapPanel>
                                             <ProgressBar x:Name="RpProgress" IsVisible="False" IsIndeterminate="True" Height="3" Margin="0,12,0,0"/>
                                             <TextBlock x:Name="RpPairStatus" Text="" FontSize="12" Foreground="#9CDCFE" TextWrapping="Wrap" Margin="0,8,0,0"/>

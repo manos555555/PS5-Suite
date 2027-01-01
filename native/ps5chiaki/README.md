@@ -8,7 +8,13 @@ no external application, no Qt, no second window.
 
 `ps5chiaki.c` is the shim source; it gets compiled as part of `chiaki-lib`.
 
-## Rebuilding
+## macOS on Apple Silicon
+
+The [Mac build guide](macos/README.md) covers the complete app and the standalone
+engine build. The Mac scripts use this checkout’s `ps5chiaki.c` and apply their
+own patch to a private copy of chiaki-ng. Skip the Windows and Android steps below.
+
+## Rebuilding on Windows
 
 Requirements: VS 2022, vcpkg at `C:\vcpkg`, standalone `protoc`, Python 3 with
 `protobuf` (`pip install protobuf`), LLVM `clang-cl`.

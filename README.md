@@ -166,7 +166,7 @@ That's it. After a console restart you need to send the payload again; **Auto-se
 | Windows 10/11 64-bit | `PS5Suite.exe` | Nothing to install |
 | Windows on ARM | `PS5Suite-Windows-ARM64.zip` | Unzip and run; no Remote Play |
 | Linux | `PS5Suite-Linux-x64.zip` · `-ARM64.zip` · `-ARM32.zip` | Needs a desktop session; no Remote Play |
-| macOS | `PS5Suite-macOS-ARM64.zip` (Apple Silicon) · `-x64.zip` (Intel) | No Remote Play |
+| macOS | `PS5Suite-macOS-ARM64.zip` (Apple Silicon) · `-x64.zip` (Intel) | For Remote Play on Apple Silicon, see the [Mac build notes](#remote-play-on-macos) |
 | Android 6 or newer | `PS5Suite.apk` | The same app as on the desktop; Remote Play needs a 64-bit phone |
 | **PS5** | `ps5_suite_server.elf` | **Required** |
 
@@ -343,7 +343,7 @@ You can also right-click a `.pkg` on the Files page → **📦 Install on PS5 (.
 </details>
 
 <details>
-<summary><b>📺 Remote Play: see and play your PS5 from the app</b> (Windows x64 and 64-bit Android)</summary>
+<summary><b>📺 Remote Play: see and play your PS5 from the app</b> (Windows x64, macOS on Apple Silicon and 64-bit Android)</summary>
 <br>
 
 **What it does:** shows the console's picture and sound in the app, and sends your button presses back.
@@ -354,7 +354,14 @@ You can also right-click a `.pkg` on the Files page → **📦 Install on PS5 (.
 - **At home, the first time:** connect the app to the console, open **Remote Play** and press **📺 Remote Play**. The app turns Remote Play on if it is off and pairs by itself.
 - **After that** the same button opens the picture, at home or away. The picture window has **⛶ Fullscreen** and **⏹ Disconnect**. On a phone the controls are on the screen.
 
-**Keyboard**
+**Playing on a Mac**
+
+- Game audio plays through your Mac. Use a compatible controller or play with the keyboard and mouse.
+- On the PS5 home screen, use the **arrow keys** to move, **Enter** to select and **Backspace** to go back.
+- To aim with a mouse or trackpad, disconnect any controller and click the video. The Mac pointer disappears while your movements control the right stick. Press **Esc** or switch apps to release the pointer.
+- Open **Remote Play → Controls** to remap keys and mouse buttons, adjust sensitivity or invert vertical aim. Choose **Save controls** to keep your changes. To reset them, choose **Restore defaults**, then **Save controls**.
+
+**Default keyboard controls**
 
 | Key | Button | Key | Button |
 |---|---|---|---|
@@ -619,7 +626,7 @@ Ask on [Discord](https://discord.gg/eRXG2Csmpy) or open an [issue](https://githu
 
 - It doesn't jailbreak your console. You need that first.
 - It doesn't include any games or copyrighted content.
-- Remote Play is not available on Linux, macOS or Windows on ARM.
+- Remote Play is unavailable on Linux and Windows on ARM. Intel Mac support is unverified.
 - Remote Play remembers one pairing at a time; to switch to another console, pair again.
 - Some games handle trophies their own way and may not unlock.
 
@@ -662,6 +669,8 @@ C# · .NET 10 · Avalonia        ──TCP──▶   ps5_suite_server.elf (C)
 
 ## Build from source
 
+For Remote Play on Apple Silicon, follow the [Mac build guide](native/ps5chiaki/macos/README.md). The commands below build the upstream project.
+
 ```bash
 git clone https://github.com/manos555555/PS5-Suite
 cd PS5-Suite
@@ -684,9 +693,19 @@ cd payload
 make
 ```
 
-**Remote Play engine** is built separately: see [native/ps5chiaki](native/ps5chiaki/README.md). Without it the app builds and runs, but Remote Play says the engine is missing.
+**Remote Play engine** is built separately. Without it, the app runs but Remote Play reports a missing engine. See [native/ps5chiaki](native/ps5chiaki/README.md) for Windows build instructions.
 
 **Play together on the PS5** (`rphost.elf`, built into the app): see [rphost](rphost/README.md). Without it the app builds and runs, but does not offer **Start on the PS5**.
+
+### Remote Play on macOS
+
+The **Download** button links to upstream releases. To build this branch on Apple Silicon, install the Xcode Command Line Tools, the .NET 10 SDK and the [Mac build prerequisites](native/ps5chiaki/macos/README.md#requirements). From the root of this checkout, run
+
+```bash
+./native/ps5chiaki/macos/build-app.sh
+```
+
+The script builds the streaming engine, Mac controls and audio support, then packages the desktop app in `dist/macos-arm64/PS5 Suite.app`. It also creates a ZIP and a SHA-256 checksum. See the [Mac build guide](native/ps5chiaki/macos/README.md) for setup and tests.
 
 ## Contributing
 
@@ -721,7 +740,7 @@ PS5 Suite stands on other people's work. Thank you all.
 | [SMBLibrary](https://github.com/TalAloni/SMBLibrary) | [@TalAloni](https://github.com/TalAloni) | NAS shares |
 | [Concentus](https://github.com/lostromb/concentus) | Logan Stromberg [@lostromb](https://github.com/lostromb) | Opus audio |
 | [SQLite](https://sqlite.org/) | SQLite authors | reading the console's app database |
-| [FFmpeg](https://ffmpeg.org/), [OpenSSL](https://openssl.org/), [Opus](https://opus-codec.org/), [libevent](https://libevent.org/), [json-c](https://github.com/json-c/json-c), [miniupnpc](https://miniupnp.tuxfamily.org/) | their authors | shipped with Remote Play on Windows |
+| [FFmpeg](https://ffmpeg.org/), [OpenSSL](https://openssl.org/), [Opus](https://opus-codec.org/), [libevent](https://libevent.org/), [json-c](https://github.com/json-c/json-c), [miniupnpc](https://miniupnp.tuxfamily.org/) | their authors | used by Remote Play on Windows and macOS |
 | [curl](https://curl.se/) | Daniel Stenberg and the curl authors | inside the Remote Play engine |
 | [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) | the Mbed TLS authors | encryption in the Android engine and `rphost.elf` |
 | [jerasure and GF-Complete](https://web.eecs.utk.edu/~jplank/plank/www/software.html) | James S. Plank and co-authors | error correction of the Remote Play stream |

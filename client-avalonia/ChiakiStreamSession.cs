@@ -61,9 +61,7 @@ namespace PS5Suite
         private readonly PcFrameCb _frameCb;
         private readonly PcVideoCb _videoCb;
 
-        // waveOut is Windows-only; on other platforms audio frames are still
-        // delivered to Pcm subscribers but not played.
-        private readonly WaveOutPlayer? _audio = OperatingSystem.IsWindows() ? new WaveOutPlayer() : null;
+        private readonly WaveOutPlayer? _audio = WaveOutPlayer.Supported ? new WaveOutPlayer() : null;
 #if ANDROID
         private readonly AndroidOpusPlayer _opus;
 #endif

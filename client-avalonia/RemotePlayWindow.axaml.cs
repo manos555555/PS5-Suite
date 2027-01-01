@@ -16,7 +16,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
-using static PS5Suite.ChiakiNative;
+using System.Diagnostics;
 
 namespace PS5Suite
 {
@@ -53,12 +53,24 @@ namespace PS5Suite
             _earlyQuit = earlyQuit;
             TitleText.Text = Loc.T("📺 Remote Play — {0}", _reg.ServerNickname);
             Title = $"PS5 Suite — Remote Play ({_reg.ServerNickname})";
-            Activated += (_, _) => _active = true;
+            Focusable = true;
+            Activated += (_, _) =>
+            {
+                _active = true;
+                _bindings = RemoteBindings.Load(RemoteBindings.FileName);
+                if (!KeyboardPanel.IsVisible) Focus();
+            };
+            AddHandler(KeyDownEvent, HandleGameKeyDown, RoutingStrategies.Tunnel, true);
+            AddHandler(KeyUpEvent, HandleGameKeyUp, RoutingStrategies.Tunnel, true);
+            HostGrid.PointerReleased += CaptureMouse;
+            UpdateInputHint();
             // the key-up of a held key goes to the other window: let go of all
             Deactivated += (_, _) =>
             {
                 _active = false;
+                ReleaseMouse();
                 _held.Clear();
+                _escapeHeld = false;
                 lock (_inputGate) { _keys = PadState.Idle; _pad = PadState.Idle; Send(); }
             };
         }
@@ -121,7 +133,7 @@ namespace PS5Suite
         {
             var guest = _guest!;
             _decoder = new PlayDecoder();
-            if (OperatingSystem.IsWindows()) _sound = new WaveOutPlayer();
+            if (WaveOutPlayer.Supported) _sound = new WaveOutPlayer();
             _guestFrame = new byte[GuestW * GuestH * 4];
             _guestPin = GCHandle.Alloc(_guestFrame, GCHandleType.Pinned);
             OverlayText.TextWrapping = Avalonia.Media.TextWrapping.Wrap;
@@ -147,6 +159,7 @@ namespace PS5Suite
 
         private void PumpGuest()
         {
+            PollMouse();
             _sound?.Pump();
             var frame = _guestFrame;
             if (_decoder == null || frame == null) return;
@@ -164,6 +177,7 @@ namespace PS5Suite
         public void SwitchHost(string ip)
         {
             if (_closing) return;
+            ResetInput();
             ChiakiStreamSession? s;
             lock (_inputGate) { s = _sess; _sess = null; }
             Task.Run(() => s?.Dispose());
@@ -199,7 +213,7 @@ namespace PS5Suite
 
         private void StartPad()
         {
-            if (!OperatingSystem.IsWindows()) return;
+            if (!OperatingSystem.IsWindows() && !OperatingSystem.IsMacOS()) return;
             _padRun = true;
             _padThread = new System.Threading.Thread(PadLoop) { IsBackground = true, Name = "gamepad" };
             _padThread.Start();
@@ -211,20 +225,28 @@ namespace PS5Suite
             string shown = "";
             int motors = 0;   // what the pad was last told
             // without this Windows stretches a short sleep to about 16 ms
-            bool fine = timeBeginPeriod(1) == 0;
+            bool fine = OperatingSystem.IsWindows() && timeBeginPeriod(1) == 0;
             try
             {
                 while (_padRun)
                 {
                     var now = _active ? pad.Read() : PadState.Idle;
                     lock (_inputGate)
+                    {
+                        if (!_active) now = PadState.Idle;
                         if (now != _pad) { _pad = now; Send(); }
+                    }
                     if (pad.Name != shown)
                     {
                         shown = pad.Name;
                         string text = shown.Length > 0 ? $"🎮 {shown}" : "";
                         App.LogToFile($"[rp] controller: {(shown.Length > 0 ? shown : "none")}");
-                        Ui(() => PadText.Text = text);
+                        Ui(() =>
+                        {
+                            _padName = text;
+                            if (text.Length != 0) ReleaseMouse();
+                            UpdateInputHint();
+                        });
                     }
                     int want = _active ? _motors : 0;
                     if (want != motors) { motors = want; pad.Vibrate((byte)(want >> 8), (byte)want); }
@@ -301,6 +323,7 @@ namespace PS5Suite
         {
             var s = _sess;
             if (s == null) return;
+            PollMouse();
             s.PumpAudio();
             var frame = s.PullFrame(out int w, out int h);
             if (frame == null) return;
@@ -353,6 +376,8 @@ namespace PS5Suite
         private void StreamEnded(string msg)
         {
             _pumpTimer?.Stop();
+            _connected = false;
+            ResetInput();
             _motors = 0;
             if (_closing) return;
             HideKeyboard();
@@ -369,6 +394,7 @@ namespace PS5Suite
         protected override void OnClosing(WindowClosingEventArgs e)
         {
             _closing = true;
+            ResetInput();
             _pumpTimer?.Stop();
             _padRun = false;
             ChiakiStreamSession? s;
@@ -395,8 +421,7 @@ namespace PS5Suite
 
         private void ShowKeyboard(string text)
         {
-            _held.Clear();
-            SendKeys();   // typing must not press buttons
+            ResetInput();   // typing must not press buttons
             KeyboardBox.Text = text;
             KeyboardPanel.IsVisible = true;
             Dispatcher.UIThread.Post(() => { KeyboardBox.Focus(); KeyboardBox.CaretIndex = text.Length; });
@@ -424,71 +449,131 @@ namespace PS5Suite
 
         // ---------------- input ----------------
 
-        // chiaki-style keyboard map
-        private static uint? KeyToButton(Key k) => k switch
-        {
-            Key.Up => BTN_DPAD_UP,
-            Key.Down => BTN_DPAD_DOWN,
-            Key.Left => BTN_DPAD_LEFT,
-            Key.Right => BTN_DPAD_RIGHT,
-            Key.Enter => BTN_CROSS,
-            Key.Escape => BTN_MOON,
-            Key.Back => BTN_MOON,
-            Key.F => BTN_BOX,
-            Key.T => BTN_PYRAMID,
-            Key.PageUp => BTN_L1,
-            Key.PageDown => BTN_R1,
-            Key.Q => BTN_L2,
-            Key.E => BTN_R2,
-            Key.F1 => BTN_L3,
-            Key.F2 => BTN_R3,
-            Key.O => BTN_OPTIONS,
-            Key.N => BTN_SHARE,
-            Key.P => BTN_PS,
-            Key.Tab => BTN_TOUCHPAD,
-            Key.G => BTN_PAD_LEFT,
-            Key.H => BTN_PAD_RIGHT,
-            _ => null
-        };
+        private RemoteBindings _bindings = RemoteBindings.Load(RemoteBindings.FileName);
+        private string _padName = "";
+        private bool _captured, _escapeHeld;
+        private readonly MouseLook _look = new();
+        private long _lastSample;
+        private short _rx, _ry;
+        private uint _mouseButtons;
 
-        // the two sticks: W A S D and I J K L
-        private static bool IsStickKey(Key k) =>
-            k is Key.W or Key.A or Key.S or Key.D or Key.I or Key.J or Key.K or Key.L;
-
-        protected override void OnKeyDown(KeyEventArgs e)
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MouseSample
         {
-            base.OnKeyDown(e);
+            public double Dx, Dy;
+            public uint Held, Pressed;
+        }
+        [DllImport("SuiteMac")] private static extern int sm_mouse_capture();
+        [DllImport("SuiteMac")] private static extern void sm_mouse_release();
+        [DllImport("SuiteMac")] private static extern int sm_mouse_poll(out MouseSample sample);
+
+        private async void OnControls(object? sender, RoutedEventArgs e)
+        {
+            ResetInput();
+            await new RemoteControlsWindow().ShowDialog(this);
+            _bindings = RemoteBindings.Load(RemoteBindings.FileName);
+            if (!_closing && !KeyboardPanel.IsVisible) Focus();
+        }
+
+        private void UpdateInputHint()
+        {
+            PadText.Text = _padName.Length > 0 ? _padName : !OperatingSystem.IsMacOS() ? "" :
+                _captured ? "Mouse active · Esc to release" : "Click video to aim";
+        }
+
+        private void CaptureMouse(object? sender, PointerReleasedEventArgs e)
+        {
+            if (!OperatingSystem.IsMacOS() || !_active || !_connected || _closing ||
+                _padName.Length > 0 || _captured || KeyboardPanel.IsVisible ||
+                e.InitialPressMouseButton != MouseButton.Left) return;
+            Focus();
+            if (sm_mouse_capture() == 0)
+            {
+                PadText.Text = "Click video to retry";
+                return;
+            }
+            _captured = true;
+            _lastSample = Stopwatch.GetTimestamp();
+            UpdateInputHint();
+            e.Handled = true;
+        }
+
+        private void PollMouse()
+        {
+            if (!_captured) return;
+            if (!_active || _closing || sm_mouse_poll(out var sample) == 0)
+            {
+                ReleaseMouse();
+                return;
+            }
+            long now = Stopwatch.GetTimestamp();
+            var ms = Stopwatch.GetElapsedTime(_lastSample, now).TotalMilliseconds;
+            _lastSample = now;
+            var (x, y) = _look.Sample(sample.Dx, sample.Dy, ms, _bindings);
+            var buttons = sample.Held | sample.Pressed;
+            if (x == _rx && y == _ry && buttons == _mouseButtons) return;
+            (_rx, _ry, _mouseButtons) = (x, y, buttons);
+            SendKeys();
+        }
+
+        private void ReleaseMouse()
+        {
+            if (!_captured) return;
+            _captured = false;
+            sm_mouse_release();
+            _look.Reset();
+            _mouseButtons = 0;
+            _rx = _ry = 0;
+            SendKeys();
+            UpdateInputHint();
+        }
+
+        private void ResetInput()
+        {
+            _held.Clear();
+            _escapeHeld = false;
+            ReleaseMouse();
+            SendKeys();
+        }
+
+        private void HandleGameKeyDown(object? sender, KeyEventArgs e)
+        {
+            if (!_active || _closing || e.KeyModifiers.HasFlag(KeyModifiers.Meta)) return;
             if (KeyboardPanel.IsVisible)
             {
-                // the text box has the keys; only Enter and Esc mean something here
                 if (e.Key == Key.Enter) { e.Handled = true; OnKeyboardSend(this, e); }
                 else if (e.Key == Key.Escape) { e.Handled = true; OnKeyboardCancel(this, e); }
                 return;
             }
-            if (KeyToButton(e.Key) == null && !IsStickKey(e.Key)) return;
+            if (e.Key == Key.Escape && (_captured || _escapeHeld))
+            {
+                _escapeHeld = true;
+                ReleaseMouse();
+                e.Handled = true;
+                return;
+            }
+            if (!_connected || !_bindings.Uses(e.Key)) return;
             e.Handled = true;
             if (_held.Add(e.Key)) SendKeys();
         }
 
-        protected override void OnKeyUp(KeyEventArgs e)
+        private void HandleGameKeyUp(object? sender, KeyEventArgs e)
         {
-            base.OnKeyUp(e);
-            if (KeyToButton(e.Key) == null && !IsStickKey(e.Key)) return;
+            if (e.Key == Key.Escape) _escapeHeld = false;
+            if (!_held.Remove(e.Key)) return;
             e.Handled = true;
-            if (_held.Remove(e.Key)) SendKeys();
+            SendKeys();
         }
 
         private void SendKeys()
         {
-            uint buttons = 0;
-            foreach (var k in _held) buttons |= KeyToButton(k) ?? 0;
-            short Stick(Key minus, Key plus) =>
-                (short)((_held.Contains(plus) ? 32767 : 0) - (_held.Contains(minus) ? 32767 : 0));
-            var state = new PadState(buttons,
-                Stick(Key.A, Key.D), Stick(Key.W, Key.S), Stick(Key.J, Key.L), Stick(Key.I, Key.K),
-                (buttons & BTN_L2) != 0 ? (byte)255 : (byte)0,
-                (buttons & BTN_R2) != 0 ? (byte)255 : (byte)0);
-            lock (_inputGate) { _keys = state; Send(); }
+            var state = _bindings.State(_held, _mouseButtons, _rx, _ry);
+            lock (_inputGate)
+            {
+                if (_keys == state) return;
+                _keys = state;
+                Send();
+            }
         }
 
         // callers hold _inputGate

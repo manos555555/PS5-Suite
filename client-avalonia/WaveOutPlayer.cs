@@ -1,4 +1,4 @@
-// WaveOutPlayer — minimal PCM playback via Windows waveOut API.
+// Desktop playback via Windows waveOut or macOS Audio Queue Services.
 // 16-bit PCM, lazy-opened on first frame with whatever rate/channels the
 // stream reports (PS5 Remote Play sends 48 kHz stereo).
 
@@ -10,6 +10,11 @@ namespace PS5Suite
 {
     internal sealed class WaveOutPlayer : IDisposable
     {
+        public static bool Supported => OperatingSystem.IsWindows() || OperatingSystem.IsMacOS();
+        [DllImport("SuiteMac")] private static extern IntPtr sm_open(int rate, int channels);
+        [DllImport("SuiteMac")] private static extern int sm_push(IntPtr handle, byte[] pcm, int length);
+        [DllImport("SuiteMac")] private static extern void sm_close(IntPtr handle);
+        private long _retryAt;
         private const int MaxQueued = 8;
 
         private IntPtr _handle = IntPtr.Zero;
@@ -71,6 +76,27 @@ namespace PS5Suite
         // Called from the audio callback thread — never blocks.
         public void Push(byte[] pcm, int rate, int channels)
         {
+            if (OperatingSystem.IsMacOS())
+            {
+                lock (_lock)
+                {
+                    if (_disposed || Environment.TickCount64 < _retryAt) return;
+                    if (_handle == IntPtr.Zero || _rate != rate || _channels != channels)
+                    {
+                        sm_close(_handle);
+                        _handle = sm_open(rate, channels);
+                        _rate = rate;
+                        _channels = channels;
+                    }
+                    if (_handle == IntPtr.Zero || sm_push(_handle, pcm, pcm.Length) < 0)
+                    {
+                        sm_close(_handle);
+                        _handle = IntPtr.Zero;
+                        _retryAt = Environment.TickCount64 + 2000;
+                    }
+                }
+                return;
+            }
             if (!OperatingSystem.IsWindows()) return;
             lock (_lock)
             {
@@ -130,6 +156,12 @@ namespace PS5Suite
             lock (_lock)
             {
                 _disposed = true;
+                if (OperatingSystem.IsMacOS())
+                {
+                    sm_close(_handle);
+                    _handle = IntPtr.Zero;
+                    return;
+                }
                 if (_handle != IntPtr.Zero)
                 {
                     waveOutReset(_handle);

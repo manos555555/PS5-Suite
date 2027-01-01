@@ -1,3 +1,6 @@
 # Scripts run inside WSL/Linux must keep LF line endings.
 *.sh text eol=lf
 Makefile text eol=lf
+
+# Unified diff context lines have a required leading space, even before tabs.
+native/ps5chiaki/macos/*.patch text eol=lf whitespace=-blank-at-eol,-space-before-tab

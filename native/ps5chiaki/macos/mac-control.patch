@@ -1,0 +1,203 @@
+diff --git a/lib/src/ctrl.c b/lib/src/ctrl.c
+index 7b1ce49..c5ac67a 100644
+--- a/lib/src/ctrl.c
++++ b/lib/src/ctrl.c
+@@ -360,6 +360,74 @@ static ChiakiErrorCode ctrl_connect_tcp(ChiakiCtrl *ctrl)
+ 		return CHIAKI_ERR_INVALID_DATA;
+ 	}
+ 
++#ifdef __APPLE__
++	// The session request and the control channel use distinct TCP sockets.
++	// Retry only transient connect failures, before any control data is sent.
++	static const unsigned delays[] = { 100, 250, 500 };
++	chiaki_socket_t sock = CHIAKI_INVALID_SOCKET;
++	ChiakiErrorCode err = CHIAKI_ERR_NETWORK;
++	int os_error = 0;
++	uint64_t deadline = chiaki_time_now_monotonic_us() / 1000 + 5000;
++	chiaki_mutex_unlock(&ctrl->notif_mutex);
++	for(unsigned attempt = 0; ; ++attempt)
++	{
++		uint64_t now = chiaki_time_now_monotonic_us() / 1000;
++		if(now >= deadline)
++		{
++			err = CHIAKI_ERR_TIMEOUT;
++			os_error = ETIMEDOUT;
++			break;
++		}
++		sock = socket(sa->sa_family, SOCK_STREAM, IPPROTO_TCP);
++		int yes = 1;
++		if(CHIAKI_SOCKET_IS_INVALID(sock)
++				|| setsockopt(sock, SOL_SOCKET, SO_NOSIGPIPE, &yes, sizeof(yes)) < 0
++				|| chiaki_socket_set_nonblock(sock, true) != CHIAKI_ERR_SUCCESS)
++		{
++			os_error = errno;
++			err = CHIAKI_ERR_NETWORK;
++			break;
++		}
++		err = chiaki_stop_pipe_connect(&ctrl->stop_pipe, sock, sa, addr->ai_addrlen, deadline - now);
++		if(err == CHIAKI_ERR_SUCCESS || err == CHIAKI_ERR_CANCELED)
++			break;
++		os_error = err == CHIAKI_ERR_TIMEOUT ? ETIMEDOUT : errno;
++		CHIAKI_SOCKET_CLOSE(sock);
++		sock = CHIAKI_INVALID_SOCKET;
++		if(attempt >= sizeof(delays) / sizeof(delays[0])
++				|| (os_error != ECONNREFUSED && os_error != ECONNRESET && os_error != ECONNABORTED
++					&& os_error != ENOTCONN && os_error != EAGAIN && os_error != EPIPE)
++				|| chiaki_time_now_monotonic_us() / 1000 + delays[attempt] >= deadline)
++			break;
++		CHIAKI_LOGW(session->log, "Ctrl TCP retry %u in %u ms: %s (%d)",
++				attempt + 1, delays[attempt], strerror(os_error), os_error);
++		ChiakiErrorCode wait = chiaki_stop_pipe_sleep(&ctrl->stop_pipe, delays[attempt]);
++		if(wait != CHIAKI_ERR_TIMEOUT)
++		{
++			err = wait;
++			os_error = errno;
++			break;
++		}
++	}
++	free(sa);
++	chiaki_mutex_lock(&ctrl->notif_mutex);
++	if(err != CHIAKI_ERR_SUCCESS || ctrl->should_stop)
++	{
++		if(!CHIAKI_SOCKET_IS_INVALID(sock))
++			CHIAKI_SOCKET_CLOSE(sock);
++		if(err == CHIAKI_ERR_CANCELED || ctrl->should_stop)
++			return CHIAKI_ERR_CANCELED;
++		char detail[256];
++		snprintf(detail, sizeof(detail), "Remote Play control connection failed on TCP %d: %s (macOS %d)",
++				SESSION_CTRL_PORT, strerror(os_error), os_error);
++		CHIAKI_LOGE(session->log, "%s", detail);
++		chiaki_mutex_lock(&session->state_mutex);
++		if(!session->quit_reason_str)
++			session->quit_reason_str = strdup(detail);
++		chiaki_mutex_unlock(&session->state_mutex);
++		return err;
++	}
++#else
+ 	chiaki_socket_t sock = socket(sa->sa_family, SOCK_STREAM, IPPROTO_TCP);
+ 	if(CHIAKI_SOCKET_IS_INVALID(sock))
+ 	{
+@@ -411,6 +479,7 @@ static ChiakiErrorCode ctrl_connect_tcp(ChiakiCtrl *ctrl)
+ 		return err;
+ 	}
+ 
++#endif
+ 	CHIAKI_LOGI(session->log, "Ctrl connected to %s:%d", session->connect_info.hostname, SESSION_CTRL_PORT);
+ 	ctrl->sock = sock;
+ 	return CHIAKI_ERR_SUCCESS;
+@@ -427,7 +496,7 @@ static void *ctrl_thread_func(void *user)
+ 	err = ctrl_connect(ctrl);
+ 	if(err != CHIAKI_ERR_SUCCESS)
+ 	{
+-		ctrl_failed(ctrl, CHIAKI_QUIT_REASON_CTRL_CONNECT_FAILED);
++		ctrl_failed(ctrl, err == CHIAKI_ERR_CANCELED ? CHIAKI_QUIT_REASON_STOPPED : CHIAKI_QUIT_REASON_CTRL_CONNECT_FAILED);
+ 		chiaki_mutex_unlock(&ctrl->notif_mutex);
+ 		return NULL;
+ 	}
+@@ -835,7 +904,7 @@ CHIAKI_EXPORT ChiakiErrorCode ctrl_message_set_fallback_session_id(ChiakiCtrl *c
+ 		return err;
+ 	}
+ 	memcpy(ctrl->session->session_id, fallback_session_id, sizeof(fallback_session_id));
+-	CHIAKI_LOGI(ctrl->session->log, "Ctrl set fallback session Id %s", ctrl->session->session_id);
++	CHIAKI_LOGI(ctrl->session->log, "Ctrl set fallback session Id");
+ 	ctrl->session->ctrl_session_id_received = true;
+ 	chiaki_mutex_unlock(&ctrl->session->state_mutex);
+ 	chiaki_cond_signal(&ctrl->session->state_cond);
+@@ -936,7 +1005,7 @@ static void ctrl_message_received_session_id(ChiakiCtrl *ctrl, uint8_t *payload,
+ 
+ 	if(payload_size < 2)
+ 	{
+-		CHIAKI_LOGE(ctrl->session->log, "Invalid Session Id \"%s\" received", payload);
++		CHIAKI_LOGE(ctrl->session->log, "Invalid Session Id received");
+ 		ctrl_message_set_fallback_session_id(ctrl);
+ 		return;
+ 	}
+@@ -982,7 +1051,7 @@ static void ctrl_message_received_session_id(ChiakiCtrl *ctrl, uint8_t *payload,
+ 	chiaki_mutex_lock(&ctrl->session->state_mutex);
+ 	memcpy(ctrl->session->session_id, payload, payload_size);
+ 	ctrl->session->session_id[payload_size] = '\0';
+-	CHIAKI_LOGI(ctrl->session->log, "Ctrl received valid Session Id: %s", ctrl->session->session_id);
++	CHIAKI_LOGI(ctrl->session->log, "Ctrl received valid Session Id");
+ 	ctrl->session->ctrl_session_id_received = true;
+ 	chiaki_mutex_unlock(&ctrl->session->state_mutex);
+ 	chiaki_cond_signal(&ctrl->session->state_cond);
+@@ -1394,7 +1463,18 @@ static ChiakiErrorCode ctrl_connect(ChiakiCtrl *ctrl)
+ 				goto error;
+ 			}
+ 
++#ifdef __APPLE__
++			// Stop takes notif_mutex before signaling stop_pipe.
++			chiaki_mutex_unlock(&ctrl->notif_mutex);
++#endif
+ 			err = chiaki_recv_http_header(ctrl->sock, buf, sizeof(buf), &header_size, &received_size, &ctrl->stop_pipe, CTRL_EXPECT_TIMEOUT);
++#ifdef __APPLE__
++			int recv_errno = errno;
++			chiaki_mutex_lock(&ctrl->notif_mutex);
++			errno = recv_errno;
++			if(ctrl->should_stop)
++				err = CHIAKI_ERR_CANCELED;
++#endif
+ 		}
+ 
+ 		if(err == CHIAKI_ERR_TIMEOUT && !ctrl_request_retry)
+diff --git a/lib/src/log.c b/lib/src/log.c
+index 4cebde3..94f27dd 100644
+--- a/lib/src/log.c
++++ b/lib/src/log.c
+@@ -113,7 +113,7 @@ static const char hex_char[] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9
+ 
+ CHIAKI_EXPORT void chiaki_log_hexdump(ChiakiLog *log, ChiakiLogLevel level, const uint8_t *buf, size_t buf_size)
+ {
+-	if(log && !(log->level_mask & level))
++	if(!log || !(log->level_mask & CHIAKI_LOG_VERBOSE) || !(log->level_mask & level))
+ 		return;
+ 
+ 	chiaki_log(log, level, "offset 0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f  0123456789abcdef");
+@@ -167,7 +167,7 @@ CHIAKI_EXPORT void chiaki_log_hexdump(ChiakiLog *log, ChiakiLogLevel level, cons
+ 
+ CHIAKI_EXPORT void chiaki_log_hexdump_raw(ChiakiLog *log, ChiakiLogLevel level, const uint8_t *buf, size_t buf_size)
+ {
+-	if(log && !(log->level_mask & level))
++	if(!log || !(log->level_mask & CHIAKI_LOG_VERBOSE) || !(log->level_mask & level))
+ 		return;
+ 
+ 	char *str = malloc(buf_size * 2 + 1);
+diff --git a/lib/src/stoppipe.c b/lib/src/stoppipe.c
+index 697f061..cf0fde3 100644
+--- a/lib/src/stoppipe.c
++++ b/lib/src/stoppipe.c
+@@ -198,6 +198,26 @@ CHIAKI_EXPORT ChiakiErrorCode chiaki_stop_pipe_connect(ChiakiStopPipe *stop_pipe
+ #endif
+ 	}
+ 
++#ifdef __APPLE__
++	// Writable means the nonblocking connect finished. Read the pending
++	// socket error first, including the successful (zero) case.
++	int pending = 0;
++	socklen_t len = sizeof(pending);
++	if(getsockopt(fd, SOL_SOCKET, SO_ERROR, &pending, &len) < 0)
++		return CHIAKI_ERR_NETWORK;
++	errno = pending;
++	switch(pending)
++	{
++		case 0: return CHIAKI_ERR_SUCCESS;
++		case ECONNREFUSED: return CHIAKI_ERR_CONNECTION_REFUSED;
++		case ETIMEDOUT: return CHIAKI_ERR_TIMEOUT;
++		case EHOSTDOWN: return CHIAKI_ERR_HOST_DOWN;
++		case EHOSTUNREACH: return CHIAKI_ERR_HOST_UNREACH;
++		case ECONNRESET:
++		case ECONNABORTED: return CHIAKI_ERR_DISCONNECTED;
++		default: return CHIAKI_ERR_NETWORK;
++	}
++#else
+ 	struct sockaddr_storage peer;
+ 	socklen_t peerlen = sizeof(peer);
+ 	if(getpeername(fd, (struct sockaddr *)(&peer), &peerlen) == 0)
+@@ -253,6 +273,7 @@ CHIAKI_EXPORT ChiakiErrorCode chiaki_stop_pipe_connect(ChiakiStopPipe *stop_pipe
+ 			return CHIAKI_ERR_UNKNOWN;
+ 	}
+ #endif
++#endif
+ }
+ 
+ CHIAKI_EXPORT ChiakiErrorCode chiaki_stop_pipe_reset(ChiakiStopPipe *stop_pipe)
