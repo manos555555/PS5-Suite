@@ -388,7 +388,7 @@ namespace PS5Suite
                 { Log($"❌ {name}: not installable (format={det.Format}, status={det.Status})"); return; }
 
                 // 2. download zip (redirects followed by HttpClient)
-                string dlDir = Path.Combine(AppContext.BaseDirectory, ProsperoDlDir);
+                string dlDir = Path.Combine(OperatingSystem.IsMacOS() ? Environment.CurrentDirectory : AppContext.BaseDirectory, ProsperoDlDir);
                 Directory.CreateDirectory(dlDir);
                 zipPath = Path.Combine(dlDir, tid + ".zip");
                 Log($"📥 {name}: downloading {PS5StorageInfo.FormatBytes((ulong)(det.Size > 0 ? det.Size : item.Size))}...");

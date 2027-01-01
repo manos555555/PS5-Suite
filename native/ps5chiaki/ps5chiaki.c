@@ -99,7 +99,7 @@ PC_EXPORT void pc_set_log_cb(pc_log_cb cb, void *user)
 
 PC_EXPORT int pc_init(void)
 {
-	chiaki_log_init(&g_log, CHIAKI_LOG_ALL, pc_log_forward, NULL);
+	chiaki_log_init(&g_log, CHIAKI_LOG_ERROR | CHIAKI_LOG_WARNING | CHIAKI_LOG_INFO, pc_log_forward, NULL);
 	return (int)chiaki_lib_init();
 }
 
@@ -164,6 +164,8 @@ static void pc_event_fwd(ChiakiEvent *ev, void *user)
 	{
 		reason = (int)ev->quit.reason;
 		msg = ev->quit.reason_str;
+		if(!msg || !*msg)
+			msg = chiaki_quit_reason_string(ev->quit.reason);
 	}
 	else if(ev->type == CHIAKI_EVENT_KEYBOARD_OPEN || ev->type == CHIAKI_EVENT_KEYBOARD_TEXT_CHANGE)
 	{
@@ -261,6 +263,12 @@ static void pc_audio_frame_fwd(uint8_t *buf, size_t buf_size, void *user)
 
 // ---- session -----------------------------------------------------------
 
+static void pc_display_status(void *user, bool blocked)
+{
+	PCCtx *ctx = user;
+	CHIAKI_LOGI(&ctx->log, "Remote Play display %s", blocked ? "unavailable" : "available");
+}
+
 PC_EXPORT void *pc_create(const PCConfig *cfg)
 {
 	if(!cfg || !cfg->host)
@@ -334,6 +342,9 @@ PC_EXPORT void *pc_create(const PCConfig *cfg)
 		}
 	}
 #endif
+
+	ChiakiCtrlDisplaySink display = { .user = c, .cantdisplay_cb = pc_display_status };
+	chiaki_session_ctrl_set_display_sink(&c->session, &display);
 
 	ChiakiAudioSink haptics;
 	haptics.user = c;

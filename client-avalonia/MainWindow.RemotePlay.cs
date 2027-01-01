@@ -23,6 +23,14 @@ namespace PS5Suite
 {
     public partial class MainWindow
     {
+        private async void RpControls_Click(object? sender, RoutedEventArgs e)
+        {
+#if !ANDROID
+            if (TopLevel.GetTopLevel(this) is Window owner)
+                await new RemoteControlsWindow().ShowDialog(owner);
+#endif
+        }
+
         private PunchTunnel? _punch;
         private string? _directHost;
         private MqttTunnel? _mqttTun;

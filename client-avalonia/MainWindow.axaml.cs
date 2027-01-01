@@ -151,6 +151,7 @@ namespace PS5Suite
         public MainWindow()
         {
             InitializeComponent();
+            RpControlsButton.IsVisible = OperatingSystem.IsMacOS();
             LocalFilesListBox.ItemsSource = _localFiles;
             PS5FilesListBox.ItemsSource = _ps5FilesFiltered;
             ShellOutputListBox.ItemsSource = _shellOutput;

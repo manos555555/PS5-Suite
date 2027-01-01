@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PS5Suite.RemoteControlsWindow" Title="Remote Play controls"
+        Width="862" Height="766" MinWidth="756" MinHeight="510"
+        WindowStartupLocation="CenterOwner" Background="#14171E" RequestedThemeVariant="Dark">
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.binding">
+      <Setter Property="Background" Value="#282F3D"/>
+      <Setter Property="Foreground" Value="#E4EAF7"/>
+      <Setter Property="Height" Value="29"/>
+      <Setter Property="Padding" Value="3,0"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style Selector="Button.binding.listening">
+      <Setter Property="Background" Value="#2269BF"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="TextBlock.heading">
+      <Setter Property="Foreground" Value="#86BCFF"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
+  </Window.Styles>
+  <Grid Margin="22,16" RowDefinitions="Auto,*,Auto,Auto,Auto">
+    <StackPanel Spacing="5" Margin="0,0,0,13">
+      <TextBlock Text="Keyboard and mouse" FontSize="22" FontWeight="SemiBold"/>
+      <TextBlock Foreground="#BBC6D7" FontSize="13" TextWrapping="Wrap"
+                 Text="Select a binding, then press a key or choose a mouse button. Assigning a key that's in use swaps the two bindings."/>
+    </StackPanel>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Grid ColumnDefinitions="*,24,*" Margin="0,0,12,0">
+        <StackPanel x:Name="MotionList" Spacing="4"/>
+        <Border Grid.Column="1" Background="#303745" Width="1" HorizontalAlignment="Center"/>
+        <StackPanel x:Name="ButtonList" Grid.Column="2" Spacing="4"/>
+      </Grid>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="#1D2430" CornerRadius="8" Margin="0,12,0,0" Padding="12,6">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+        <TextBlock Text="Mouse sensitivity" VerticalAlignment="Center" FontSize="13"/>
+        <Slider x:Name="Speed" Grid.Column="1" Minimum="0.2" Maximum="4" TickFrequency="0.1" IsSnapToTickEnabled="True"/>
+        <TextBlock x:Name="SpeedValue" Grid.Column="2" MinWidth="45" VerticalAlignment="Center" Foreground="#86BCFF"/>
+        <CheckBox x:Name="Invert" Grid.Column="3" Content="Invert vertical aim" FontSize="13"/>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="3" MinHeight="54" Margin="0,4">
+      <TextBlock x:Name="Hint" VerticalAlignment="Center" Foreground="#BCC8DA" FontSize="13" TextWrapping="Wrap"/>
+      <WrapPanel x:Name="BindingTools" VerticalAlignment="Center" IsVisible="False">
+        <TextBlock x:Name="Listening" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#86BCFF" FontSize="13"/>
+        <Button Content="Left click" Click="LeftClick" Margin="0,0,5,0"/>
+        <Button Content="Right click" Click="RightClick" Margin="0,0,5,0"/>
+        <Button Content="Middle click" Click="MiddleClick" Margin="0,0,5,0"/>
+        <Button Content="Clear" Click="ClearClick" Margin="0,0,5,0"/>
+        <Button Content="Stop editing" Click="StopClick"/>
+      </WrapPanel>
+    </Grid>
+    <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+      <Button Content="Restore defaults" Click="DefaultsClick"/>
+      <Button Grid.Column="1" Content="Cancel" Click="CancelClick"/>
+      <Button Grid.Column="2" Content="Save controls" Click="SaveClick" Background="#2269BF" Foreground="White" FontWeight="SemiBold"/>
+    </Grid>
+  </Grid>
+</Window>

@@ -1,0 +1,5 @@
+809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03 https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1 https://ftp.osuosl.org/pub/xiph/releases/opus/opus-1.6.1.tar.gz
+37ad0249902e301bd9052bf712e511fcc6acff4ecaad4b5900aad9ce564e26de https://s3.amazonaws.com/json-c_releases/releases/json-c-0.19.tar.gz
+b9a1e57233216c5f62572de6d628e73e910f50cdb71e9c0eb89b169ce154d256 https://github.com/miniupnp/miniupnp/releases/download/miniupnpc_2_3_5/miniupnpc-2.3.5.tar.gz
+f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz

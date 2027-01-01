@@ -20,17 +20,16 @@
     <Grid RowDefinitions="Auto,*">
         <!-- slim title/action bar -->
         <Border Grid.Row="0" Background="{DynamicResource Bg1E1E1E}" BorderBrush="{DynamicResource Bd3E3E42}" BorderThickness="0,0,0,1" Height="36">
-            <DockPanel Margin="10,0">
+            <Grid Margin="10,0" ColumnDefinitions="*,*,Auto">
                 <TextBlock x:Name="TitleText" Text="{local:T '📺 Remote Play'}" Foreground="{DynamicResource Fg0E9CFF}"
-                           FontWeight="SemiBold" VerticalAlignment="Center" DockPanel.Dock="Left"/>
-                <TextBlock x:Name="BarStatusText" Text="" Foreground="{DynamicResource Fg808080}" FontSize="12"
-                           VerticalAlignment="Center" Margin="14,0,0,0"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right">
-                    <TextBlock x:Name="PadText" Foreground="{DynamicResource Fg808080}" FontSize="12"
+                           MaxWidth="165" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" x:Name="BarStatusText" Text="" Foreground="{DynamicResource Fg808080}" FontSize="12"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="PadText" Foreground="#9FCCFF" FontSize="12" Text="Click video to aim"
                                VerticalAlignment="Center" Margin="0,0,12,0"/>
-                    <TextBlock Text="⌨" FontSize="16" Foreground="{DynamicResource FgCCCCCC}" Background="Transparent"
-                               VerticalAlignment="Center" Margin="0,0,12,0"
-                               ToolTip.Tip="{local:T 'Arrows = D-pad · W A S D = left stick · I J K L = right stick · Enter = ✕ · Esc = ○ · F = □ · T = △ · Page Up / Down = L1 / R1 · Q / E = L2 / R2 · F1 / F2 = L3 / R3 · O = Options · N = Create · Tab = touchpad · G / H = touchpad left / right · P = PS. A controller plugged into the PC works too.'}"/>
+                    <Button x:Name="ControlsBtn" Content="⌨  Controls" Click="OnControls" Margin="0,0,6,0" Focusable="False"
+                            ToolTip.Tip="Map keys and mouse buttons, or adjust mouse sensitivity. Esc releases the mouse."/>
                     <!-- never focused: Enter and Space belong to the game -->
                     <Button x:Name="MicBtn" IsVisible="False" Content="{local:T '🎤 Mic off'}" Click="OnMic" Margin="0,0,6,0" Focusable="False"
                             ToolTip.Tip="{local:T 'Use headphones, or the others hear the game through your microphone.'}"/>
@@ -39,7 +38,7 @@
                     <Button x:Name="FullscreenBtn" Content="{local:T '⛶ Fullscreen'}" Click="OnFullscreen" Margin="0,0,6,0" Focusable="False"/>
                     <Button x:Name="DisconnectBtn" Content="{local:T '⏹ Disconnect'}" Click="OnDisconnect" Background="#7A2020" Focusable="False"/>
                 </StackPanel>
-            </DockPanel>
+            </Grid>
         </Border>
 
         <!-- video host — decoded frames render directly into VideoImage -->
